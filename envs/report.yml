@@ -1,0 +1,5 @@
+name: bio191-report
+channels:
+  - conda-forge
+dependencies:
+  - pandoc

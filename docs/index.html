@@ -52,12 +52,7 @@
       <h3>Sequencing data</h3>
       <p>Nanopore reads were generated on an R10.4.1 flow cell and basecalled with Dorado (<code>dna_r10.4.1_e8.2_400bps_sup@v4.3.0</code>). Illumina reads are paired-end 2 × 151 bp. No subsampling was applied: all reads that passed QC were used.</p>
       <h3>Workflow</h3>
-      <div class="flow" role="img" aria-label="Workflow diagram">ONT reads ─ NanoPlot ─ Filtlong ──┬─ P1  Flye --nano-hq ─ Medaka ──────────────┐
-                                  └─ P2  (P1) ─ BWA mem -a ─ Polypolish ──────┤
-Illumina reads ─ FastQC ─ fastp ──┬─ P3  SPAdes --isolate ────────────────────┼─ QUAST · BUSCO · CheckM2
-                                  └─ P4  Unicycler (Illumina graph + ONT) ────┘        │
-                                                                         choose final assembly
-                                          MiGA TypeMat ─ Bakta ─ RASTk ─ AMRFinderPlus · ABRicate · mlst</div>
+      <figure><img src="assets/figures/workflow_flowchart.png" alt="Flowchart: nanopore and Illumina reads go through read QC into four assembly pipelines, a quality comparison, species identification, annotation and gene searches"><figcaption>Figure M1. Workflow. Colours mark data type: nanopore (green), Illumina (blue), hybrid (purple), quality control (grey), identification and annotation (orange).</figcaption></figure>
       <div class="table-wrap">
         <table>
           <caption>Software and key settings</caption>
@@ -71,7 +66,7 @@ Illumina reads ─ FastQC ─ fastp ──┬─ P3  SPAdes --isolate ───�
             <tr><td>P4 assembly</td><td>Unicycler 0.5.1</td><td>Illumina graph bridged with filtered ONT reads</td></tr>
             <tr><td>Assembly QC</td><td>QUAST 5.3.0; BUSCO 5.8.3; CheckM2 1.1.0</td><td>QUAST <code>-r</code> type strain NCPPB 325; BUSCO <code>burkholderiaceae_odb12</code></td></tr>
             <tr><td>Species identification</td><td>PubMLST rMLST (web); NCBI Datasets 18.42.0; skani 0.4.0</td><td>ANI against type-material genomes (MiGA TypeMat unavailable)</td></tr>
-            <tr><td>Annotation</td><td>Bakta 1.12.2 (web, database v6.0 full)</td><td><em>Ralstonia solanacearum</em>, translation table 11, not marked complete</td></tr>
+            <tr><td>Annotation</td><td>Bakta 1.12.2 (web, database v6.0 full); RASTk (BV-BRC, pending)</td><td><em>Ralstonia solanacearum</em>, translation table 11, not marked complete</td></tr>
             <tr><td>Gene searches</td><td>AMRFinderPlus 3.12.8; ABRicate 1.4.0; mlst 2.35.0</td><td>VFDB and CARD databases</td></tr>
           </tbody>
         </table>
@@ -118,7 +113,7 @@ Illumina reads ─ FastQC ─ fastp ──┬─ P3  SPAdes --isolate ───�
       </div>
 
       <div class="fig-row">
-        <figure><img src="assets/figures/p1_flye_graph.png" alt="Flye assembly graph: a closed 2.33 Mb circle and a 3.14 Mb contig joined to a 118.6 kb contig through a short repeat"><figcaption>Figure 1. Flye (P1) assembly graph drawn with Bandage. The 2.33 Mb replicon closes into a circle; the larger replicon is split at the 118.6 kb element.</figcaption></figure>
+        <figure><img src="assets/figures/p1_flye_graph.png" alt="Flye assembly graph: a closed 2.33 Mb circle and a 3.14 Mb contig joined to a 118.6 kb contig through a short repeat"><figcaption>Figure 1. Flye assembly graph (Pipelines 1 and 2), drawn with Bandage. Polishing in Pipeline 2 changes bases, not structure, so both share this graph. The 2.33 Mb replicon closes into a circle; the larger replicon is split at the 118.6 kb element.</figcaption></figure>
         <figure><img src="assets/figures/p3_spades_graph.png" alt="SPAdes assembly graph with many contigs connected through repeats"><figcaption>Figure 2. SPAdes (P3) assembly graph. Short reads cannot bridge repeats, so the genome breaks into many contigs.</figcaption></figure>
         <figure><img src="assets/figures/p4_unicycler_graph.png" alt="Unicycler assembly graph with two circular replicons and a separate element contig"><figcaption>Figure 2b. Unicycler (P4) assembly graph: both large replicons close into circles and the 111.9 kb element stays separate.</figcaption></figure>
       </div>
@@ -175,6 +170,7 @@ Illumina reads ─ FastQC ─ fastp ──┬─ P3  SPAdes --isolate ───�
         </table>
       </div>
       <p>Coding density is 87.9%. Of the CDS, 55.5% have a gene name, 48.4% a COG assignment, 25.4% GO terms, 22.5% KEGG orthologs and 20.4% EC numbers; 6.0% remain hypothetical. The largest COG categories are amino acid transport and metabolism (E, 260), cell envelope biogenesis (M, 206) and transcription (K, 205).</p>
+      <figure><img src="assets/figures/cog_categories.png" alt="Bar chart of the number of genes per COG functional category"><figcaption>Figure 5. Genes per COG functional category (2,358 of 4,868 CDS carry a COG assignment).</figcaption></figure>
       <figure><img src="assets/figures/genome_map.png" alt="Circular maps of the two large replicons and the 118.6 kb element showing genes on both strands, rRNA, GC content and GC skew"><figcaption>Figure 4. Genome map. Rings from outside: CDS on the forward and reverse strands, rRNA/tRNA, GC content deviation and GC skew. The 118.6 kb element (right) has lower GC along its whole length.</figcaption></figure>
 
       <h3>Virulence and resistance genes</h3>

@@ -1,0 +1,5 @@
+tool	version_or_database	date_run	note
+Bakta (web, bakta.computational.bio)	Bakta 1.12.2; database v6.0 (full)	2026-12-02	genus Ralstonia, species solanacearum, translation table 11, not complete
+PubMLST species identification (rMLST)	web service	2026-12-02	result: Ralstonia solanacearum
+MiGA TypeMat (uibk.microbial-genomes.org)	-	2026-12-02	site unavailable; to retry
+RASTk (BV-BRC)	-	-	pending

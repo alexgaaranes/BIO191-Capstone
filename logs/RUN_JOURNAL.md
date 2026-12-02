@@ -1,0 +1,226 @@
+# Run journal - VH59KT_2
+
+Written automatically by scripts/config.sh. One section per script run.
+
+## record_versions - 2026-12-02 05:57:31
+
+- Host: Rednuerocs, 12 CPUs, 3.8Gi RAM visible to WSL
+- Settings: THREADS=6 MEM_GB=5 FLYE_MODE=--nano-hq
+- Console log: `logs/record_versions_20261202_055731.log`
+
+- **Script finished 2026-12-02 05:57:53 with exit 0**
+
+## record_versions - 2026-12-02 05:58:18
+
+- Host: Rednuerocs, 12 CPUs, 3.8Gi RAM visible to WSL
+- Settings: THREADS=6 MEM_GB=5 FLYE_MODE=--nano-hq
+- Console log: `logs/record_versions_20261202_055818.log`
+
+- **Script finished 2026-12-02 05:58:35 with exit 0**
+
+## record_versions - 2026-12-02 06:26:14
+
+- Host: Rednuerocs, 8 CPUs, 5.8Gi RAM visible to WSL
+- Settings: THREADS=6 MEM_GB=5 FLYE_MODE=--nano-hq
+- Console log: `logs/record_versions_20261202_062614.log`
+
+- **Script finished 2026-12-02 06:26:41 with exit 0**
+
+## 01_read_qc - 2026-12-02 06:31:23
+
+- Host: Rednuerocs, 8 CPUs, 5.8Gi RAM visible to WSL
+- Settings: THREADS=6 MEM_GB=5 FLYE_MODE=--nano-hq
+- Console log: `logs/01_read_qc_20261202_063123.log`
+
+- [06:31:23] **NanoPlot on raw nanopore reads**
+  - `[bio191-qc]` `NanoPlot --fastq data/raw/ont.fastq.gz --outdir results/01_read_qc/nanoplot_raw --threads 6`
+    - exit 0, 0h 01m 02s
+- [06:32:25] **Filtlong: drop reads < 1000 bp and keep the best 95% of bases**
+  - `[bio191-qc]` `bash -c filtlong\ --min_length\ 1000\ --keep_percent\ 95\ \'data/raw/ont.fastq.gz\'\ \|\ pigz\ -p\ 6\ \>\ \'data/clean/ont_filtered.fastq.gz\'`
+    - exit 0, 0h 00m 23s
+- [06:32:48] **NanoPlot on filtered nanopore reads**
+  - `[bio191-qc]` `NanoPlot --fastq data/clean/ont_filtered.fastq.gz --outdir results/01_read_qc/nanoplot_filtered --threads 6`
+    - exit 0, 0h 00m 33s
+- [06:33:21] **FastQC on raw Illumina reads**
+  - `[bio191-qc]` `fastqc -t 6 data/raw/illumina_R1.fastq.gz data/raw/illumina_R2.fastq.gz -o results/01_read_qc/fastqc_raw`
+    - exit 2, 0h 00m 01s
+- **Script finished 2026-12-02 06:33:22 with exit 2**
+
+## 01_read_qc - 2026-12-02 06:33:38
+
+- Host: Rednuerocs, 8 CPUs, 5.8Gi RAM visible to WSL
+- Settings: THREADS=6 MEM_GB=5 FLYE_MODE=--nano-hq
+- Console log: `logs/01_read_qc_20261202_063338.log`
+
+- [06:33:38] **NanoPlot on raw nanopore reads**
+  - `[bio191-qc]` `NanoPlot --fastq data/raw/ont.fastq.gz --outdir results/01_read_qc/nanoplot_raw --threads 6`
+    - exit 0, 0h 00m 37s
+- [06:34:15] **Filtlong: drop reads < 1000 bp and keep the best 95% of bases**
+  - `[bio191-qc]` `bash -c filtlong\ --min_length\ 1000\ --keep_percent\ 95\ \'data/raw/ont.fastq.gz\'\ \|\ pigz\ -p\ 6\ \>\ \'data/clean/ont_filtered.fastq.gz\'`
+    - exit 0, 0h 00m 22s
+- [06:34:37] **NanoPlot on filtered nanopore reads**
+  - `[bio191-qc]` `NanoPlot --fastq data/clean/ont_filtered.fastq.gz --outdir results/01_read_qc/nanoplot_filtered --threads 6`
+    - exit 0, 0h 00m 32s
+- [06:35:09] **FastQC on raw Illumina reads**
+  - `[bio191-qc]` `fastqc -t 6 data/raw/illumina_R1.fastq.gz data/raw/illumina_R2.fastq.gz --outdir results/01_read_qc/fastqc_raw`
+    - exit 0, 0h 00m 43s
+- [06:35:52] **fastp: adapter + quality trimming**
+  - `[bio191-qc]` `fastp -i data/raw/illumina_R1.fastq.gz -I data/raw/illumina_R2.fastq.gz -o data/clean/trim_R1.fastq.gz -O data/clean/trim_R2.fastq.gz --detect_adapter_for_pe --length_required 50 --thread 6 -h results/01_read_qc/fastp/fastp.html -j results/01_read_qc/fastp/fastp.json`
+    - exit 0, 0h 00m 46s
+- [06:36:38] **FastQC on trimmed Illumina reads**
+  - `[bio191-qc]` `fastqc -t 6 data/clean/trim_R1.fastq.gz data/clean/trim_R2.fastq.gz --outdir results/01_read_qc/fastqc_trimmed`
+    - exit 0, 0h 00m 36s
+- [06:37:14] **Read statistics table**
+  - `[bio191-qc]` `seqkit stats -a -T -j 6 data/raw/ont.fastq.gz data/clean/ont_filtered.fastq.gz data/raw/illumina_R1.fastq.gz data/raw/illumina_R2.fastq.gz data/clean/trim_R1.fastq.gz data/clean/trim_R2.fastq.gz`
+    - exit 0, 0h 00m 30s
+- [06:37:44] **Done. Depth = total bases / genome size (~5.6 Mb).**
+- **Script finished 2026-12-02 06:37:44 with exit 0**
+
+## 02_p1_flye_medaka - 2026-12-02 06:39:01
+
+- Host: Rednuerocs, 8 CPUs, 5.8Gi RAM visible to WSL
+- Settings: THREADS=6 MEM_GB=5 FLYE_MODE=--nano-hq
+- Console log: `logs/02_p1_flye_medaka_20261202_063901.log`
+
+- [06:39:01] **Flye --nano-hq**
+  - `[bio191-assembly]` `flye --nano-hq data/clean/ont_filtered.fastq.gz --out-dir results/p1_flye/flye --threads 6`
+    - exit 0, 0h 06m 01s
+- [06:45:02] **Bandage image of the Flye graph**
+  - `[bio191-assembly]` `Bandage image results/p1_flye/flye/assembly_graph.gfa figures/p1_flye_graph.png`
+    - exit 0, 0h 00m 00s
+- [06:45:02] **Medaka long-read polishing (--bacteria model)**
+  - `[bio191-medaka]` `medaka_consensus -i data/clean/ont_filtered.fastq.gz -d results/p1_flye/flye/assembly.fasta -o results/p1_flye/medaka --bacteria -t 6 -b 50`
+    - exit 0, 1h 43m 37s
+- [08:28:41] **Pipeline 1 final assembly: /home/rednuerocs/191/Project/results/p1_flye/p1_flye_medaka.fasta (unpolished draft kept at flye/assembly.fasta)**
+- **Script finished 2026-12-02 08:28:41 with exit 0**
+
+## 02b_structure_check - 2026-12-02 08:29:01
+
+- Host: Rednuerocs, 8 CPUs, 5.8Gi RAM visible to WSL
+- Settings: THREADS=6 MEM_GB=5 FLYE_MODE=--nano-hq
+- Console log: `logs/02b_structure_check_20261202_082901.log`
+
+- [08:29:01] **Integrated model = first-run contig_1; locate the element (Flye --nano-hq contig_4) in it**
+  - `[bio191-qc]` `seqkit grep -p contig_1 archive/first_run/flye/assembly.fasta -o results/p1_flye/structure_check/integrated_ref.fasta`
+    - exit 0, 0h 00m 02s
+  - `[bio191-qc]` `seqkit grep -p contig_4 results/p1_flye/flye/assembly.fasta -o results/p1_flye/structure_check/element.fasta`
+    - exit 0, 0h 00m 02s
+  - `[bio191-medaka]` `bash -c minimap2\ -c\ -x\ asm5\ \'results/p1_flye/structure_check/integrated_ref.fasta\'\ \'results/p1_flye/structure_check/element.fasta\'\ \>\ \'results/p1_flye/structure_check/element_vs_integrated.paf\'`
+    - exit 0, 0h 00m 01s
+- [08:29:06] **Map filtered ONT reads to the integrated model (primary + supplementary alignments)**
+  - `[bio191-medaka]` `bash -c minimap2\ -x\ map-ont\ --secondary=no\ -t\ 6\ \'results/p1_flye/structure_check/integrated_ref.fasta\'\ \'data/clean/ont_filtered.fastq.gz\'\ \>\ \'results/p1_flye/structure_check/reads_vs_integrated.paf\'`
+    - exit 0, 0h 00m 18s
+- [08:29:24] **Count reads per structure**
+  - `[bio191-plots]` `python scripts/junction_reads.py results/p1_flye/structure_check/reads_vs_integrated.paf 1505893 1624515 report/tables/element_junction_reads.tsv`
+    - exit 0, 0h 00m 00s
+- [08:29:24] **Done: report/tables/element_junction_reads.tsv**
+- **Script finished 2026-12-02 08:29:24 with exit 0**
+
+## 03_p2_polypolish - 2026-12-02 08:29:24
+
+- Host: Rednuerocs, 8 CPUs, 5.8Gi RAM visible to WSL
+- Settings: THREADS=6 MEM_GB=5 FLYE_MODE=--nano-hq
+- Console log: `logs/03_p2_polypolish_20261202_082924.log`
+
+- [08:29:24] **BWA index + align each mate separately with -a (all alignments, needed by Polypolish)**
+  - `[bio191-assembly]` `bwa index results/p2_polypolish/draft.fasta`
+    - exit 0, 0h 00m 02s
+  - `[bio191-assembly]` `bash -c bwa\ mem\ -t\ 6\ -a\ \'results/p2_polypolish/draft.fasta\'\ \'data/clean/trim_R1.fastq.gz\'\ \>\ \'results/p2_polypolish/aln_1.sam\'`
+    - exit 0, 0h 02m 31s
+  - `[bio191-assembly]` `bash -c bwa\ mem\ -t\ 6\ -a\ \'results/p2_polypolish/draft.fasta\'\ \'data/clean/trim_R2.fastq.gz\'\ \>\ \'results/p2_polypolish/aln_2.sam\'`
+    - exit 0, 0h 02m 35s
+- [08:34:32] **Polypolish filter + polish**
+  - `[bio191-assembly]` `polypolish filter --in1 results/p2_polypolish/aln_1.sam --in2 results/p2_polypolish/aln_2.sam --out1 results/p2_polypolish/filt_1.sam --out2 results/p2_polypolish/filt_2.sam`
+    - exit 0, 2h 08m 17s
+  - `[bio191-assembly]` `bash -c polypolish\ polish\ \'results/p2_polypolish/draft.fasta\'\ \'results/p2_polypolish/filt_1.sam\'\ \'results/p2_polypolish/filt_2.sam\'\ \>\ \'results/p2_polypolish/polypolish.fasta\'`
+    - exit 0, 0h 01m 33s
+- [10:44:22] **Removing the 4 large SAM files (~12 GB; re-creatable from this script)**
+- [10:44:23] **Pipeline 2 final assembly: /home/rednuerocs/191/Project/results/p2_polypolish/p2_flye_polypolish.fasta**
+- **Script finished 2026-12-02 10:44:23 with exit 0**
+
+## 02c_p1b_flye_raw - 2026-12-02 10:45:09
+
+- Host: Rednuerocs, 8 CPUs, 5.8Gi RAM visible to WSL
+- Settings: THREADS=6 MEM_GB=5 FLYE_MODE=--nano-raw
+- Console log: `logs/02c_p1b_flye_raw_20261202_104509.log`
+
+- [10:45:09] **Flye --nano-raw**
+  - `[bio191-assembly]` `flye --nano-raw data/clean/ont_filtered.fastq.gz --out-dir results/p1b_flye_raw/flye --threads 6`
+    - exit 0, 1h 26m 59s
+- [12:12:08] **Bandage image of the Flye graph**
+  - `[bio191-assembly]` `Bandage image results/p1b_flye_raw/flye/assembly_graph.gfa figures/p1b_flye_raw_graph.png`
+    - exit 0, 0h 00m 01s
+- [12:12:09] **Medaka long-read polishing (--bacteria model)**
+  - `[bio191-medaka]` `medaka_consensus -i data/clean/ont_filtered.fastq.gz -d results/p1b_flye_raw/flye/assembly.fasta -o results/p1b_flye_raw/medaka --bacteria -t 6 -b 50`
+    - exit 0, 2h 14m 09s
+- [14:26:18] **Pipeline 1b final assembly: /home/rednuerocs/191/Project/results/p1b_flye_raw/p1b_flye_raw_medaka.fasta (unpolished draft kept at flye/assembly.fasta)**
+- **Script finished 2026-12-02 14:26:18 with exit 0**
+
+## 03b_p2b_polypolish - 2026-12-02 14:26:18
+
+- Host: Rednuerocs, 8 CPUs, 5.8Gi RAM visible to WSL
+- Settings: THREADS=6 MEM_GB=5 FLYE_MODE=--nano-hq
+- Console log: `logs/03b_p2b_polypolish_20261202_142618.log`
+
+- [14:26:18] **BWA index + align each mate separately with -a (all alignments, needed by Polypolish)**
+  - `[bio191-assembly]` `bwa index results/p2b_polypolish_raw/draft.fasta`
+    - exit 0, 0h 00m 02s
+  - `[bio191-assembly]` `bash -c bwa\ mem\ -t\ 6\ -a\ \'results/p2b_polypolish_raw/draft.fasta\'\ \'data/clean/trim_R1.fastq.gz\'\ \>\ \'results/p2b_polypolish_raw/aln_1.sam\'`
+- **Script finished 2026-12-02 14:28:30 with exit 0**
+
+## 02d_p1c_integrated_medaka - 2026-12-02 14:29:11
+
+- Host: Rednuerocs, 8 CPUs, 5.8Gi RAM visible to WSL
+- Settings: THREADS=6 MEM_GB=5 FLYE_MODE=--nano-hq
+- Console log: `logs/02d_p1c_integrated_medaka_20261202_142911.log`
+
+- [14:29:11] **Medaka long-read polishing of the first-run integrated assembly (--bacteria model)**
+  - `[bio191-medaka]` `medaka_consensus -i data/clean/ont_filtered.fastq.gz -d results/p1c_integrated/draft_first_run_flye.fasta -o results/p1c_integrated/medaka --bacteria -t 6 -b 50`
+    - exit 0, 2h 23m 45s
+- [16:52:56] **Pipeline 1c final assembly: /home/rednuerocs/191/Project/results/p1c_integrated/p1c_integrated_medaka.fasta**
+- **Script finished 2026-12-02 16:52:56 with exit 0**
+
+## 03c_p2c_polypolish - 2026-12-02 16:52:56
+
+- Host: Rednuerocs, 8 CPUs, 5.8Gi RAM visible to WSL
+- Settings: THREADS=6 MEM_GB=5 FLYE_MODE=--nano-hq
+- Console log: `logs/03c_p2c_polypolish_20261202_165256.log`
+
+- [16:52:56] **BWA index + align each mate separately with -a (all alignments, needed by Polypolish)**
+  - `[bio191-assembly]` `bwa index results/p2c_polypolish_integrated/draft.fasta`
+    - exit 0, 0h 00m 01s
+  - `[bio191-assembly]` `bash -c bwa\ mem\ -t\ 6\ -a\ \'results/p2c_polypolish_integrated/draft.fasta\'\ \'data/clean/trim_R1.fastq.gz\'\ \>\ \'results/p2c_polypolish_integrated/aln_1.sam\'`
+    - exit 0, 0h 03m 21s
+  - `[bio191-assembly]` `bash -c bwa\ mem\ -t\ 6\ -a\ \'results/p2c_polypolish_integrated/draft.fasta\'\ \'data/clean/trim_R2.fastq.gz\'\ \>\ \'results/p2c_polypolish_integrated/aln_2.sam\'`
+    - exit 0, 0h 03m 17s
+- [16:59:35] **Polypolish filter + polish**
+  - `[bio191-assembly]` `polypolish filter --in1 results/p2c_polypolish_integrated/aln_1.sam --in2 results/p2c_polypolish_integrated/aln_2.sam --out1 results/p2c_polypolish_integrated/filt_1.sam --out2 results/p2c_polypolish_integrated/filt_2.sam`
+- **Script finished 2026-12-02 17:35:29 with exit 0**
+
+## 04_p3_spades - 2026-12-02 17:36:21
+
+- Host: Rednuerocs, 8 CPUs, 5.8Gi RAM visible to WSL
+- Settings: THREADS=6 MEM_GB=5 FLYE_MODE=--nano-hq
+- Console log: `logs/04_p3_spades_20261202_173621.log`
+
+- [17:36:21] **SPAdes --isolate (memory cap 5 GB, 6 threads)**
+  - `[bio191-spades]` `spades.py --isolate -1 data/clean/trim_R1.fastq.gz -2 data/clean/trim_R2.fastq.gz -o results/p3_spades/spades -t 6 --memory 5`
+    - exit 0, 0h 33m 18s
+  - `[bio191-assembly]` `Bandage image results/p3_spades/spades/assembly_graph_with_scaffolds.gfa figures/p3_spades_graph.png`
+    - exit 0, 0h 00m 02s
+- [18:09:41] **Keeping contigs >= 1 kb for QC/annotation (QUAST also reports all contigs)**
+  - `[bio191-qc]` `seqkit seq -m 1000 results/p3_spades/spades/contigs.fasta`
+    - exit 0, 0h 00m 00s
+  - `[bio191-qc]` `seqkit stats -a results/p3_spades/spades/contigs.fasta results/p3_spades/p3_spades.fasta`
+    - exit 0, 0h 00m 00s
+- [18:09:41] **Pipeline 3 final assembly: /home/rednuerocs/191/Project/results/p3_spades/p3_spades.fasta**
+- **Script finished 2026-12-02 18:09:41 with exit 0**
+
+## 05_p4_unicycler - 2026-12-02 18:09:41
+
+- Host: Rednuerocs, 8 CPUs, 5.8Gi RAM visible to WSL
+- Settings: THREADS=6 MEM_GB=5 FLYE_MODE=--nano-hq
+- Console log: `logs/05_p4_unicycler_20261202_180941.log`
+
+- [18:09:41] **Unicycler hybrid (SPAdes memory cap 5 GB, 6 threads)**
+  - `[bio191-unicycler]` `unicycler -1 data/clean/trim_R1.fastq.gz -2 data/clean/trim_R2.fastq.gz -l data/clean/ont_filtered.fastq.gz -o results/p4_unicycler/unicycler --threads 6 --spades_options --memory\ 5 --keep 1`

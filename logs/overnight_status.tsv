@@ -1,0 +1,12 @@
+time	step	attempt	threads	exit
+2026-12-02 08:29:01	p1_flye_medaka	1	6	0
+2026-12-02 08:29:24	structure_check	1	6	0
+2026-12-02 08:32:14	runner2_started	-	-	0
+2026-12-02 10:45:09	p2_polypolish	1	6	0
+2026-12-02 14:26:18	p1b_flye_raw	1	6	0
+2026-12-02 14:28:34	p2b_polypolish	1	6	stopped (redundant: P1b has the same split structure as P1)
+2026-12-02 14:29:11	runner3_started	-	-	0
+2026-12-02 16:52:56	p1c_integrated	1	6	0
+2026-12-02 17:35:32	p2c_polypolish	1	6	stopped by user request (extras postponed)
+2026-12-02 17:36:21	core_runner_started	-	-	0
+2026-12-02 18:09:41	p3_spades	1	6	0

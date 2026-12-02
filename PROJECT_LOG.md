@@ -105,7 +105,7 @@ GUIDE.md's *Web-tool log*.
 | ✓ | Part | Step | Command / where | Est. time | Date done | Notes (key numbers, problems) |
 |---|---|---|---|---|---|---|
 | [x] | Setup | Environments, WSL memory, guide | Section 3 above | — | 2026-12-02 | All 10 envs OK |
-| [ ] | Setup | Push setup to GitHub (optional) | `git push origin main` | 1 min | | |
+| [x] | Setup | Push setup to GitHub (optional) | `git push origin main` | 1 min | 2026-12-02 | 25 commits pushed (69dd1a9..a0d12b7) |
 | [x] | 1 | Read QC, filtering, trimming | `bash scripts/01_read_qc.sh` | 0.5 h | 2026-12-02 | ONT 21,668 reads / 309.1 Mb (~55×); Illumina 13.74 M reads / 2.06 Gb (~368×), Q30 95.9% |
 | [ ] | 2 | P1: Flye `--nano-hq` + Medaka | `bash scripts/02_p1_flye_medaka.sh` | 1–2 h | | contigs, circular?, coverage |
 | [ ] | 3 | P2: BWA + Polypolish | `bash scripts/03_p2_polypolish.sh` | 1–2 h | | lengths unchanged? |
@@ -317,3 +317,9 @@ Newest at the bottom. Copy the template for each work session.
 - **The 118.6 kb element (contig_3):** 96 CDS (12 hypothetical) including IS21-family ISRso19 and IS3-family transposases, a type III effector, a glucanase and a lectin-domain secreted protein, with lower GC throughout (genome map). This is consistent with a mobile genomic island.
 - **Summaries** (`10_annotation_summary.sh`): `report/tables/feature_summary.tsv`, `functional_annotation.tsv` (4,868 CDS; 55.5% with gene name, 48.4% with COG, 25.4% GO, 22.5% KEGG, 20.4% EC; 6.0% hypothetical), `cog_category_counts.tsv` (top: E amino acid metabolism 260, M cell envelope 206, K transcription 205), `figures/genome_map.png`.
 - **Still to do:** RASTk on BV-BRC (user), MiGA TypeMat when back up, report writing.
+
+### 2026-12-02 23:55: Pushed to GitHub
+
+- **Login:** this PC had no GitHub credentials, so the GitHub CLI (`gh` 2.106.0, environment `envs/gh.yml`) was installed and logged in as `alexgaaranes` through GitHub's device flow (approved by the user from their laptop). Only this repository uses it: `credential.https://github.com.helper` is set in the repo's local git config. The token is stored in plain text in `~/.config/gh/hosts.yml` on this PC; run `gh auth logout` to remove it.
+- **Push:** `git push origin main`: 25 commits, `69dd1a9..a0d12b7`, fast-forward. Verified on GitHub: 27 commits on `main`, all authored by alexgaaranes; `docs/` present; repository public.
+- **GitHub Pages:** not enabled yet (Settings → Pages → branch `main`, folder `/docs`).

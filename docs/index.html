@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VH59KT_2 Bud11 Genome: BIO 191 Capstone</title>
+<meta name="description" content="Hybrid de novo assembly and annotation of bacterial isolate VH59KT_2 (strain Bud11) from Oxford Nanopore and Illumina reads, compared across four assembly pipelines.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="layout">
+  <nav class="toc" aria-label="Sections">
+    <span class="eyebrow">Contents</span>
+    <ol>
+      <li><a href="#abstract">Abstract</a></li>
+      <li><a href="#introduction">Introduction</a></li>
+      <li><a href="#methods">Methods</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#discussion">Discussion</a></li>
+      <li><a href="#conclusion">Conclusion</a></li>
+      <li><a href="#references">References</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <header class="paper">
+      <span class="eyebrow">BIO 191 · Capstone project · Whole-genome sequence analysis and annotation</span>
+      <h1>Hybrid genome assembly and annotation of bacterial isolate VH59KT_2 (strain Bud11)</h1>
+      <div class="byline"><span>Authors: <em>to be added</em></span><span>University of the Philippines</span><span>Status: analysis in progress (December 2026)</span></div>
+      <p class="keywords">Keywords: de novo assembly · Oxford Nanopore R10.4.1 · Illumina · Flye · SPAdes · Unicycler · Polypolish · Bakta · MiGA</p>
+    </header>
+
+    <section id="abstract" aria-labelledby="abstract-h">
+      <h2 id="abstract-h">Abstract</h2>
+      <p>We sequenced isolate VH59KT_2 (strain Bud11) with Oxford Nanopore R10.4.1 long reads (≈55× after filtering) and Illumina 2 × 151 bp short reads (≈368× after trimming). We assembled its genome with four strategies from the course pipelines: long reads only (Flye with Medaka), long-read-first hybrid (plus Polypolish), short reads only (SPAdes) and short-read-first hybrid (Unicycler). The genome is about 5.59 Mb with 66.7% GC and has two large replicons of about 3.26 Mb and 2.33 Mb. A 118.6 kb region of the larger replicon has about half the read depth and lower GC than its surroundings. Long reads show it is integrated in most cells and absent in a minority.</p>
+      <p class="pending">Assembly quality comparison, species identification (MiGA TypeMat) and annotation (Bakta, RASTk) are still running or to be done; the abstract will be completed with their results.</p>
+    </section>
+
+    <section id="introduction" aria-labelledby="intro-h">
+      <h2 id="intro-h">Introduction</h2>
+      <p>Complete bacterial genomes show gene content and also genome structure: how many replicons a cell carries, where genes sit, and which regions are mobile. Long reads span repeats and close replicons into circles, while short reads give highly accurate bases. Combining them is now the standard route to a finished bacterial genome (Wick et al. 2023).</p>
+      <p>This project follows the BIO 191 workflow from reads to an annotated genome. It compares four assembly strategies on the same isolate and uses the best assembly for taxonomic identification and functional annotation.</p>
+      <p class="pending">Background on the isolate's source and the organism (after MiGA identification) to be added.</p>
+    </section>
+
+    <section id="methods" aria-labelledby="methods-h">
+      <h2 id="methods-h">Methods</h2>
+      <h3>Sequencing data</h3>
+      <p>Nanopore reads were generated on an R10.4.1 flow cell and basecalled with Dorado (<code>dna_r10.4.1_e8.2_400bps_sup@v4.3.0</code>). Illumina reads are paired-end 2 × 151 bp. No subsampling was applied: all reads that passed QC were used.</p>
+      <h3>Workflow</h3>
+      <div class="flow" role="img" aria-label="Workflow diagram">ONT reads ─ NanoPlot ─ Filtlong ──┬─ P1  Flye --nano-hq ─ Medaka ──────────────┐
+                                  └─ P2  (P1) ─ BWA mem -a ─ Polypolish ──────┤
+Illumina reads ─ FastQC ─ fastp ──┬─ P3  SPAdes --isolate ────────────────────┼─ QUAST · BUSCO · CheckM2
+                                  └─ P4  Unicycler (Illumina graph + ONT) ────┘        │
+                                                                         choose final assembly
+                                          MiGA TypeMat ─ Bakta ─ RASTk ─ AMRFinderPlus · ABRicate · mlst</div>
+      <div class="table-wrap">
+        <table>
+          <caption>Software and key settings</caption>
+          <thead><tr><th>Step</th><th>Tool (version)</th><th>Settings</th></tr></thead>
+          <tbody>
+            <tr><td>Long-read QC</td><td>NanoPlot 1.48.0; Filtlong 0.3.1</td><td><code>--min_length 1000 --keep_percent 95</code></td></tr>
+            <tr><td>Short-read QC</td><td>FastQC 0.13.0; fastp 1.4.0</td><td><code>--detect_adapter_for_pe --length_required 50</code></td></tr>
+            <tr><td>P1 assembly</td><td>Flye 2.9.7; Medaka 2.3.0</td><td><code>--nano-hq</code> (R10.4.1 SUP reads); Medaka <code>--bacteria</code></td></tr>
+            <tr><td>P2 polishing</td><td>BWA 0.7.19; Polypolish 0.7.1</td><td><code>bwa mem -a</code> per mate; <code>polypolish filter</code> + <code>polish</code></td></tr>
+            <tr><td>P3 assembly</td><td>SPAdes 4.3.0</td><td><code>--isolate</code>; contigs ≥ 1 kb kept</td></tr>
+            <tr><td>P4 assembly</td><td>Unicycler 0.5.1</td><td>Illumina graph bridged with filtered ONT reads</td></tr>
+            <tr><td>Assembly QC</td><td>QUAST 5.3.0; BUSCO 5.8.3; CheckM2 1.1.0</td><td>BUSCO <code>--auto-lineage-prok</code></td></tr>
+            <tr><td>Gene searches</td><td>AMRFinderPlus 3.12.8; ABRicate 1.4.0; mlst 2.35.0</td><td>VFDB and CARD databases</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Every command, its duration and its exit status are recorded in <a href="https://github.com/alexgaaranes/BIO191-Capstone/blob/main/logs/RUN_JOURNAL.md"><code>logs/RUN_JOURNAL.md</code></a>; decisions and problems are in <a href="https://github.com/alexgaaranes/BIO191-Capstone/blob/main/PROJECT_LOG.md"><code>PROJECT_LOG.md</code></a>.</p>
+    </section>
+
+    <section id="results" aria-labelledby="results-h">
+      <h2 id="results-h">Results</h2>
+
+      <h3>Read quality</h3>
+      <div class="table-wrap">
+        <table>
+          <caption>Table 1. Reads before and after quality control</caption>
+          <thead><tr><th>Reads</th><th class="num">Raw</th><th class="num">After QC</th><th>Note</th></tr></thead>
+          <tbody>
+            <tr><td>ONT reads</td><td class="num">31,620</td><td class="num">21,668</td><td>Filtlong kept 95.0% of bases</td></tr>
+            <tr><td>ONT bases</td><td class="num">325.4 Mb</td><td class="num">309.1 Mb</td><td>≈55× of 5.59 Mb</td></tr>
+            <tr><td>ONT read N50 / mean Q</td><td class="num">20,671 bp / Q21.0</td><td class="num">21,609 bp / Q22.0</td><td>87% of reads &gt; Q20 after filtering</td></tr>
+            <tr><td>Illumina reads (R1 + R2)</td><td class="num">13,909,890</td><td class="num">13,738,150</td><td>98.8% kept</td></tr>
+            <tr><td>Illumina bases</td><td class="num">2.10 Gb</td><td class="num">2.06 Gb</td><td>≈368×; Q30 95.2% → 95.9%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Assemblies</h3>
+      <div class="table-wrap">
+        <table>
+          <caption>Table 2. Assembly results by pipeline</caption>
+          <thead><tr><th>Pipeline</th><th class="num">Contigs</th><th class="num">Total length</th><th class="num">Largest contig</th><th>Closed replicons</th></tr></thead>
+          <tbody>
+            <tr><td>P1 Flye --nano-hq + Medaka</td><td class="num">4</td><td class="num">5,592,713 bp</td><td class="num">3,139,268 bp</td><td>2.33 Mb replicon</td></tr>
+            <tr><td>P2 P1 + Polypolish</td><td class="num">4</td><td class="num">5,592,705 bp</td><td class="num">3,139,264 bp</td><td>2.33 Mb replicon; 12 bases corrected</td></tr>
+            <tr><td>P3 SPAdes (contigs ≥ 1 kb)</td><td class="num">77</td><td class="num">5,459,845 bp</td><td class="num">391,503 bp</td><td>none (N50 146,492 bp)</td></tr>
+            <tr><td>P4 Unicycler</td><td class="num" colspan="4"><span class="pending" style="display:inline-block">running</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="bars" aria-label="Pipeline 1 contigs drawn to scale">
+        <div class="bar-row"><span>P1/P2 contigs, drawn to scale</span>
+          <div class="bar"><span style="flex:3139268;background:var(--chrom)"></span><span style="flex:118622;background:var(--elem)"></span><span style="flex:8353;background:var(--muted)"></span><span style="flex:2326467;background:var(--rep2)"></span></div></div>
+        <div class="legend"><span><i style="background:var(--chrom)"></i>3.14 Mb replicon</span><span><i style="background:var(--elem)"></i>118.6 kb element</span><span><i style="background:var(--muted)"></i>8.4 kb repeat</span><span><i style="background:var(--rep2)"></i>2.33 Mb replicon (circular)</span></div>
+      </div>
+
+      <div class="fig-row">
+        <figure><img src="assets/figures/p1_flye_graph.png" alt="Flye assembly graph: a closed 2.33 Mb circle and a 3.14 Mb contig joined to a 118.6 kb contig through a short repeat"><figcaption>Figure 1. Flye (P1) assembly graph drawn with Bandage. The 2.33 Mb replicon closes into a circle; the larger replicon is split at the 118.6 kb element.</figcaption></figure>
+        <figure><img src="assets/figures/p3_spades_graph.png" alt="SPAdes assembly graph with many contigs connected through repeats"><figcaption>Figure 2. SPAdes (P3) assembly graph. Short reads cannot bridge repeats, so the genome breaks into many contigs.</figcaption></figure>
+      </div>
+
+      <h3>A 118.6 kb element present in most, but not all, cells</h3>
+      <div class="table-wrap">
+        <table>
+          <caption>Table 3. Long reads supporting each structure of the element (MAPQ ≥ 20, ≥ 2 kb anchors)</caption>
+          <thead><tr><th>Structure</th><th class="num">Reads</th></tr></thead>
+          <tbody>
+            <tr><td>Single-copy control locus (expected depth for spanning reads)</td><td class="num">42</td></tr>
+            <tr><td>Element integrated: left border spanned</td><td class="num">13</td></tr>
+            <tr><td>Element integrated: right border spanned</td><td class="num">23</td></tr>
+            <tr><td>Element absent: chromosome joined across the site</td><td class="num">8</td></tr>
+            <tr><td>Element as a free circle</td><td class="num">0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The element has about 60% of the chromosome's read depth and lower GC (65.0% vs 66.8%), and one copy of a multi-copy 1.9 kb repeat sits at its border. The read evidence points to a mixed population: integrated in most cells, deleted in roughly 20–30%, with no detectable circular form.</p>
+
+      <h3>Assembly quality, taxonomy and annotation</h3>
+      <p class="pending">QUAST/BUSCO/CheckM2 comparison heatmap, MiGA TypeMat classification, Bakta and RASTk feature summaries, functional annotation, genome map, and resistance/virulence/MLST results.</p>
+    </section>
+
+    <section id="discussion" aria-labelledby="discussion-h">
+      <h2 id="discussion-h">Discussion</h2>
+      <p>The long-read assemblies resolved the 2.33 Mb replicon into a closed circle, while SPAdes broke the genome at repeats, as expected for short reads. Flye 2.9.7 (in both <code>--nano-hq</code> and <code>--nano-raw</code> modes) split the larger replicon at the 118.6 kb element, whereas an earlier Flye 2.9.6 run closed it with the element integrated. The read counts in Table 3 explain why: both structures exist in the culture, and assemblers resolve this kind of heterogeneity differently.</p>
+      <p class="pending">Choice of final assembly, identity of the organism, notable genes and potential applications.</p>
+    </section>
+
+    <section id="conclusion" aria-labelledby="conclusion-h">
+      <h2 id="conclusion-h">Conclusion</h2>
+      <p class="pending">To be written once QC, taxonomy and annotation are complete.</p>
+    </section>
+
+    <section id="references" aria-labelledby="refs-h">
+      <h2 id="refs-h">References</h2>
+      <ol class="refs">
+        <li>Bankevich A, et al. (2012). SPAdes: a new genome assembly algorithm and its applications to single-cell sequencing. <em>J Comput Biol</em> 19:455–477.</li>
+        <li>Chen S, et al. (2018). fastp: an ultra-fast all-in-one FASTQ preprocessor. <em>Bioinformatics</em> 34:i884–i890.</li>
+        <li>Chklovski A, et al. (2023). CheckM2: a rapid, scalable and accurate tool for assessing microbial genome quality using machine learning. <em>Nat Methods</em> 20:1203–1212.</li>
+        <li>De Coster W, Rademakers R (2023). NanoPack2: population-scale evaluation of long-read sequencing data. <em>Bioinformatics</em> 39:btad311.</li>
+        <li>Gurevich A, et al. (2013). QUAST: quality assessment tool for genome assemblies. <em>Bioinformatics</em> 29:1072–1075.</li>
+        <li>Kolmogorov M, et al. (2019). Assembly of long, error-prone reads using repeat graphs. <em>Nat Biotechnol</em> 37:540–546.</li>
+        <li>Li H, Durbin R (2009). Fast and accurate short read alignment with Burrows–Wheeler transform. <em>Bioinformatics</em> 25:1754–1760.</li>
+        <li>Simão FA, et al. (2015). BUSCO: assessing genome assembly and annotation completeness with single-copy orthologs. <em>Bioinformatics</em> 31:3210–3212.</li>
+        <li>Wick RR, et al. (2015). Bandage: interactive visualization of de novo genome assemblies. <em>Bioinformatics</em> 31:3350–3352.</li>
+        <li>Wick RR, et al. (2017). Unicycler: resolving bacterial genome assemblies from short and long sequencing reads. <em>PLoS Comput Biol</em> 13:e1005595.</li>
+        <li>Wick RR, Holt KE (2022). Polypolish: short-read polishing of long-read bacterial genome assemblies. <em>PLoS Comput Biol</em> 18:e1009802.</li>
+        <li>Wick RR, Judd LM, Holt KE (2023). Assembling the perfect bacterial genome using Oxford Nanopore and Illumina sequencing. <em>PLoS Comput Biol</em> 19:e1010905.</li>
+      </ol>
+    </section>
+
+    <footer>
+      Data and code: <a href="https://github.com/alexgaaranes/BIO191-Capstone">github.com/alexgaaranes/BIO191-Capstone</a>. Figures and tables on this page are copied from the repository by <code>scripts/build_site.sh</code>. Raw reads are not stored in the repository.
+    </footer>
+  </main>
+</div>
+<script>
+  // Highlight the section currently in view in the contents rail.
+  const links = [...document.querySelectorAll('nav.toc a')];
+  const byId = Object.fromEntries(links.map(a => [a.getAttribute('href').slice(1), a]));
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { links.forEach(a => a.classList.remove('active')); byId[e.target.id]?.classList.add('active'); } });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  document.querySelectorAll('main section[id]').forEach(s => io.observe(s));
+</script>
+</body>
+</html>

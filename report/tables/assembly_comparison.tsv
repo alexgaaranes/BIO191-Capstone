@@ -1,0 +1,18 @@
+	p1_flye_medaka	p2_flye_polypolish	p3_spades	p4_unicycler
+Contigs	4	4	77	7
+Contigs >= 1 kb	4	4	77	5
+Total length (bp)	5.593e+06	5.593e+06	5.46e+06	5.584e+06
+Largest contig (bp)	3.139e+06	3.139e+06	3.915e+05	3.139e+06
+N50 (bp)	3.139e+06	3.139e+06	1.465e+05	3.139e+06
+L50	1	1	14	1
+GC (%)	66.65	66.65	66.75	66.66
+N's per 100 kbp	0	0	0	0
+BUSCO bacteria_odb12 complete (%)	100	100	100	100
+BUSCO bacteria_odb12 missing (%)	0	0	0	0
+BUSCO verrucomicrobiota_odb12 complete (%)	67.5	67.5	67.3	67.5
+BUSCO verrucomicrobiota_odb12 duplicated (%)	1.8	1.8	1.8	1.8
+BUSCO verrucomicrobiota_odb12 fragmented (%)	1.5	1.5	1.5	1.5
+BUSCO verrucomicrobiota_odb12 missing (%)	30.9	30.9	31.2	30.9
+CheckM2 completeness (%)	100	100	100	100
+CheckM2 contamination (%)	0.08	0.02	0.03	0.02
+Coding density	0.875	0.875	0.875	0.875

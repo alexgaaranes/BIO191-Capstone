@@ -1,0 +1,40 @@
+# BUSCO version is: 5.8.3 
+# The lineage dataset is: verrucomicrobiota_odb12 (Creation date: 2026-05-22, number of genomes: 53, number of BUSCOs: 388)
+# Summarized benchmarking in BUSCO notation for file /home/rednuerocs/191/Project/results/qc_compare/assemblies/p1_flye_medaka.fasta
+# BUSCO was run in mode: prok_genome_prod
+# Gene predictor used: prodigal
+
+	***** Results: *****
+
+	C:67.5%[S:65.7%,D:1.8%],F:1.5%,M:30.9%,n:388	   
+	262	Complete BUSCOs (C)			   
+	255	Complete and single-copy BUSCOs (S)	   
+	7	Complete and duplicated BUSCOs (D)	   
+	6	Fragmented BUSCOs (F)			   
+	120	Missing BUSCOs (M)			   
+	388	Total BUSCO groups searched		   
+
+Assembly Statistics:
+	4	Number of scaffolds
+	4	Number of contigs
+	5592713	Total length
+	0.000%	Percent gaps
+	3 MB	Scaffold N50
+	3 MB	Contigs N50
+
+
+Dependencies and versions:
+	hmmsearch: 3.4
+	bbtools: None
+	prodigal: 2.6.3
+	python: sys.version_info(major=3, minor=11, micro=17, releaselevel='final', serial=0)
+	busco: 5.8.3
+	sepp: 4.5.6
+
+Placement file versions:
+	list_of_reference_markers.bacteria_odb12.2024-11-15.txt
+	tree.bacteria_odb12.2024-11-15.nwk
+	tree_metadata.bacteria_odb12.2024-11-15.txt
+	supermatrix.aln.bacteria_odb12.2024-11-15.faa
+	mapping_taxids-busco_dataset_name.bacteria_odb12.2024-11-15.txt
+	mapping_taxid-lineage.bacteria_odb12.2024-11-15.txt

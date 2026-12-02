@@ -1,0 +1,5 @@
+Name	Completeness	Contamination	Completeness_Model_Used	Translation_Table_Used	Coding_Density	Contig_N50	Average_Gene_Length	Genome_Size	GC_Content	Total_Coding_Sequences	Total_Contigs	Max_Contig_Length	Additional_Notes
+p1_flye_medaka	100.0	0.08	Neural Network (Specific Model)	11	0.875	3139268	335.25030800821355	5592713	0.67	4870	4	3139268	None
+p2_flye_polypolish	100.0	0.02	Neural Network (Specific Model)	11	0.875	3139264	335.18275154004107	5592705	0.67	4870	4	3139264	None
+p3_spades	100.0	0.03	Neural Network (Specific Model)	11	0.875	146492	334.7466414777498	5459845	0.67	4764	77	391503	None
+p4_unicycler	100.0	0.02	Neural Network (Specific Model)	11	0.875	3139270	335.1331689272503	5584291	0.67	4866	8	3139270	None

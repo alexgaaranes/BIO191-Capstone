@@ -44,7 +44,7 @@ AMR_ORGANISM=""                    # AMRFinder --organism, only if supported (am
 
 # ---- Chosen after the QC comparison (GUIDE.md, Part 5) ---------------------
 # One of: p1_flye_medaka  p2_flye_polypolish  p3_spades  p4_unicycler
-FINAL_PIPELINE=""
+FINAL_PIPELINE="p2_flye_polypolish"   # chosen 2026-12-02 after the QC comparison
 
 mkdir -p "$CLEAN" "$RES" "$DB" "$FIG" "$TABLES" "$LOGS"
 

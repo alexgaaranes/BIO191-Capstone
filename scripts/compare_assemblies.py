@@ -46,24 +46,36 @@ if q.exists():
             rows[name] = pd.to_numeric(qt[col], errors="coerce")
 
 # --- BUSCO ---------------------------------------------------------------
-busco = {}
+# With --auto-lineage-prok BUSCO writes a generic (domain, e.g. bacteria_odb12) and a specific
+# (placed lineage) summary. Both are shown, labelled with the lineage name, because a wrong
+# placement makes the specific score look low even for a complete genome.
+SUMMARY = re.compile(r"C:([\d.]+)%\[S:([\d.]+)%,D:([\d.]+)%\],F:([\d.]+)%,M:([\d.]+)%,n:(\d+)")
+busco = {"generic": {}, "specific": {}}
+lineages = {"generic": set(), "specific": set()}
 for asm_dir in sorted((qc_dir / "busco").glob("*")) if (qc_dir / "busco").exists() else []:
-    summaries = sorted(asm_dir.glob("short_summary.specific.*.txt")) or sorted(asm_dir.glob("short_summary*.txt"))
-    if not summaries:
+    for kind in ("generic", "specific"):
+        files = sorted(asm_dir.glob(f"short_summary.{kind}.*.txt"))
+        if kind == "specific" and not files:   # a run with a fixed -l lineage has no prefix
+            files = [f for f in sorted(asm_dir.glob("short_summary*.txt")) if ".generic." not in f.name]
+        if not files:
+            continue
+        text = files[0].read_text()
+        m = SUMMARY.search(text)
+        lin = re.search(r"lineage dataset is: (\S+)", text)
+        if m:
+            busco[kind][asm_dir.name] = dict(zip(["C", "S", "D", "F", "M", "n"], map(float, m.groups())))
+            lineages[kind].add(lin.group(1) if lin else "?")
+for kind, label in (("generic", "domain"), ("specific", "placed")):
+    if not busco[kind]:
         continue
-    text = summaries[0].read_text()
-    m = re.search(r"C:([\d.]+)%\[S:([\d.]+)%,D:([\d.]+)%\],F:([\d.]+)%,M:([\d.]+)%,n:(\d+)", text)
-    lin = re.search(r"lineage dataset is: (\S+)", text)
-    if m:
-        busco[asm_dir.name] = dict(zip(["C", "S", "D", "F", "M", "n"], map(float, m.groups())))
-        busco[asm_dir.name]["lineage"] = lin.group(1) if lin else "?"
-if busco:
-    b = pd.DataFrame(busco).T
-    rows["BUSCO complete (%)"] = b["C"].astype(float); direction["BUSCO complete (%)"] = True
-    rows["BUSCO duplicated (%)"] = b["D"].astype(float); direction["BUSCO duplicated (%)"] = False
-    rows["BUSCO fragmented (%)"] = b["F"].astype(float); direction["BUSCO fragmented (%)"] = False
-    rows["BUSCO missing (%)"] = b["M"].astype(float); direction["BUSCO missing (%)"] = False
-    print("BUSCO lineages used:", dict(b["lineage"]))
+    b = pd.DataFrame(busco[kind]).T
+    lin = "/".join(sorted(lineages[kind]))
+    for col, name, hib in (("C", "complete", True), ("D", "duplicated", False), ("F", "fragmented", False), ("M", "missing", False)):
+        if kind == "generic" and col in ("D", "F"):
+            continue  # keep the generic block short: complete + missing
+        key = f"BUSCO {lin} {name} (%)"
+        rows[key] = b[col].astype(float); direction[key] = hib
+    print(f"BUSCO {label} lineage: {lin}")
 
 # --- CheckM2 -------------------------------------------------------------
 ck = qc_dir / "checkm2" / "quality_report.tsv"
@@ -99,6 +111,11 @@ for metric in table.index:
     if hib is None or vals.nunique() <= 1:
         continue  # neutral rows (length, GC) or ties stay grey
     rng = vals.max() - vals.min()
+    # Treat trivial spreads as ties so colour never exaggerates noise:
+    # < 0.5 percentage points for % metrics, < 1% of the mean otherwise.
+    tol = 0.5 if "(%)" in metric else 0.01 * abs(vals.mean())
+    if rng < tol:
+        continue
     s = (vals - vals.min()) / rng
     score.loc[metric] = s if hib else 1 - s
 
@@ -123,7 +140,7 @@ ax.set_xticks(np.arange(-.5, len(table.columns)), minor=True)
 ax.set_yticks(np.arange(-.5, len(table.index)), minor=True)
 ax.grid(which="minor", color="white", linewidth=1.5); ax.tick_params(which="minor", length=0)
 ax.set_title("Assembly QC comparison – VH59KT_2 (Bud11)\n"
-             "colour: best (green) to worst (red) per row; grey = neutral or tied", fontsize=10)
+             "colour: best (green) to worst (red) per row; grey = neutral or tied\n(ties: spread < 0.5 percentage points for % rows, < 1% otherwise)", fontsize=10)
 fig.tight_layout()
 out_png.parent.mkdir(parents=True, exist_ok=True)
 fig.savefig(out_png, dpi=300)

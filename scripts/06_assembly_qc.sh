@@ -32,30 +32,37 @@ done
 [ ${#FILES[@]} -gt 0 ] || { echo "No assemblies found."; exit 1; }
 LABEL_CSV="$(IFS=,; echo "${LABELS[*]}")"
 
+FAILED=()   # each tool runs even if another fails; failures are listed (and set the exit code) at the end
+
 log "QUAST on ${#FILES[@]} assemblies"
 QREF=(); [ -s "$REF" ] && QREF=(-r "$REF") && echo "Using reference $REF"
-run quast quast.py "${FILES[@]}" -l "$LABEL_CSV" "${QREF[@]}" -o "$OUT/quast" --threads "$THREADS"
+run quast quast.py "${FILES[@]}" -l "$LABEL_CSV" "${QREF[@]}" -o "$OUT/quast" --threads "$THREADS" || FAILED+=(QUAST)
 
 log "BUSCO (${BUSCO_LINEAGE:-auto-lineage-prok})"
 LIN=(--auto-lineage-prok); [ -n "$BUSCO_LINEAGE" ] && LIN=(-l "$BUSCO_LINEAGE")
 for i in "${!FILES[@]}"; do
   run busco busco -i "${FILES[$i]}" -m genome "${LIN[@]}" -o "${LABELS[$i]}" --out_path "$OUT/busco" \
-      -c "$THREADS" --download_path "$DB/busco_downloads" -f
+      -c "$THREADS" --download_path "$DB/busco_downloads" -f || FAILED+=("BUSCO:${LABELS[$i]}")
 done
 
 log "CheckM2 (database downloaded once into databases/checkm2)"
 CK_DB="$(find "$DB/checkm2" -name '*.dmnd' 2>/dev/null | head -1 || true)"
 if [ -z "$CK_DB" ]; then
-  run checkm2 checkm2 database --download --path "$DB/checkm2"
-  CK_DB="$(find "$DB/checkm2" -name '*.dmnd' | head -1)"
+  run checkm2 checkm2 database --download --path "$DB/checkm2" || FAILED+=(CheckM2-download)
+  CK_DB="$(find "$DB/checkm2" -name '*.dmnd' 2>/dev/null | head -1 || true)"
 fi
-run checkm2 checkm2 predict -i "$OUT/assemblies" -x fasta -o "$OUT/checkm2" \
-    --threads "$THREADS" --database_path "$CK_DB" --force
+if [ -n "$CK_DB" ]; then
+  run checkm2 checkm2 predict -i "$OUT/assemblies" -x fasta -o "$OUT/checkm2" \
+      --threads "$THREADS" --database_path "$CK_DB" --force || FAILED+=(CheckM2)
+fi
 
 if [ -s "$REF" ]; then
   log "skani ANI of each assembly vs the reference"
-  run quast skani dist -r "$REF" -q "${FILES[@]}" -t "$THREADS" > "$OUT/skani_vs_ref.tsv"
+  run quast skani dist -r "$REF" -q "${FILES[@]}" -t "$THREADS" > "$OUT/skani_vs_ref.tsv" || FAILED+=(skani)
 fi
 
 log "Comparison table + heatmap"
-run plots python "$PROJECT/scripts/compare_assemblies.py" "$OUT" "$TABLES/assembly_comparison.tsv" "$FIG/assembly_qc_heatmap.png"
+run plots python "$PROJECT/scripts/compare_assemblies.py" "$OUT" "$TABLES/assembly_comparison.tsv" "$FIG/assembly_qc_heatmap.png" || FAILED+=(comparison)
+
+if [ ${#FAILED[@]} -gt 0 ]; then log "Finished with failures: ${FAILED[*]}"; exit 1; fi
+log "All QC tools finished"

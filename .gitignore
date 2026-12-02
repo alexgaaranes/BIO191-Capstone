@@ -91,7 +91,6 @@
 
 # ---- 9. Pipeline 4: Unicycler -----------------------------------------------
 /results/p4_unicycler/unicycler/*
-!/results/p4_unicycler/unicycler/assembly.fasta
 !/results/p4_unicycler/unicycler/assembly.gfa
 
 # ---- 10. Assembly QC: keep reports and summaries ----------------------------
@@ -100,6 +99,7 @@
 !/results/qc_compare/quast/basic_stats/
 /results/qc_compare/busco/*/*/
 /results/qc_compare/busco/*.log
+/results/qc_compare/busco/busco_downloads/
 /results/qc_compare/checkm2/*
 !/results/qc_compare/checkm2/quality_report.tsv
 

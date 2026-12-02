@@ -4,3 +4,5 @@ channels:
   - bioconda
 dependencies:
   - busco=5.8.3
+  - python=3.11      # BUSCO 5.8.3 auto-lineage fails with numpy 2.x (TypeError: only 0-dimensional arrays...)
+  - numpy<2

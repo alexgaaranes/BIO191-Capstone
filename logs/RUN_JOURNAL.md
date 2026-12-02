@@ -286,3 +286,35 @@ Written automatically by scripts/config.sh. One section per script run.
     - exit 0, 0h 00m 02s
 - [22:28:00] **All QC tools finished**
 - **Script finished 2026-12-02 22:28:00 with exit 0**
+
+## 08_prepare_final - 2026-12-02 22:43:18
+
+- Host: Rednuerocs, 8 CPUs, 5.8Gi RAM visible to WSL
+- Settings: THREADS=6 MEM_GB=5 FLYE_MODE=--nano-hq
+- Console log: `logs/08_prepare_final_20261202_224318.log`
+
+- [22:43:18] **Final assembly = p2_flye_polypolish; renaming contigs to VH59KT_2_contig_N**
+  - `[bio191-qc]` `seqkit replace -p \^\(\\S+\).\*\$ -r VH59KT_2_contig_\{nr\} results/qc_compare/assemblies/p2_flye_polypolish.fasta`
+    - exit 0, 0h 00m 00s
+  - `[bio191-qc]` `seqkit fx2tab -n -l -g results/final/VH59KT_2_final.fasta`
+    - exit 0, 0h 00m 00s
+  - `[bio191-qc]` `seqkit stats -a results/final/VH59KT_2_final.fasta`
+    - exit 0, 0h 00m 00s
+- [22:43:18] **Upload this file to MiGA, Bakta web and BV-BRC: results/final/VH59KT_2_final.fasta**
+- **Script finished 2026-12-02 22:43:18 with exit 0**
+
+## 08_prepare_final - 2026-12-02 22:43:26
+
+- Host: Rednuerocs, 8 CPUs, 5.8Gi RAM visible to WSL
+- Settings: THREADS=6 MEM_GB=5 FLYE_MODE=--nano-hq
+- Console log: `logs/08_prepare_final_20261202_224326.log`
+
+- [22:43:26] **Final assembly = p2_flye_polypolish; sorting by length (largest first) and renaming contigs to VH59KT_2_contig_N**
+  - `[bio191-qc]` `bash -c seqkit\ sort\ --by-length\ --reverse\ \'results/qc_compare/assemblies/p2_flye_polypolish.fasta\'\ \|\ seqkit\ replace\ -p\ \'\^\(\\S+\).\*\$\'\ -r\ \'VH59KT_2_contig_\{nr\}\'\ \>\ \'results/final/VH59KT_2_final.fasta\'`
+    - exit 0, 0h 00m 00s
+  - `[bio191-qc]` `seqkit fx2tab -n -l -g results/final/VH59KT_2_final.fasta`
+    - exit 0, 0h 00m 00s
+  - `[bio191-qc]` `seqkit stats -a results/final/VH59KT_2_final.fasta`
+    - exit 0, 0h 00m 00s
+- [22:43:26] **Upload this file to MiGA, Bakta web and BV-BRC: results/final/VH59KT_2_final.fasta**
+- **Script finished 2026-12-02 22:43:26 with exit 0**

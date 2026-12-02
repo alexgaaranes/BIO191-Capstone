@@ -139,7 +139,8 @@ Illumina reads ─ FastQC ─ fastp ──┬─ P3  SPAdes --isolate ───�
       <h3>Assembly quality</h3>
       <figure><img src="assets/figures/assembly_qc_heatmap.png" alt="Heatmap comparing the four assemblies on contiguity, BUSCO and CheckM2 metrics"><figcaption>Figure 3. QUAST, BUSCO and CheckM2 metrics for the four pipelines. Colour runs from best (green) to worst (red) within each row; grey marks ties or neutral rows.</figcaption></figure>
       <p>All four assemblies are complete and clean: CheckM2 estimates 100% completeness and at most 0.08% contamination, and BUSCO finds all 116 bacteria_odb12 markers. They differ in contiguity. The long-read and hybrid assemblies resolve the genome into a few large contigs (N50 3.14 Mb), while SPAdes yields 77 contigs (N50 146 kb). BUSCO's automatic lineage placement (Verrucomicrobiota) gives a lower 67.5% score for every assembly alike, which reflects the placement rather than missing genes.</p>
-      <p class="pending">Choice of the final assembly, MiGA TypeMat classification, Bakta and RASTk feature summaries, functional annotation, genome map, and resistance/virulence/MLST results.</p>
+      <p>We chose the Pipeline 2 assembly (Flye, Medaka and Polypolish) as the final genome for its base accuracy: four contigs, 5,592,705 bp, 66.65% GC.</p>
+      <p class="pending">MiGA TypeMat classification, Bakta and RASTk feature summaries, functional annotation, genome map, and resistance/virulence/MLST results.</p>
     </section>
 
     <section id="discussion" aria-labelledby="discussion-h">

@@ -112,8 +112,8 @@ GUIDE.md's *Web-tool log*.
 | [x] | 4 | P3: SPAdes (overnight) | `nohup bash scripts/04_p3_spades.sh > /dev/null 2>&1 &` | 3–8 h | | contigs, N50, any OOM/resume |
 | [x] | 5 | P4: Unicycler (overnight, after P3) | `nohup bash scripts/05_p4_unicycler.sh > /dev/null 2>&1 &` | 4–10 h | | circular=true count |
 | [x] | 6 | QC comparison (no reference) | `bash scripts/06_assembly_qc.sh` | 1–2 h | | BUSCO lineage picked, heatmap |
-| [ ] | 6 | Choose final assembly | Set `FINAL_PIPELINE` in `scripts/config.sh`; write the justification here | — | | which and why |
-| [ ] | 6 | Prepare upload file | `bash scripts/08_prepare_final.sh` | 1 min | | |
+| [x] | 6 | Choose final assembly | Set `FINAL_PIPELINE` in `scripts/config.sh`; write the justification here | — | | which and why |
+| [x] | 6 | Prepare upload file | `bash scripts/08_prepare_final.sh` | 1 min | | |
 | [ ] | 7 🌐 | MiGA TypeMat classification | https://uibk.microbial-genomes.org/ → `results/annotation/miga/` | hours (queue) | | closest type strain, ANI/AAI, p-values |
 | [ ] | 7 | Reference + QC with reference | Set `REF_ACCESSION`, `BUSCO_LINEAGE` → `bash scripts/07_get_reference.sh` → `bash scripts/06_assembly_qc.sh` | 1–2 h | | final choice still holds? |
 | [ ] | 8 🌐 | Bakta web annotation | https://bakta.computational.bio/ → `results/annotation/bakta_web/` | 0.5–2 h | | Bakta + DB version, complete=? |
@@ -261,3 +261,18 @@ Newest at the bottom. Copy the template for each work session.
 - **BUSCO caution:** auto-lineage placed the genome in Verrucomicrobiota (24/24 markers), which gives an apparently low 67.5%. The generic bacteria set and CheckM2 both show 100% completeness, so the low score reflects a doubtful lineage placement, not missing genes. Use MiGA's identification to choose the right lineage, then re-run BUSCO with `BUSCO_LINEAGE`.
 - **Heatmap:** `figures/assembly_qc_heatmap.png` now shows both BUSCO sets labelled by lineage, and treats spreads under 0.5 percentage points (or under 1% for other metrics) as ties, so trivial differences are not coloured.
 - **Next:** choose the final assembly (P2 is the strongest long-read hybrid; note the element question), `08_prepare_final.sh`, then the web steps (MiGA, Bakta, RASTk).
+
+### 2026-12-02 22:45: Final assembly chosen: P2 (Flye --nano-hq + Medaka + Polypolish)
+
+- **Decision (user):** P2 is the final genome. It has the most accurate bases (long-read assembly, Medaka, then Polypolish with ~368× Illumina), 100% CheckM2/BUSCO-bacteria completeness and 0.02% contamination. Trade-off noted: the 3.14 Mb replicon is not closed (the 118.6 kb element is a separate contig), whereas P4 closes both large replicons in the element-free form.
+- **Upload file:** `bash scripts/08_prepare_final.sh` → `results/final/VH59KT_2_final.fasta` (5,592,705 bp, 66.65% GC). Contigs are now sorted largest first before renaming (script updated):
+
+  | New name | Length (bp) | GC | Origin (P2 / Flye) |
+  |---|---|---|---|
+  | VH59KT_2_contig_1 | 3,139,264 | 66.78% | contig_1: large replicon, linear (element removed) |
+  | VH59KT_2_contig_2 | 2,326,466 | 66.58% | contig_2: second replicon, circular |
+  | VH59KT_2_contig_3 | 118,622 | 64.97% | contig_4: the 118.6 kb element |
+  | VH59KT_2_contig_4 | 8,353 | 62.16% | contig_5: repeat fragment (11× multiplicity) |
+
+- **For Bakta web:** do **not** tick "complete genome" (contigs 1, 3 and 4 are not circular).
+- **Next:** web steps with this file: MiGA TypeMat, Bakta web, BV-BRC RASTk (fill in the web-tool log in GUIDE.md).

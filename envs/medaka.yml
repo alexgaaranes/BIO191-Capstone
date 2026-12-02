@@ -1,0 +1,6 @@
+name: bio191-medaka
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - medaka

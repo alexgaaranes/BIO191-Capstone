@@ -1,0 +1,8 @@
+name: bio191-annot
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - ncbi-amrfinderplus
+  - abricate
+  - mlst

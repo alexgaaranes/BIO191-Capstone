@@ -1,0 +1,11 @@
+name: bio191-assembly
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - flye
+  - bwa
+  - samtools
+  - polypolish
+  - pypolca
+  - bandage

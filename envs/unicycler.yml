@@ -1,0 +1,6 @@
+name: bio191-unicycler
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - unicycler

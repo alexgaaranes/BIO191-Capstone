@@ -1,0 +1,6 @@
+name: bio191-busco
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - busco=5.8.3

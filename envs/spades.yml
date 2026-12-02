@@ -1,0 +1,6 @@
+name: bio191-spades
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - spades

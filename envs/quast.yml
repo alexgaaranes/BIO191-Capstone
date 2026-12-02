@@ -1,0 +1,9 @@
+name: bio191-quast
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - quast
+  - ncbi-datasets-cli
+  - skani
+  - setuptools   # QUAST 5.3 imports distutils, removed in Python 3.12+

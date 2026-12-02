@@ -1,0 +1,11 @@
+name: bio191-qc
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - fastp
+  - fastqc
+  - nanoplot
+  - filtlong
+  - seqkit
+  - pigz

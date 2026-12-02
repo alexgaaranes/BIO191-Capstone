@@ -1,0 +1,242 @@
+# Project log: BIO191 Capstone, VH59KT_2 (Bud11)
+
+A lab-notebook record of the project: what was done, when, with which command, what came out,
+and what went wrong. It complements the automatic logs:
+
+| Record | What it covers | Written by |
+|---|---|---|
+| **`PROJECT_LOG.md`** (this file) | Decisions, manual and web steps, problems and fixes, progress checklist | You, by hand, after each work session |
+| `logs/RUN_JOURNAL.md` | Every script run: each step, exact command, environment, duration, exit status | Automatic (`scripts/config.sh`) |
+| `logs/<script>_<date>_<time>.log` | Full console output of each script run (not in git) | Automatic |
+| `report/tables/tool_versions.tsv` | Versions of all installed tools | `scripts/record_versions.sh` |
+| `GUIDE.md` → *Web-tool log* | MiGA, Bakta web, BV-BRC jobs: settings, job IDs, versions | You, by hand |
+
+**How to keep it:** after each session, tick the checklist in Section 4 and add an entry in
+Section 5 using the [template](#entry-template). Write down anything surprising: odd numbers,
+errors, re-runs, changed settings. These notes become the report's Methods and Discussion
+("challenges").
+
+---
+
+## 1. Data
+
+| Item | Value |
+|---|---|
+| Sample | `VH59KT_2_sample_2_Bud11` |
+| Source | Provided by FIC; files dated 2026-09-06 in `ont and illumina reads (from FIC)/` |
+| Nanopore | `VH59KT_2_sample_2_Bud11_nanopore.fastq.gz`, 31,620 reads, 325.4 Mb, R10.4.1 flow cell `PBG46187`, Dorado basecaller model `dna_r10.4.1_e8.2_400bps_sup@v4.3.0`, barcode17, run started 2025-10-13 |
+| Illumina | `…_illumina_R1/R2.fastq.gz`, 13,909,890 reads (6.95 M pairs), 2 × 151 bp, instrument `LH00941` (flow cell `23F5NJLT3`) |
+| Expected genome | ~5.6 Mb, ~66.7% GC, 2 circular replicons (from the first run) |
+| Read depth | ONT ~58×, Illumina ~370× (no subsampling) |
+
+---
+
+## 2. Decisions
+
+| Date | Decision | Reason |
+|---|---|---|
+| 2026-12-02 | Run all **four** handout pipelines (P1 Flye, P2 Flye + Polypolish, P3 SPAdes, P4 Unicycler) | Instructor's pipeline page; compare strategies |
+| 2026-12-02 | **Skip subsampling**; use full read sets | Instructed |
+| 2026-12-02 | `flye --nano-hq` instead of `--nano-raw` | Reads are R10.4.1 SUP v4.3.0 (~Q21); handout recommends `--nano-hq` for such data |
+| 2026-12-02 | Add **Medaka** (`--bacteria`) to P1; P2 polishes the Medaka output | Basecaller model known from read headers; Wick et al. 2023 order |
+| 2026-12-02 | Choose the final genome **by QC** (QUAST, BUSCO, CheckM2), not in advance | Justify the choice with data |
+| 2026-12-02 | No reference at first; after **MiGA TypeMat** identifies the species, download the closest type strain and re-run QUAST | Organism unknown |
+| 2026-12-02 | Annotation on the web: **Bakta web** (full DB), **RASTk on BV-BRC**, **MiGA TypeMat**; AMRFinderPlus / ABRicate / mlst locally | Avoid large local databases; capstone-required tools |
+| 2026-12-02 | Main figure: **pipeline QC comparison heatmap**; also a circular genome map | User choice; genome map required by instructions |
+| 2026-12-02 | WSL limited to **6 GB RAM + 24 GB swap**, `THREADS=6`, `MEM_GB=5` | Laptop has 8 GB RAM |
+| 2026-12-02 | Guide and setup kept as repo files, committed locally; **not pushed** yet | User choice |
+
+---
+
+## 3. Work done
+
+### Before 2026-12-02: first run (another machine, `/home/lenovo/capstone-project/pipeline-2`)
+
+Times are from that machine's tool logs.
+
+| When | Step | Command / tool | Result |
+|---|---|---|---|
+| 2026-11-20 00:33 | ONT QC | NanoPlot 1.48.0 | 31,620 reads, N50 20.7 kb, median Q23.6 |
+| (not logged) | ONT filtering | Not recorded; most likely `filtlong --min_length 1000 --keep_percent 95` (re-running that on 2026-12-02 gave exactly the same 21,668 reads / 309,126,841 bp) | 21,668 reads, 309 Mb (95%), min 2,390 bp |
+| (not logged) | Illumina trimming | fastp 1.0.1 `--detect_adapter_for_pe --length_required 50` | 13.76 M reads kept (98.9%) |
+| 2026-11-20 01:12–01:32 | Assembly | `flye --nano-raw … --threads 8` (Flye 2.9.6) | 2 circular contigs: 3,257,901 bp (51×) + 2,326,466 bp (61×) |
+| 2026-11-22 | Polishing | `bwa mem -a` (0.7.19) per mate → Polypolish filter + polish | `VH59KT_2_polished.fasta`, 5,584,367 bp, 66.66% GC |
+| 2026-11-24 | GitHub | Repo `alexgaaranes/BIO191-Capstone`: initial commit + README | Small result files only; reads and SAMs git-ignored |
+
+### 2026-12-02: reset and setup for the four-pipeline workflow (this laptop, WSL Ubuntu 22.04)
+
+| Time | Step | What was done | Result / notes |
+|---|---|---|---|
+| ~05:20 | Review | Inspected folder: reads, fastp/NanoPlot reports, Flye output, 4 SAM files (~12 GB) | Reconstructed the first-run pipeline (above) |
+| 05:27 | Adopt GitHub repo | `git remote add origin https://github.com/alexgaaranes/BIO191-Capstone.git`; `git fetch origin`; `git reset origin/main`; `git branch --set-upstream-to=origin/main main`; `git checkout -- .gitignore README.md` | Local `main` = `origin/main`; tracked files were byte-identical to local copies |
+| ~05:30 | Clean-up | Deleted git-ignored intermediates **except the original reads**: 4 SAM files, trimmed/filtered/duplicate FASTQs, BWA index, Flye stage folders and log, per-plot NanoPlot HTML and log | Folder 14 GB → 1.3 GB. `git clean -X` was **not** used because it would also delete the raw-read folder |
+| 05:39 | WSL memory | Created `C:\Users\Rednuerocs\.wslconfig`: `memory=6GB`, `processors=8`, `swap=24GB` | Takes effect only after a full `wsl --shutdown` |
+| 05:39 | Folder layout | `git mv` first-run outputs → `archive/first_run/`; created `data/raw` (symlinks `ont.fastq.gz`, `illumina_R1/R2.fastq.gz`), `envs/`, `scripts/`, `results/`, `databases/`, `figures/`, `report/tables/`, `logs/` | Raw reads untouched |
+| 05:40–05:55 | Environments | `bash scripts/00_setup_envs.sh` (micromamba, one env per tool group) | 9 of 10 installed. **BUSCO failed**: dependency solve killed (out of memory at the 3 GB limit) |
+| ~05:45 | Scripts + guide | Wrote `scripts/config.sh`, `01`–`10`, `compare_assemblies.py`, `summarize_annotation.py`, `genome_map.py`, `record_versions.sh`, `GUIDE.md` | Step logging to `logs/RUN_JOURNAL.md` built into `config.sh` (requested) |
+| ~05:46 | Test logging | Throw-away test script in the scratch area | Commands, durations and non-zero exits recorded correctly |
+| ~05:50 | BUSCO retry | Pinned `busco=5.8.3` in `envs/busco.yml`, re-ran installer | Killed again (out of memory); deferred until WSL restart |
+| ~05:55 | Test figures | Ran heatmap, genome map and annotation summary on **mock** data | Fixed: pyCirclize `fill_between` argument; GO-term prefix in the functional table |
+| 05:57 | Smoke tests | `Bandage image` headless on the archived graph; `quast.py --version` | Bandage OK. **QUAST 5.3.0 crashed**: `No module named 'distutils'` (Python 3.13) |
+| 05:58 | QUAST fix | `micromamba install -n bio191-quast setuptools`; added `setuptools` to `envs/quast.yml` | QUAST v5.3.0 runs; test on the archived assembly OK |
+| 06:0x | WSL restart (attempts 1–2) | Restart from Windows | Did **not** take effect: VM uptime unchanged (still 3.8 GiB, 1 GB swap) |
+| 06:20 | WSL restart (attempt 3) | `wsl.exe --shutdown` run from inside the session | Worked: **5.8 GiB RAM, 24 GiB swap, 8 CPUs** |
+| 06:26 | BUSCO | `bash scripts/00_setup_envs.sh busco` | BUSCO 5.8.3 installed; all 10 environments working |
+| 06:26 | Versions | `bash scripts/record_versions.sh` | `report/tables/tool_versions.tsv` |
+| 06:27 | Commit | Repo-local identity `alexgaaranes <aaaranes@up.edu.ph>`; commit `84619cf` | One commit ahead of `origin/main`; not pushed |
+
+**Installed versions** (`report/tables/tool_versions.tsv`): NanoPlot 1.48.0, Filtlong 0.3.1,
+FastQC 0.13.0, fastp 1.4.0, SeqKit 2.14.0, Flye 2.9.7, BWA 0.7.19, samtools 1.24,
+Polypolish 0.7.1, Pypolca 0.5.0, Bandage 0.9.0, Medaka 2.3.0, SPAdes 4.3.0, Unicycler 0.5.1,
+QUAST 5.3.0, skani 0.4.0, NCBI Datasets 18.42.0, BUSCO 5.8.3, CheckM2 1.1.0,
+AMRFinderPlus 3.12.8, ABRicate 1.4.0, mlst 2.35.0, pyCirclize 1.10.1.
+
+Note for the report: fastp (1.4.0 vs 1.0.1) and Flye (2.9.7 vs 2.9.6) are newer than in the
+first run.
+
+---
+
+## 4. Steps to do (checklist)
+
+Tick each box and fill in the date and a short note. GUIDE.md has the details for each part.
+Script steps log themselves to `logs/RUN_JOURNAL.md`; web steps (🌐) must be logged by hand in
+GUIDE.md's *Web-tool log*.
+
+| ✓ | Part | Step | Command / where | Est. time | Date done | Notes (key numbers, problems) |
+|---|---|---|---|---|---|---|
+| [x] | Setup | Environments, WSL memory, guide | Section 3 above | — | 2026-12-02 | All 10 envs OK |
+| [ ] | Setup | Push setup to GitHub (optional) | `git push origin main` | 1 min | | |
+| [x] | 1 | Read QC, filtering, trimming | `bash scripts/01_read_qc.sh` | 0.5 h | 2026-12-02 | ONT 21,668 reads / 309.1 Mb (~55×); Illumina 13.74 M reads / 2.06 Gb (~368×), Q30 95.9% |
+| [ ] | 2 | P1: Flye `--nano-hq` + Medaka | `bash scripts/02_p1_flye_medaka.sh` | 1–2 h | | contigs, circular?, coverage |
+| [ ] | 3 | P2: BWA + Polypolish | `bash scripts/03_p2_polypolish.sh` | 1–2 h | | lengths unchanged? |
+| [ ] | 4 | P3: SPAdes (overnight) | `nohup bash scripts/04_p3_spades.sh > /dev/null 2>&1 &` | 3–8 h | | contigs, N50, any OOM/resume |
+| [ ] | 5 | P4: Unicycler (overnight, after P3) | `nohup bash scripts/05_p4_unicycler.sh > /dev/null 2>&1 &` | 4–10 h | | circular=true count |
+| [ ] | 6 | QC comparison (no reference) | `bash scripts/06_assembly_qc.sh` | 1–2 h | | BUSCO lineage picked, heatmap |
+| [ ] | 6 | Choose final assembly | Set `FINAL_PIPELINE` in `scripts/config.sh`; write the justification here | — | | which and why |
+| [ ] | 6 | Prepare upload file | `bash scripts/08_prepare_final.sh` | 1 min | | |
+| [ ] | 7 🌐 | MiGA TypeMat classification | https://uibk.microbial-genomes.org/ → `results/annotation/miga/` | hours (queue) | | closest type strain, ANI/AAI, p-values |
+| [ ] | 7 | Reference + QC with reference | Set `REF_ACCESSION`, `BUSCO_LINEAGE` → `bash scripts/07_get_reference.sh` → `bash scripts/06_assembly_qc.sh` | 1–2 h | | final choice still holds? |
+| [ ] | 8 🌐 | Bakta web annotation | https://bakta.computational.bio/ → `results/annotation/bakta_web/` | 0.5–2 h | | Bakta + DB version, complete=? |
+| [ ] | 8 🌐 | RASTk on BV-BRC | https://www.bv-brc.org/ → `results/annotation/rastk/` | hours (queue) | | job ID |
+| [ ] | 8 🌐 | eggNOG-mapper (optional) | http://eggnog-mapper.embl.de/ → `results/annotation/eggnog/` | hours | | |
+| [ ] | 9 | AMR, virulence, MLST | `bash scripts/09_gene_searches.sh` | 10 min | | hits and which replicon |
+| [ ] | 10 | Tables + genome map | `bash scripts/10_annotation_summary.sh` | 5 min | | CDS, tRNA, rRNA counts |
+| [ ] | 11 | Final tool versions | `bash scripts/record_versions.sh` | 2 min | | |
+| [ ] | 11 | Commit results | `git add -A && git commit -m "…"` (then push) | 1 min | | |
+| [ ] | 11 | Write report PDF | Structure in GUIDE.md Part 11 | days | | |
+
+---
+
+## 5. Session entries
+
+Newest at the bottom. Copy the template for each work session.
+
+### Entry template
+
+```markdown
+### YYYY-MM-DD HH:MM: <short title>
+- **Goal:** what you set out to do
+- **Ran:** script(s) or web tool(s); for scripts, see logs/RUN_JOURNAL.md (section <script> - <date>)
+- **Settings changed:** e.g. THREADS 6→4, FINAL_PIPELINE=…, none
+- **Results:** key numbers (contigs, N50, BUSCO C%, CheckM2, species, CDS count…)
+- **Problems / fixes:** errors, re-runs, workarounds
+- **Next:** the next step
+```
+
+### 2026-12-02 06:30: Setup complete
+
+- **Goal:** Prepare the folder, tools and guide for the four-pipeline workflow.
+- **Ran:** setup only (Section 3); no analysis on the real reads yet.
+- **Settings changed:** `.wslconfig` 6 GB / 24 GB swap; `config.sh` defaults (THREADS=6, MEM_GB=5, `--nano-hq`).
+- **Results:** all 10 environments installed and versions recorded; scripts tested on mock data.
+- **Problems / fixes:** BUSCO solve out of memory → fixed by the WSL restart; QUAST `distutils` error → added `setuptools`; WSL needed `wsl --shutdown` (closing the window was not enough).
+- **Next:** Part 1, `bash scripts/01_read_qc.sh`.
+
+### 2026-12-02 06:31: Part 1 read QC
+
+- **Goal:** QC, filter and trim both read sets (capstone task 1).
+- **Ran:** `bash scripts/01_read_qc.sh`, twice. See `logs/RUN_JOURNAL.md`, sections `01_read_qc - 2026-12-02 06:31:23` (failed) and `06:33:38` (OK, about 4 min).
+- **Settings changed:** none (Filtlong `--min_length 1000 --keep_percent 95`; fastp `--detect_adapter_for_pe --length_required 50`).
+- **Results:**
+
+  | Reads | Raw | After QC | Kept |
+  |---|---|---|---|
+  | ONT reads | 31,620 | 21,668 | 68.5% of reads |
+  | ONT bases | 325,395,572 | 309,126,841 | 95.0% of bases (~55× of 5.58 Mb) |
+  | ONT read N50 / mean Q | 20,671 bp / Q21.0 | 21,609 bp / Q22.0 | min length 500 → 2,390 bp |
+  | ONT reads > Q20 | 81.6% | 87.2% | |
+  | Illumina reads (R1+R2) | 13,909,890 | 13,738,150 | 98.8% |
+  | Illumina bases | 2,100,393,390 | 2,056,620,548 | 97.9% (~368×) |
+  | Illumina Q20 / Q30 | 98.8% / 95.2% | 99.1% / 95.9% | |
+  | Illumina GC | 65.7% | 65.8% | |
+
+  fastp removed 96,062 low-quality, 66,790 too-short, 8,644 N-rich and 244 adapter-dimer reads; it trimmed adapters from 486,529 reads (Nextera/Tn5 adapter `CTGTCTCTTATACACATCT`). Duplication was 11.4% and the insert-size peak 271 bp.
+- **Comparison with the first run:** the ONT filtered set is identical (same Filtlong settings). fastp 1.4.0 kept 21,610 fewer reads than fastp 1.0.1 (13,738,150 vs 13,759,760), mostly from a stricter too-short count (66,790 vs 43,070) and a new adapter-dimer filter. Report the fastp version.
+- **FastQC flags (raw and trimmed), all expected:**
+  - *Per base sequence content* FAIL: Tn5/Nextera insertion bias in the first ~10 bases.
+  - *Sequence duplication* FAIL: ~370× depth on a 5.6 Mb genome, so identical reads arise by chance.
+  - *Per sequence GC* WARN: FastQC assumes a normal distribution; the genome is 66% GC.
+  - *Per tile quality* FAIL: local flow-cell tile effects; only a small share of reads is affected.
+  - *Overrepresented* WARN, raw R2 only: poly-G reads (0.19%), a two-colour chemistry artefact (instrument `LH00941`). Gone after fastp.
+  - *Sequence length distribution* WARN, trimmed only: reads trimmed to 50–151 bp, expected.
+- **Problems / fixes:** the first attempt failed at FastQC (exit 2, `unrecognized arguments: -o`). FastQC 0.13.0 has a new command line that only accepts `--outdir`; fixed in `scripts/01_read_qc.sh` and re-ran the whole script.
+- **Next:** Part 2, `bash scripts/02_p1_flye_medaka.sh`.
+
+### 2026-12-02 06:58: Pipeline 1 Flye result
+
+- **Ran:** `bash scripts/02_p1_flye_medaka.sh` (started 06:39). Flye `--nano-hq` finished in 6 min; Medaka is running.
+- **Results:** Flye gave **4 contigs** (5,592,704 bp): contig_1 3,139,262 bp (51×, linear, 66.78% GC), contig_4 118,622 bp (31×, linear, 64.97% GC), contig_5 8,353 bp (11×, repeat, 62.16% GC) and contig_2 2,326,467 bp (62×, **circular**, 66.58% GC). In the graph, contig_1 and contig_4 are joined by a 1.9 kb repeat (edge 3, 56×). 3,139,262 + 118,622 + ~1.9 kb ≈ the first run's single 3,257,901 bp circle.
+- **Interpretation (to test):** the 118.6 kb piece has about half the chromosome's coverage and lower GC, consistent with a mobile element or plasmid that is integrated in some cells and a free circle in others. The first run's `--nano-raw` assembly collapsed this into one circle.
+- **Decision pending:** check the reads across the junctions first (recommended), keep the 4-contig result, or re-run with `--nano-raw`.
+
+### 2026-12-02 08:30: Overnight run started (unattended)
+
+- **Instruction:** keep the pipelines running and resolve issues overnight. No pushes, no web steps.
+- **Pipeline 1 finished** 08:28. Medaka took **1 h 44 min** on the CPU (estimate was 20–60 min). The Medaka assembly is `results/p1_flye/p1_flye_medaka.fasta`: contig_1 3,139,268 bp, contig_2 2,326,470 bp, contig_4 118,622 bp, contig_5 8,353 bp. Medaka changed lengths by only a few bp.
+- **Element structure check** (`scripts/02b_structure_check.sh`, `scripts/junction_reads.py`): mapped the filtered ONT reads to the first run's single 3,257,901 bp circle, where the element sits at 1,505,893–1,624,515. The 1.9 kb repeat is a multi-copy sequence (11+ near-identical copies in the chromosome, likely an insertion sequence); one copy sits at the element's right border (1,622,574–1,624,523).
+
+  | Reads (MAPQ ≥ 20, ≥ 2 kb anchors) | Count |
+  |---|---|
+  | Spanning a single-copy control locus (2.5 Mb) | 42 |
+  | Running through the left border (element integrated) | 13 |
+  | Running through the right border (element integrated) | 23 |
+  | Jumping from the left border straight to the repeat copy (element deleted) | 8 |
+  | Joining the element's end to its start (free circle) | **0** |
+
+  A looser search confirmed it: all 8 reads linking the two borders are empty-site reads.
+- **Interpretation:** a mixed population. Most cells carry the ~116.7 kb element in the chromosome; a minority (roughly 20–30%) have lost it, leaving one copy of the repeat; no free circular form is detectable. This fits the element's ~60% relative coverage and lower GC (65.0% vs 66.8%), which suggests a mobile or horizontally acquired region. The first run's single closed chromosome (`--nano-raw`) is the **majority structure**; the `--nano-hq` graph drew the minority (deleted) form as a separate loop.
+- **Decision (overnight):** keep Pipeline 1/2 (`--nano-hq`) as planned *and* add variants **P1b** (Flye `--nano-raw` + Medaka, the handout's literal command) and **P2b** (+ Polypolish). They run before SPAdes, so the QC comparison includes a closed-chromosome candidate. The user should confirm the final choice.
+- **Runner change:** `scripts/run_overnight.sh` was stopped (SIGKILL; Pipeline 2 kept running) and replaced by `scripts/run_overnight2.sh`: P2 → P1b → P2b → preliminary QC → P3 SPAdes → P4 Unicycler → final QC. Heavy steps retry with fewer threads. Per-step summary: `logs/overnight_status.tsv`.
+- **Script fixes:** `THREADS`, `MEM_GB` and `FLYE_MODE` can be overridden from the environment; SPAdes resumes with `--restart-from last` (accepts new thread/memory values); Unicycler clears an incomplete run before retrying.
+
+### 2026-12-02 14:30: P2 done; P1b shows the split is a Flye-version effect; switched to P1c/P2c
+
+- **P2 (Polypolish on P1 Medaka)** finished 10:44: BWA alignments took ~5 min, but `polypolish filter` took **2 h 8 min** (large SAMs on 6 GB RAM, swapping). Polypolish changed only **12 positions** (contig_1: 8, contig_2: 4), so Medaka had already corrected almost everything. Output: `results/p2_polypolish/p2_flye_polypolish.fasta`.
+- **P1b (Flye 2.9.7 `--nano-raw` + Medaka)** finished 14:26 (Flye 1 h 27 min, Medaka 2 h 14 min). Flye *again* split the replicon: contig_3 3,139,268 bp + contig_5 118,627 bp (linear) + contig_2 2,326,466 bp (circular). The first run's single circle was therefore **not** caused by `--nano-raw`; it comes from Flye 2.9.6 vs 2.9.7 (or run-to-run differences in repeat resolution).
+- **P2b stopped** (14:28) as redundant: it would only polish the same split structure as P2. Partial output removed.
+- **New P1c/P2c:** Medaka (`scripts/02d_p1c_integrated_medaka.sh`), then Polypolish (`scripts/03c_p2c_polypolish.sh`), on the **first run's Flye 2.9.6 assembly** (same filtered reads; integrated 3,257,901 bp chromosome + 2,326,466 bp replicon, both circular). This gives a polished assembly of the majority structure for the comparison.
+- **Runner:** `scripts/run_overnight3.sh`: P1c → P2c → preliminary QC → P3 SPAdes → P4 Unicycler → final QC.
+
+### 2026-12-02 17:36: Core pipelines first; extras set aside as optional (user request)
+
+- **User request:** run only the four required pipelines to completion, keep their results separate, and leave the extras for later.
+- **Stopped:** runner 3 and P2c (Polypolish on the integrated circle) at 17:30, mid-filter; partial output deleted.
+- **Moved to optional extras:**
+  - scripts → `scripts/extras/`: `element_structure_check.sh`, `junction_reads.py`, `p1b_flye_raw.sh`, `p2b_polypolish.sh`, `p1c_integrated_medaka.sh`, `p2c_polypolish.sh`, and the old runners;
+  - outputs → `results/extras/` (`structure_check/`, `p1b_flye_raw/`, `p1c_integrated/`), `figures/extras/`, `report/tables/extras/`.
+  - Finished extras kept: element read counts, P1b (`--nano-raw`) assembly, P1c (integrated, Medaka) assembly. Not yet run: P2c (`bash scripts/extras/p2c_polypolish.sh`, ~2.5 h).
+- **QC change:** `scripts/06_assembly_qc.sh` now compares only the core four (P1 Medaka, P2, P3, P4) by default; `INCLUDE_EXTRAS=1` adds the extras.
+- **Now running:** `scripts/run_core.sh` (started 17:36): P3 SPAdes → P4 Unicycler → core QC. Status lines in `logs/overnight_status.tsv`.
+
+### 2026-12-02 18:50: Results-only .gitignore and large-file guard
+
+- **Why:** preparing the repository for a GitHub Pages "digital twin" of the paper (abstract to conclusion). The old rules would have committed ~1.4 GB, mostly Unicycler's internal SPAdes read cache (`spades_assembly/.bin_reads`, 800 MB) and k-mer temp files.
+- **New `.gitignore`:** organised in 13 sections. For each tool output folder it ignores everything (`dir/*`) and re-allows only result files (final FASTA, assembly graphs, `assembly_info.txt`, QC reports and summaries). Reads, alignments, indexes, `.fastg`, `.hdf`, databases, console logs and Bakta's large JSON are never committed. Result: ~71 MB of new results, no single file over 5.5 MB.
+- **Guard:** `scripts/check_large_files.sh` runs as a pre-commit hook (`.githooks/pre-commit`, enabled with `git config core.hooksPath .githooks`). It blocks staged files over 25 MB and any reads/SAM/BAM. Tested with a 30 MB dummy file (blocked).
+- **Status:** P3 SPAdes finished 18:09 in 33 min (761 contigs; 77 ≥ 1 kb, 5.46 Mb, N50 146.5 kb). P4 Unicycler running since 18:09.
+
+### 2026-12-02 18:55: Commit history regrouped; GitHub Pages folder created
+
+- **History:** local commits regrouped into logical batches (chore → archive move → environments → core scripts → extras → docs → results per part → logs → Pages site) with `git reset --mixed origin/main` and batch re-commits. Working files were not touched, so the running Unicycler job was unaffected. Files that are not part of the project record are kept out of git (listed in `.git/info/exclude`, which is never committed).
+- **GitHub Pages folder `docs/`:** `index.html` (paper layout: Abstract to References, results filled in so far, yellow "Pending" blocks for the rest), `assets/css/style.css`, `assets/figures/`, `data/`, `.nojekyll` and `README.md` (how to enable Pages: Settings → Pages → branch `main`, folder `/docs`).
+- **`scripts/build_site.sh`:** copies `figures/` and `report/tables/` into `docs/` and strips this PC's absolute paths from the public table copies. Read-only outside `docs/`.

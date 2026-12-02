@@ -4,7 +4,12 @@ Hybrid *de novo* genome assembly of sample `VH59KT_2_sample_2_Bud11`, using
 Oxford Nanopore long reads to build the assembly and Illumina paired-end short
 reads to polish it.
 
-## Results
+> **Capstone workflow:** see [`GUIDE.md`](GUIDE.md) for the full four-pipeline workflow
+> (scripts in `scripts/`, environments in `envs/`, step logs in `logs/RUN_JOURNAL.md`).
+> The results below are from the **first run** (November 2026), now kept in
+> [`archive/first_run/`](archive/first_run/).
+
+## First-run results
 
 | Metric | Value |
 |---|---|
@@ -19,9 +24,9 @@ reads to polish it.
 | `contig_1` | 3,257,901 | 3,257,902 | 66.71% | 51x | Yes |
 | `contig_2` | 2,326,466 | 2,326,465 | 66.58% | 61x | Yes |
 
-The final assembly is [`VH59KT_2_polished.fasta`](VH59KT_2_polished.fasta).
+The final assembly is [`archive/first_run/VH59KT_2_polished.fasta`](archive/first_run/VH59KT_2_polished.fasta).
 
-![Flye assembly graph showing two circular contigs](flye_graph.png)
+![Flye assembly graph showing two circular contigs](archive/first_run/flye_graph.png)
 
 ## Approach
 
@@ -98,14 +103,14 @@ The local SAM files have extra `-001` to `-004` suffixes in their names.
 
 | Path | Description |
 |---|---|
-| `VH59KT_2_polished.fasta` | Final polished assembly |
-| `flye/assembly.fasta` | Draft assembly |
-| `flye/assembly_graph.gfa`, `.gv` | Assembly graph |
-| `flye/assembly_info.txt` | Contig length, coverage and circularity |
-| `flye/params.json` | Flye run parameters |
-| `flye_graph.png` | Assembly graph image |
-| `fastp.html`, `fastp.json` | Short-read QC reports |
-| `nanoplot/` | Long-read QC report, statistics and PNG plots |
+| `GUIDE.md` | Step-by-step capstone guide (four pipelines, QC, MiGA, Bakta, RASTk, report) |
+| `scripts/` | Pipeline scripts in run order; settings in `scripts/config.sh` |
+| `envs/` | Micromamba environment files, one per tool group |
+| `PROJECT_LOG.md` | Lab notebook: decisions, setup history, progress checklist, session entries |
+| `logs/RUN_JOURNAL.md` | Automatic record of every step and command run |
+| `data/raw/` | Symlinks to the original reads (not in git) |
+| `results/`, `figures/`, `report/tables/` | Outputs of the new runs |
+| `archive/first_run/` | First run: `VH59KT_2_polished.fasta`, `flye/`, `fastp.*`, `nanoplot/`, `flye_graph.png` |
 
 ## Ignored files
 

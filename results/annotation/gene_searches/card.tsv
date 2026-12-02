@@ -1,0 +1,2 @@
+#FILE	SEQUENCE	START	END	STRAND	GENE	COVERAGE	COVERAGE_MAP	GAPS	%COVERAGE	%IDENTITY	DATABASE	ACCESSION	PRODUCT	RESISTANCE
+/home/rednuerocs/191/Project/results/annotation/bakta_web/VH59KT_2.fna	contig_1	673034	676114	+	ceoB	1-3081/3084	========/======	23/50	99.09	80.46	card	U97042.1:1263-4347	ceoB is a cytoplasmic membrane component of the CeoAB-OpcM efflux pump.	aminoglycoside;fluoroquinolone

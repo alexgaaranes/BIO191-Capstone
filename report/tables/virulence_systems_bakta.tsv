@@ -1,0 +1,9 @@
+system	CDS	per_contig	example_genes
+Type III secretion (hrp/hrc cluster)	32	contig_1: 27, contig_2: 5	fliP, hrcA, hrpA, hrpB, hrpB1, hrpB2, hrpB4, hrpB7, hrpD5, sctC, sctJ, sctL
+Type III effectors (Rip / avirulence)	57	contig_1: 39, contig_2: 17, contig_3: 1	avrA, ripC1, ripD, ripG7, ripN, ripO1, ripR, ripU, ripZ
+Exopolysaccharide (EPS, eps genes)	7	contig_1: 7	epsA, epsB, epsE, epsF, epsG, epsP
+Plant cell-wall degrading enzymes	6	contig_1: 4, contig_2: 2	egl, pglA, pgu1
+Quorum sensing / virulence regulators (phc)	1	contig_1: 1	phcA
+Type VI secretion	15	contig_1: 14, contig_2: 1	tagF, tssA, tssB, tssC, tssD, tssE, tssF, tssG, tssH, tssJ, tssK, tssM
+Type IV pili / twitching	32	contig_1: 28, contig_2: 4	pilB, pilC, pilD, pilE, pilJ, pilL, pilM, pilN, pilO, pilP, pilQ, pilT
+Flagellar motility	48	contig_1: 46, contig_2: 2	flgA, flgB, flgC, flgD, flgE, flgF, flgG, flgH, flgI, flgJ, flgK, flgL

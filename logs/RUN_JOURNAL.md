@@ -224,3 +224,65 @@ Written automatically by scripts/config.sh. One section per script run.
 
 - [18:09:41] **Unicycler hybrid (SPAdes memory cap 5 GB, 6 threads)**
   - `[bio191-unicycler]` `unicycler -1 data/clean/trim_R1.fastq.gz -2 data/clean/trim_R2.fastq.gz -l data/clean/ont_filtered.fastq.gz -o results/p4_unicycler/unicycler --threads 6 --spades_options --memory\ 5 --keep 1`
+    - exit 0, 3h 25m 06s
+  - `[bio191-assembly]` `Bandage image results/p4_unicycler/unicycler/assembly.gfa figures/p4_unicycler_graph.png`
+    - exit 0, 0h 00m 01s
+- [21:34:48] **Pipeline 4 final assembly: /home/rednuerocs/191/Project/results/p4_unicycler/p4_unicycler.fasta (circular=true marks closed replicons)**
+- **Script finished 2026-12-02 21:34:48 with exit 0**
+
+## 06_assembly_qc - 2026-12-02 21:34:48
+
+- Host: Rednuerocs, 8 CPUs, 5.8Gi RAM visible to WSL
+- Settings: THREADS=6 MEM_GB=5 FLYE_MODE=--nano-hq
+- Console log: `logs/06_assembly_qc_20261202_213448.log`
+
+- [21:34:49] **QUAST on 4 assemblies**
+  - `[bio191-quast]` `quast.py results/qc_compare/assemblies/p1_flye_medaka.fasta results/qc_compare/assemblies/p2_flye_polypolish.fasta results/qc_compare/assemblies/p3_spades.fasta results/qc_compare/assemblies/p4_unicycler.fasta -l p1_flye_medaka\,p2_flye_polypolish\,p3_spades\,p4_unicycler -o results/qc_compare/quast --threads 6`
+    - exit 0, 0h 00m 05s
+- [21:34:54] **BUSCO (auto-lineage-prok)**
+  - `[bio191-busco]` `busco -i results/qc_compare/assemblies/p1_flye_medaka.fasta -m genome --auto-lineage-prok -o p1_flye_medaka --out_path results/qc_compare/busco -c 6 --download_path databases/busco_downloads -f`
+    - exit 1, 0h 00m 41s
+- **Script finished 2026-12-02 21:35:35 with exit 1**
+
+## 06_assembly_qc - 2026-12-02 21:36:05
+
+- Host: Rednuerocs, 8 CPUs, 5.8Gi RAM visible to WSL
+- Settings: THREADS=4 MEM_GB=5 FLYE_MODE=--nano-hq
+- Console log: `logs/06_assembly_qc_20261202_213605.log`
+
+- [21:36:05] **QUAST on 4 assemblies**
+  - `[bio191-quast]` `quast.py results/qc_compare/assemblies/p1_flye_medaka.fasta results/qc_compare/assemblies/p2_flye_polypolish.fasta results/qc_compare/assemblies/p3_spades.fasta results/qc_compare/assemblies/p4_unicycler.fasta -l p1_flye_medaka\,p2_flye_polypolish\,p3_spades\,p4_unicycler -o results/qc_compare/quast --threads 4`
+    - exit 0, 0h 00m 03s
+- [21:36:08] **BUSCO (auto-lineage-prok)**
+  - `[bio191-busco]` `busco -i results/qc_compare/assemblies/p1_flye_medaka.fasta -m genome --auto-lineage-prok -o p1_flye_medaka --out_path results/qc_compare/busco -c 4 --download_path databases/busco_downloads -f`
+    - exit 1, 0h 00m 23s
+- **Script finished 2026-12-02 21:36:31 with exit 1**
+
+## 06_assembly_qc - 2026-12-02 21:38:31
+
+- Host: Rednuerocs, 8 CPUs, 5.8Gi RAM visible to WSL
+- Settings: THREADS=6 MEM_GB=5 FLYE_MODE=--nano-hq
+- Console log: `logs/06_assembly_qc_20261202_213831.log`
+
+- [21:38:32] **QUAST on 4 assemblies**
+  - `[bio191-quast]` `quast.py results/qc_compare/assemblies/p1_flye_medaka.fasta results/qc_compare/assemblies/p2_flye_polypolish.fasta results/qc_compare/assemblies/p3_spades.fasta results/qc_compare/assemblies/p4_unicycler.fasta -l p1_flye_medaka\,p2_flye_polypolish\,p3_spades\,p4_unicycler -o results/qc_compare/quast --threads 6`
+    - exit 0, 0h 00m 03s
+- [21:38:35] **BUSCO (auto-lineage-prok)**
+  - `[bio191-busco]` `busco -i results/qc_compare/assemblies/p1_flye_medaka.fasta -m genome --auto-lineage-prok -o p1_flye_medaka --out_path results/qc_compare/busco -c 6 --download_path databases/busco_downloads -f`
+    - exit 0, 0h 02m 41s
+  - `[bio191-busco]` `busco -i results/qc_compare/assemblies/p2_flye_polypolish.fasta -m genome --auto-lineage-prok -o p2_flye_polypolish --out_path results/qc_compare/busco -c 6 --download_path databases/busco_downloads -f`
+    - exit 0, 0h 02m 12s
+  - `[bio191-busco]` `busco -i results/qc_compare/assemblies/p3_spades.fasta -m genome --auto-lineage-prok -o p3_spades --out_path results/qc_compare/busco -c 6 --download_path databases/busco_downloads -f`
+    - exit 0, 0h 02m 13s
+  - `[bio191-busco]` `busco -i results/qc_compare/assemblies/p4_unicycler.fasta -m genome --auto-lineage-prok -o p4_unicycler --out_path results/qc_compare/busco -c 6 --download_path databases/busco_downloads -f`
+    - exit 0, 0h 01m 51s
+- [21:47:32] **CheckM2 (database downloaded once into databases/checkm2)**
+  - `[bio191-checkm2]` `checkm2 database --download --path databases/checkm2`
+    - exit 0, 0h 18m 51s
+  - `[bio191-checkm2]` `checkm2 predict -i results/qc_compare/assemblies -x fasta -o results/qc_compare/checkm2 --threads 6 --database_path databases/checkm2/CheckM2_database/uniref100.KO.1.dmnd --force`
+    - exit 0, 0h 21m 35s
+- [22:27:58] **Comparison table + heatmap**
+  - `[bio191-plots]` `python scripts/compare_assemblies.py results/qc_compare report/tables/assembly_comparison.tsv figures/assembly_qc_heatmap.png`
+    - exit 0, 0h 00m 02s
+- [22:28:00] **All QC tools finished**
+- **Script finished 2026-12-02 22:28:00 with exit 0**

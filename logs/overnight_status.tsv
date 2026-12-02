@@ -10,3 +10,8 @@ time	step	attempt	threads	exit
 2026-12-02 17:35:32	p2c_polypolish	1	6	stopped by user request (extras postponed)
 2026-12-02 17:36:21	core_runner_started	-	-	0
 2026-12-02 18:09:41	p3_spades	1	6	0
+2026-12-02 21:34:48	p4_unicycler	1	6	0
+2026-12-02 21:35:35	qc_core	1	6	1
+2026-12-02 21:36:31	qc_core	2	4	1
+2026-12-02 21:37:01	core_done	-	-	0
+2026-12-02 22:28:00	qc_core	3	6	0

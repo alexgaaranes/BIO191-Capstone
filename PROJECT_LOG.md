@@ -109,9 +109,9 @@ GUIDE.md's *Web-tool log*.
 | [x] | 1 | Read QC, filtering, trimming | `bash scripts/01_read_qc.sh` | 0.5 h | 2026-12-02 | ONT 21,668 reads / 309.1 Mb (~55×); Illumina 13.74 M reads / 2.06 Gb (~368×), Q30 95.9% |
 | [ ] | 2 | P1: Flye `--nano-hq` + Medaka | `bash scripts/02_p1_flye_medaka.sh` | 1–2 h | | contigs, circular?, coverage |
 | [ ] | 3 | P2: BWA + Polypolish | `bash scripts/03_p2_polypolish.sh` | 1–2 h | | lengths unchanged? |
-| [ ] | 4 | P3: SPAdes (overnight) | `nohup bash scripts/04_p3_spades.sh > /dev/null 2>&1 &` | 3–8 h | | contigs, N50, any OOM/resume |
-| [ ] | 5 | P4: Unicycler (overnight, after P3) | `nohup bash scripts/05_p4_unicycler.sh > /dev/null 2>&1 &` | 4–10 h | | circular=true count |
-| [ ] | 6 | QC comparison (no reference) | `bash scripts/06_assembly_qc.sh` | 1–2 h | | BUSCO lineage picked, heatmap |
+| [x] | 4 | P3: SPAdes (overnight) | `nohup bash scripts/04_p3_spades.sh > /dev/null 2>&1 &` | 3–8 h | | contigs, N50, any OOM/resume |
+| [x] | 5 | P4: Unicycler (overnight, after P3) | `nohup bash scripts/05_p4_unicycler.sh > /dev/null 2>&1 &` | 4–10 h | | circular=true count |
+| [x] | 6 | QC comparison (no reference) | `bash scripts/06_assembly_qc.sh` | 1–2 h | | BUSCO lineage picked, heatmap |
 | [ ] | 6 | Choose final assembly | Set `FINAL_PIPELINE` in `scripts/config.sh`; write the justification here | — | | which and why |
 | [ ] | 6 | Prepare upload file | `bash scripts/08_prepare_final.sh` | 1 min | | |
 | [ ] | 7 🌐 | MiGA TypeMat classification | https://uibk.microbial-genomes.org/ → `results/annotation/miga/` | hours (queue) | | closest type strain, ANI/AAI, p-values |
@@ -240,3 +240,24 @@ Newest at the bottom. Copy the template for each work session.
 - **History:** local commits regrouped into logical batches (chore → archive move → environments → core scripts → extras → docs → results per part → logs → Pages site) with `git reset --mixed origin/main` and batch re-commits. Working files were not touched, so the running Unicycler job was unaffected. Files that are not part of the project record are kept out of git (listed in `.git/info/exclude`, which is never committed).
 - **GitHub Pages folder `docs/`:** `index.html` (paper layout: Abstract to References, results filled in so far, yellow "Pending" blocks for the rest), `assets/css/style.css`, `assets/figures/`, `data/`, `.nojekyll` and `README.md` (how to enable Pages: Settings → Pages → branch `main`, folder `/docs`).
 - **`scripts/build_site.sh`:** copies `figures/` and `report/tables/` into `docs/` and strips this PC's absolute paths from the public table copies. Read-only outside `docs/`.
+
+### 2026-12-02 22:30: All four core pipelines done; QC comparison done
+
+- **P3 SPAdes** (18:09, 33 min): 761 contigs; 77 ≥ 1 kb, 5,459,845 bp, N50 146,492 bp, largest 391,503 bp.
+- **P4 Unicycler** (21:34, 3 h 25 min): 7 contigs (5 ≥ 1 kb), 5,583,969 bp. Contig 1: 3,139,270 bp, **circular**, depth 1.00×. Contig 2: 2,326,464 bp, **circular**, 1.17×. Contig 3: 111,931 bp, linear, **0.62×** (the element). Plus four small pieces (322–3,541 bp). Unicycler closed the chromosome *without* the element (the minority form), which is consistent with the read evidence.
+- **QC failure and fix:** the first two QC attempts (21:35, 21:36) failed at BUSCO: `TypeError: only 0-dimensional arrays can be converted to Python scalars` in auto-lineage selection. Cause: BUSCO 5.8.3 with numpy 2.x / Python 3.13. Fix: rebuilt the separate `bio191-busco` environment with `python=3.11` and `numpy<2` (BUSCO 5.8.3, numpy 1.26.4). `06_assembly_qc.sh` now runs each tool independently and reports failures at the end, so one failure no longer skips CheckM2 and the heatmap.
+- **QC results** (third attempt 21:38–22:28; CheckM2 database download ~19 min):
+
+  | | P1 Flye+Medaka | P2 +Polypolish | P3 SPAdes | P4 Unicycler |
+  |---|---|---|---|---|
+  | Contigs (≥ 1 kb) | 4 (4) | 4 (4) | 77 (77) | 7 (5) |
+  | Total length (bp) | 5,592,713 | 5,592,705 | 5,459,845 | 5,583,969 |
+  | N50 (bp) | 3,139,268 | 3,139,264 | 146,492 | 3,139,270 |
+  | BUSCO bacteria_odb12 | 100% C, 0% M | 100% C, 0% M | 100% C, 0% M | 100% C, 0% M |
+  | BUSCO verrucomicrobiota_odb12 (auto-placed) | 67.5% C, 30.9% M | 67.5% | 67.3% | 67.5% |
+  | CheckM2 completeness / contamination | 100% / 0.08% | 100% / 0.02% | 100% / 0.03% | 100% / 0.02% |
+  | GC | 66.65% | 66.65% | 66.75% | 66.66% |
+
+- **BUSCO caution:** auto-lineage placed the genome in Verrucomicrobiota (24/24 markers), which gives an apparently low 67.5%. The generic bacteria set and CheckM2 both show 100% completeness, so the low score reflects a doubtful lineage placement, not missing genes. Use MiGA's identification to choose the right lineage, then re-run BUSCO with `BUSCO_LINEAGE`.
+- **Heatmap:** `figures/assembly_qc_heatmap.png` now shows both BUSCO sets labelled by lineage, and treats spreads under 0.5 percentage points (or under 1% for other metrics) as ties, so trivial differences are not coloured.
+- **Next:** choose the final assembly (P2 is the strongest long-read hybrid; note the element question), `08_prepare_final.sh`, then the web steps (MiGA, Bakta, RASTk).

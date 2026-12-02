@@ -35,7 +35,8 @@
     <section id="abstract" aria-labelledby="abstract-h">
       <h2 id="abstract-h">Abstract</h2>
       <p>We sequenced isolate VH59KT_2 (strain Bud11) with Oxford Nanopore R10.4.1 long reads (≈55× after filtering) and Illumina 2 × 151 bp short reads (≈368× after trimming). We assembled its genome with four strategies from the course pipelines: long reads only (Flye with Medaka), long-read-first hybrid (plus Polypolish), short reads only (SPAdes) and short-read-first hybrid (Unicycler). The genome is about 5.59 Mb with 66.7% GC and has two large replicons of about 3.26 Mb and 2.33 Mb. A 118.6 kb region of the larger replicon has about half the read depth and lower GC than its surroundings. Long reads show it is integrated in most cells and absent in a minority.</p>
-      <p class="pending">Assembly quality comparison, species identification (MiGA TypeMat) and annotation (Bakta, RASTk) are still running or to be done; the abstract will be completed with their results.</p>
+      <p>All four assemblies are complete (CheckM2 100%, BUSCO bacteria 100%) and clean (≤ 0.08% contamination). They differ mainly in contiguity: N50 3.14 Mb for the long-read and hybrid assemblies against 146 kb for short reads alone.</p>
+      <p class="pending">Species identification (MiGA TypeMat) and annotation (Bakta, RASTk) are still to be done; the abstract will be completed with their results.</p>
     </section>
 
     <section id="introduction" aria-labelledby="intro-h">
@@ -102,7 +103,7 @@ Illumina reads ─ FastQC ─ fastp ──┬─ P3  SPAdes --isolate ───�
             <tr><td>P1 Flye --nano-hq + Medaka</td><td class="num">4</td><td class="num">5,592,713 bp</td><td class="num">3,139,268 bp</td><td>2.33 Mb replicon</td></tr>
             <tr><td>P2 P1 + Polypolish</td><td class="num">4</td><td class="num">5,592,705 bp</td><td class="num">3,139,264 bp</td><td>2.33 Mb replicon; 12 bases corrected</td></tr>
             <tr><td>P3 SPAdes (contigs ≥ 1 kb)</td><td class="num">77</td><td class="num">5,459,845 bp</td><td class="num">391,503 bp</td><td>none (N50 146,492 bp)</td></tr>
-            <tr><td>P4 Unicycler</td><td class="num" colspan="4"><span class="pending" style="display:inline-block">running</span></td></tr>
+            <tr><td>P4 Unicycler</td><td class="num">7</td><td class="num">5,583,969 bp</td><td class="num">3,139,270 bp</td><td>3.14 Mb and 2.33 Mb replicons; element left as a separate 111.9 kb contig</td></tr>
           </tbody>
         </table>
       </div>
@@ -116,6 +117,7 @@ Illumina reads ─ FastQC ─ fastp ──┬─ P3  SPAdes --isolate ───�
       <div class="fig-row">
         <figure><img src="assets/figures/p1_flye_graph.png" alt="Flye assembly graph: a closed 2.33 Mb circle and a 3.14 Mb contig joined to a 118.6 kb contig through a short repeat"><figcaption>Figure 1. Flye (P1) assembly graph drawn with Bandage. The 2.33 Mb replicon closes into a circle; the larger replicon is split at the 118.6 kb element.</figcaption></figure>
         <figure><img src="assets/figures/p3_spades_graph.png" alt="SPAdes assembly graph with many contigs connected through repeats"><figcaption>Figure 2. SPAdes (P3) assembly graph. Short reads cannot bridge repeats, so the genome breaks into many contigs.</figcaption></figure>
+        <figure><img src="assets/figures/p4_unicycler_graph.png" alt="Unicycler assembly graph with two circular replicons and a separate element contig"><figcaption>Figure 2b. Unicycler (P4) assembly graph: both large replicons close into circles and the 111.9 kb element stays separate.</figcaption></figure>
       </div>
 
       <h3>A 118.6 kb element present in most, but not all, cells</h3>
@@ -134,8 +136,10 @@ Illumina reads ─ FastQC ─ fastp ──┬─ P3  SPAdes --isolate ───�
       </div>
       <p>The element has about 60% of the chromosome's read depth and lower GC (65.0% vs 66.8%), and one copy of a multi-copy 1.9 kb repeat sits at its border. The read evidence points to a mixed population: integrated in most cells, deleted in roughly 20–30%, with no detectable circular form.</p>
 
-      <h3>Assembly quality, taxonomy and annotation</h3>
-      <p class="pending">QUAST/BUSCO/CheckM2 comparison heatmap, MiGA TypeMat classification, Bakta and RASTk feature summaries, functional annotation, genome map, and resistance/virulence/MLST results.</p>
+      <h3>Assembly quality</h3>
+      <figure><img src="assets/figures/assembly_qc_heatmap.png" alt="Heatmap comparing the four assemblies on contiguity, BUSCO and CheckM2 metrics"><figcaption>Figure 3. QUAST, BUSCO and CheckM2 metrics for the four pipelines. Colour runs from best (green) to worst (red) within each row; grey marks ties or neutral rows.</figcaption></figure>
+      <p>All four assemblies are complete and clean: CheckM2 estimates 100% completeness and at most 0.08% contamination, and BUSCO finds all 116 bacteria_odb12 markers. They differ in contiguity. The long-read and hybrid assemblies resolve the genome into a few large contigs (N50 3.14 Mb), while SPAdes yields 77 contigs (N50 146 kb). BUSCO's automatic lineage placement (Verrucomicrobiota) gives a lower 67.5% score for every assembly alike, which reflects the placement rather than missing genes.</p>
+      <p class="pending">Choice of the final assembly, MiGA TypeMat classification, Bakta and RASTk feature summaries, functional annotation, genome map, and resistance/virulence/MLST results.</p>
     </section>
 
     <section id="discussion" aria-labelledby="discussion-h">

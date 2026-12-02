@@ -1,4 +1,17 @@
-# Raw and filtered sequencing reads
+# =============================================================================
+# BIO191 Capstone (VH59KT_2 / Bud11): commit RESULTS, never bulk data.
+#
+# Kept in git: scripts, envs, docs (GUIDE.md, PROJECT_LOG.md, README.md),
+# final assemblies (FASTA + graphs), QC reports, annotation outputs, tables,
+# figures, logs/RUN_JOURNAL.md and the GitHub Pages site (docs/).
+# Never in git: reads, alignments, indexes, databases, assembler scratch files.
+#
+# Pattern used for tool output folders: ignore everything inside (dir/*), then
+# re-allow the result files (!dir/file). New scratch files a tool invents stay
+# ignored automatically. Safety net: scripts/check_large_files.sh (pre-commit).
+# =============================================================================
+
+# ---- 1. Sequencing reads (raw, trimmed, filtered) ---------------------------
 *.fastq
 *.fq
 *.fastq.gz
@@ -7,16 +20,17 @@
 *.pod5
 *.sra
 /ont and illumina reads (from FIC)/
+/data/raw/
+/data/clean/
 
-# Alignments and their indexes
+# ---- 2. Alignments, indexes, binary intermediates ---------------------------
 *.sam
 *.bam
 *.cram
 *.bai
 *.csi
 *.crai
-
-# Regenerable reference indexes (bwa, samtools, minimap2, bowtie2)
+*.paf
 *.amb
 *.ann
 *.bwt
@@ -28,8 +42,8 @@
 *.mmi
 *.bt2
 *.bt2l
-
-# Coverage tracks and variant calls
+*.hdf
+*.fastg
 *.bed.gz
 *.bedgraph
 *.bw
@@ -37,27 +51,80 @@
 *.bcf
 *.tbi
 
-# Flye intermediate stages (final assembly files in flye/ are kept)
-/flye/[0-9][0-9]-*/
+# ---- 3. Downloaded databases (BUSCO, CheckM2, AMRFinder, reference) ---------
+/databases/
 
-# NanoPlot per-plot HTML (PNGs, stats and the main report are kept)
-/nanoplot/*.html
-!/nanoplot/NanoPlot-report.html
-
-# Logs and temporary files
+# ---- 4. Logs and temporary files --------------------------------------------
+# Console logs are big and noisy; logs/RUN_JOURNAL.md keeps every command.
 *.log
 *.stderr
 *.tmp
 *.swp
 *~
+!/logs/RUN_JOURNAL.md
+!/logs/overnight_status.tsv
 
-# Workflow caches
+# ---- 5. Read QC: keep HTML/JSON reports, stats and PNG plots ----------------
+/results/01_read_qc/fastqc_*/*.zip
+/results/01_read_qc/nanoplot_*/*.html
+!/results/01_read_qc/nanoplot_*/NanoPlot-report.html
+
+# ---- 6. Pipeline 1: Flye + Medaka -------------------------------------------
+/results/p1_flye/flye/*
+!/results/p1_flye/flye/assembly.fasta
+!/results/p1_flye/flye/assembly_graph.gfa
+!/results/p1_flye/flye/assembly_graph.gv
+!/results/p1_flye/flye/assembly_info.txt
+!/results/p1_flye/flye/params.json
+/results/p1_flye/medaka/
+
+# ---- 7. Pipeline 2: Polypolish (final FASTA is enough) ----------------------
+/results/p2_polypolish/*
+!/results/p2_polypolish/p2_flye_polypolish.fasta
+
+# ---- 8. Pipeline 3: SPAdes --------------------------------------------------
+/results/p3_spades/spades/*
+!/results/p3_spades/spades/contigs.fasta
+!/results/p3_spades/spades/scaffolds.fasta
+!/results/p3_spades/spades/assembly_graph_with_scaffolds.gfa
+!/results/p3_spades/spades/params.txt
+
+# ---- 9. Pipeline 4: Unicycler -----------------------------------------------
+/results/p4_unicycler/unicycler/*
+!/results/p4_unicycler/unicycler/assembly.fasta
+!/results/p4_unicycler/unicycler/assembly.gfa
+
+# ---- 10. Assembly QC: keep reports and summaries ----------------------------
+/results/qc_compare/assemblies/
+/results/qc_compare/quast/*/
+!/results/qc_compare/quast/basic_stats/
+/results/qc_compare/busco/*/*/
+/results/qc_compare/busco/*.log
+/results/qc_compare/checkm2/*
+!/results/qc_compare/checkm2/quality_report.tsv
+
+# ---- 11. Annotation (web downloads): skip only the very large JSON ----------
+/results/annotation/bakta_web/*.json
+/results/annotation/gene_searches/*.tmp
+
+# ---- 12. Optional extras: final FASTA + key reports only --------------------
+/results/extras/*/flye/*
+!/results/extras/*/flye/assembly.fasta
+!/results/extras/*/flye/assembly_graph.gfa
+!/results/extras/*/flye/assembly_info.txt
+/results/extras/*/medaka/
+/results/extras/*/draft*.fasta.*
+/results/extras/p2*/*
+!/results/extras/p2*/p2*_polypolish.fasta
+/results/extras/structure_check/integrated_ref.fasta
+# duplicate of archive/first_run/flye/assembly.fasta (already tracked)
+/results/extras/p1c_integrated/draft_first_run_flye.fasta
+
+# ---- 13. Tool and OS clutter ------------------------------------------------
 work/
 .nextflow/
 .nextflow.log*
 .snakemake/
-
-# Python / R / notebooks
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
@@ -66,10 +133,11 @@ venv/
 .Rhistory
 .RData
 .Rproj.user/
-
-# Secrets, editor and OS files
 .env
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
+# GitHub Pages build output, if a static-site generator is used later
+/docs/_site/
+/_site/

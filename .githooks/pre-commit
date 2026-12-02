@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Pre-commit: block large or raw-data files (see scripts/check_large_files.sh).
+exec bash "$(git rev-parse --show-toplevel)/scripts/check_large_files.sh"

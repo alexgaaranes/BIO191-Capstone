@@ -412,3 +412,15 @@ Written automatically by scripts/config.sh. One section per script run.
     - exit 0, 0h 00m 05s
 - [23:42:20] **Done: report/tables/ and figures/genome_map.png**
 - **Script finished 2026-12-02 23:42:20 with exit 0**
+
+## build_report - 2026-12-03 00:04:57
+
+- Host: Rednuerocs, 8 CPUs, 5.8Gi RAM visible to WSL
+- Settings: THREADS=6 MEM_GB=5 FLYE_MODE=--nano-hq
+- Console log: `logs/build_report_20261203_000457.log`
+
+- [00:04:57] **pandoc: report.md -> Word (figures embedded, table of contents)**
+  - `[bio191-report]` `pandoc report/report.md --from markdown --to docx --toc --toc-depth=2 --resource-path=report -o report/BIO191_capstone_report_draft.docx`
+    - exit 0, 0h 00m 01s
+- [00:04:58] **Report draft: report/BIO191_capstone_report_draft.docx**
+- **Script finished 2026-12-03 00:04:58 with exit 0**

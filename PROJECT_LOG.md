@@ -123,7 +123,7 @@ GUIDE.md's *Web-tool log*.
 | [x] | 10 | Tables + genome map | `bash scripts/10_annotation_summary.sh` | 5 min | | CDS, tRNA, rRNA counts |
 | [ ] | 11 | Final tool versions | `bash scripts/record_versions.sh` | 2 min | | |
 | [ ] | 11 | Commit results | `git add -A && git commit -m "…"` (then push) | 1 min | | |
-| [ ] | 11 | Write report PDF | Structure in GUIDE.md Part 11 | days | | |
+| [~] | 11 | Write report PDF | Structure in GUIDE.md Part 11 | days | 2026-12-03 | Draft done: report/BIO191_capstone_report_draft.docx; gaps marked |
 
 ---
 
@@ -328,3 +328,10 @@ Newest at the bottom. Copy the template for each work session.
 - Enabled through the GitHub API (`gh api -X POST repos/alexgaaranes/BIO191-Capstone/pages`, source `main` `/docs`). The first build from commit `14b9e24` took 35 s; HTTPS is enforced.
 - **Site:** https://alexgaaranes.github.io/BIO191-Capstone/. Checked: the page, stylesheet, figures (QC heatmap, genome map, assembly graphs) and data tables all return HTTP 200.
 - Link added to `README.md` and `docs/README.md`. Later pushes that change `docs/` rebuild the site automatically.
+
+### 2026-12-03 00:05: Flowchart, polish and report draft
+
+- **Figures:** `figures/workflow_flowchart.png/.svg` (Methods flowchart, `scripts/make_flowchart.py`; boxes coloured by data type, tool versions and key settings shown) and `figures/cog_categories.png` (CDS per COG category, `scripts/make_cog_chart.py`).
+- **Polish:** the Flye graph is now labelled as shared by Pipelines 1 and 2 (polishing changes bases, not structure; note added to GUIDE.md Part 3). Web-tool versions are recorded in `report/tables/web_tool_versions.tsv` (Bakta 1.12.2 / DB v6.0 full; PubMLST rMLST; MiGA unavailable; RASTk pending). The Pages site now shows the flowchart (replacing the text diagram) and the COG chart.
+- **Report draft:** `report/report.md` (source) → `report/BIO191_capstone_report_draft.docx` via `scripts/build_report.sh` (pandoc, environment `envs/report.yml`). Capstone structure: Abstract, Introduction, Methods (with flowchart and software table), Results (7 tables, 7 figures), Discussion, Conclusion, Data availability, 31 references. About 4,350 words. Gaps are marked **[TO FILL]** (authors, isolate source and host, wet-lab methods, local context, accession numbers) and **[PENDING]** (RASTk, MiGA).
+- **Next:** authors fill the gaps; RASTk results; MiGA retry; export to PDF.

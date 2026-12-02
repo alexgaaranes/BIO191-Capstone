@@ -603,7 +603,8 @@ Fill in as you go; it is the only record of the web steps.
 
 | Date | Tool | Input file | Settings | Job ID / link | Tool + DB version | Output saved to |
 |---|---|---|---|---|---|---|
-| | MiGA (TypeMat) | `results/final/VH59KT_2_final.fasta` | | | | `results/annotation/miga/` |
-| | Bakta web | `results/final/VH59KT_2_final.fasta` | genus=, species=, complete=, locus tag= | | | `results/annotation/bakta_web/` |
+| 2026-12-02 | MiGA (TypeMat) | `results/final/VH59KT_2_final.fasta` | site down; to retry | | | `results/annotation/miga/` |
+| 2026-12-02 | PubMLST species ID (rMLST), MiGA substitute | `results/final/VH59KT_2_final.fasta` | default | | | Result: *Ralstonia solanacearum* (confirmed by ANI 96.17% to type strain NCPPB 325, `report/tables/species_ani_type_strains.tsv`) |
+| 2026-12-02 (15:13–15:23 UTC) | Bakta web | `results/final/VH59KT_2_final.fasta` | genus=Ralstonia, species=solanacearum, complete=no, translation table 11 | job c9c7a50d-e228-4049-a398-7b787bdde06b | Bakta 1.12.2, DB v6.0 (full) | `results/annotation/bakta_web/` |
 | | BV-BRC RASTk | `results/final/VH59KT_2_final.fasta` | recipe=default, code 11, taxon= | | | `results/annotation/rastk/` |
 | | eggNOG-mapper (optional) | Bakta `.faa` | | | | `results/annotation/eggnog/` |

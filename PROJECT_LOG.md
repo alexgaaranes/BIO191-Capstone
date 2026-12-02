@@ -115,12 +115,12 @@ GUIDE.md's *Web-tool log*.
 | [x] | 6 | Choose final assembly | Set `FINAL_PIPELINE` in `scripts/config.sh`; write the justification here | — | | which and why |
 | [x] | 6 | Prepare upload file | `bash scripts/08_prepare_final.sh` | 1 min | | |
 | [ ] | 7 🌐 | MiGA TypeMat classification | https://uibk.microbial-genomes.org/ → `results/annotation/miga/` | hours (queue) | | closest type strain, ANI/AAI, p-values |
-| [ ] | 7 | Reference + QC with reference | Set `REF_ACCESSION`, `BUSCO_LINEAGE` → `bash scripts/07_get_reference.sh` → `bash scripts/06_assembly_qc.sh` | 1–2 h | | final choice still holds? |
-| [ ] | 8 🌐 | Bakta web annotation | https://bakta.computational.bio/ → `results/annotation/bakta_web/` | 0.5–2 h | | Bakta + DB version, complete=? |
+| [x] | 7 | Reference + QC with reference | Set `REF_ACCESSION`, `BUSCO_LINEAGE` → `bash scripts/07_get_reference.sh` → `bash scripts/06_assembly_qc.sh` | 1–2 h | | final choice still holds? |
+| [x] | 8 🌐 | Bakta web annotation | https://bakta.computational.bio/ → `results/annotation/bakta_web/` | 0.5–2 h | | Bakta + DB version, complete=? |
 | [ ] | 8 🌐 | RASTk on BV-BRC | https://www.bv-brc.org/ → `results/annotation/rastk/` | hours (queue) | | job ID |
 | [ ] | 8 🌐 | eggNOG-mapper (optional) | http://eggnog-mapper.embl.de/ → `results/annotation/eggnog/` | hours | | |
-| [ ] | 9 | AMR, virulence, MLST | `bash scripts/09_gene_searches.sh` | 10 min | | hits and which replicon |
-| [ ] | 10 | Tables + genome map | `bash scripts/10_annotation_summary.sh` | 5 min | | CDS, tRNA, rRNA counts |
+| [x] | 9 | AMR, virulence, MLST | `bash scripts/09_gene_searches.sh` | 10 min | | hits and which replicon |
+| [x] | 10 | Tables + genome map | `bash scripts/10_annotation_summary.sh` | 5 min | | CDS, tRNA, rRNA counts |
 | [ ] | 11 | Final tool versions | `bash scripts/record_versions.sh` | 2 min | | |
 | [ ] | 11 | Commit results | `git add -A && git commit -m "…"` (then push) | 1 min | | |
 | [ ] | 11 | Write report PDF | Structure in GUIDE.md Part 11 | days | | |
@@ -276,3 +276,44 @@ Newest at the bottom. Copy the template for each work session.
 
 - **For Bakta web:** do **not** tick "complete genome" (contigs 1, 3 and 4 are not circular).
 - **Next:** web steps with this file: MiGA TypeMat, Bakta web, BV-BRC RASTk (fill in the web-tool log in GUIDE.md).
+
+### 2026-12-02 23:15: Species identification: *Ralstonia solanacearum*
+
+- **MiGA (TypeMat) was down.** Alternatives used: **PubMLST species identification (rMLST)** (web, by the user) gave ***Ralstonia solanacearum***, then a local ANI check against NCPPB type-material genomes of all three species in the *R. solanacearum* species complex (downloaded with NCBI Datasets `--from-type`; ANI with skani 0.4.0). Re-try MiGA TypeMat when it is back up (required by the capstone), and/or run TYGS (https://tygs.dsmz.de) as the type-strain-based alternative.
+- **ANI results** (`report/tables/species_ani_type_strains.tsv`):
+
+  | Type genome | ANI | Aligned fraction (ref / query) |
+  |---|---|---|
+  | *R. solanacearum* NCPPB 325 (type strain), GCF_015910705.1 | **96.17%** | 77.1% / 77.9% |
+  | *R. solanacearum* K60 (type strain, other assembly), GCF_002251695.1 | 95.84% | 75.9% / 78.4% |
+  | *R. syzygii* subsp. *celebesensis* LMG 27706, GCF_054491995.1 | 91.91% | 66.6% / 61.9% |
+  | *R. pseudosolanacearum* GMI1000, GCF_000009125.1 | 91.45% | 63.9% / 66.4% |
+  | *R. pseudosolanacearum* LMG 9673 (type strain), GCF_024925465.1 | 91.03% | 62.1% / 63.2% |
+
+- **Interpretation:** above the 95–96% species boundary only for *R. solanacearum* (sensu stricto, the species that corresponds to phylotype II of the complex); ~4–5 points below for the other two species. It agrees with rMLST and with the genome architecture (large chromosome plus a ~2.3 Mb second replicon, the "megaplasmid"; ~66.7% GC).
+- **Config:** `REF_ACCESSION=GCF_015910705.1` (type strain NCPPB 325; a 19-contig draft, so QUAST misassembly counts against it are only indicative), `BUSCO_LINEAGE=burkholderiaceae_odb12` (705 markers). AMRFinderPlus has no *Ralstonia* organism option, so `AMR_ORGANISM` stays empty. The earlier auto-lineage BUSCO run is kept in `results/qc_compare/busco_autolineage/`.
+- **Running:** `07_get_reference.sh` (done) then `06_assembly_qc.sh` with the reference and the Burkholderiaceae lineage.
+- **For Bakta web / RASTk:** genus *Ralstonia*, species *solanacearum*, strain Bud11.
+
+### 2026-12-02 23:45: QC with reference, Bakta annotation, gene searches, summaries
+
+- **QC with the type strain** (`06_assembly_qc.sh`, 23:13–23:40): QUAST against NCPPB 325 (GCF_015910705.1) and BUSCO `burkholderiaceae_odb12`. BUSCO for P1 failed once on a transient network error (`urllib` error fetching the dataset versions file); re-run with the new `scripts/rerun_busco.sh p1_flye_medaka` (23:41, OK).
+
+  | | P1 | P2 | P3 | P4 |
+  |---|---|---|---|---|
+  | BUSCO burkholderiaceae_odb12 C / M | 99.6% / 0.1% | 99.6% / 0.1% | 99.4% / 0.3% | 99.6% / 0.1% |
+  | ANI to NCPPB 325 | 96.17% | 96.17% | 96.17% | 96.17% |
+  | QUAST mismatches / indels per 100 kbp | 3,019 / 111.9 | 3,020 / 111.9 | 3,012 / 110.5 | 3,020 / 111.9 |
+  | QUAST misassemblies / genome fraction | 205 / 73.9% | 205 / 73.9% | 153 / 73.4% | 206 / 73.9% |
+
+  The reference is a different strain (96% ANI, ~77% aligned), so mismatches, indels and "misassemblies" mostly reflect real strain differences. They are not assembly errors and should not be reported as error rates.
+- **Bakta web** (user submitted; results downloaded on the PC through Bakta's API with the job link, 14 files in `results/annotation/bakta_web/`). Bakta 1.12.2, DB v6.0 full, 9 min run. 4,868 CDS, 58 tRNA, 1 tmRNA, 9 rRNA, 10 ncRNA, 10 ncRNA regions, 15 pseudogenes, 277 hypotheticals, 2 oriC, 0 CRISPR; coding density 87.9%. Bakta renamed contigs to `contig_1`–`contig_4` (same order as the final FASTA). No strain name was entered in Bakta.
+- **Gene searches** (`09_gene_searches.sh`, 23:40–23:42):
+  - mlst: no scheme for *Ralstonia* (`-`).
+  - AMRFinderPlus `--plus`: 1 hit, *blaOXA* class D β-lactamase on contig_2 (2.33 Mb replicon), 67.8% identity: a distant family member, most likely intrinsic.
+  - ABRicate CARD: *ceoB* (efflux pump component) on contig_1, 80.5% identity: intrinsic efflux homolog.
+  - ABRicate VFDB: 0 hits (VFDB is built from human and animal pathogens).
+- **Plant-pathogen virulence systems** (keyword search of the Bakta annotation; `report/tables/virulence_systems_bakta.tsv`): type III secretion apparatus (32 keyword hits; Bakta names most apparatus genes `sct*`; counts are approximate and include some flagellar export proteins; `hrcA` is a heat-shock regulator, not T3SS), **57 type III effector (Rip/Avr) genes** (39 on contig_1, 17 on contig_2, 1 on the element), EPS genes (*epsA, B, E, F, G, P*), cell-wall-degrading enzymes (*egl*, *pglA*, *pgu1*), master virulence regulator *phcA*, type VI secretion (*tssA*–*tssM*), type IV pili and flagella.
+- **The 118.6 kb element (contig_3):** 96 CDS (12 hypothetical) including IS21-family ISRso19 and IS3-family transposases, a type III effector, a glucanase and a lectin-domain secreted protein, with lower GC throughout (genome map). This is consistent with a mobile genomic island.
+- **Summaries** (`10_annotation_summary.sh`): `report/tables/feature_summary.tsv`, `functional_annotation.tsv` (4,868 CDS; 55.5% with gene name, 48.4% with COG, 25.4% GO, 22.5% KEGG, 20.4% EC; 6.0% hypothetical), `cog_category_counts.tsv` (top: E amino acid metabolism 260, M cell envelope 206, K transcription 205), `figures/genome_map.png`.
+- **Still to do:** RASTk on BV-BRC (user), MiGA TypeMat when back up, report writing.

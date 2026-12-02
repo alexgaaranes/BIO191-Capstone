@@ -318,3 +318,97 @@ Written automatically by scripts/config.sh. One section per script run.
     - exit 0, 0h 00m 00s
 - [22:43:26] **Upload this file to MiGA, Bakta web and BV-BRC: results/final/VH59KT_2_final.fasta**
 - **Script finished 2026-12-02 22:43:26 with exit 0**
+
+## 07_get_reference - 2026-12-02 23:13:31
+
+- Host: Rednuerocs, 8 CPUs, 5.8Gi RAM visible to WSL
+- Settings: THREADS=6 MEM_GB=5 FLYE_MODE=--nano-hq
+- Console log: `logs/07_get_reference_20261202_231331.log`
+
+- [23:13:31] **Downloading reference GCF_015910705.1 from NCBI Datasets**
+  - `[bio191-quast]` `datasets download genome accession GCF_015910705.1 --include genome --filename databases/reference/ref.zip`
+    - exit 0, 0h 00m 04s
+- [23:13:35] **Reference ready at databases/reference/ref.fna. Now re-run: bash scripts/06_assembly_qc.sh**
+- **Script finished 2026-12-02 23:13:35 with exit 0**
+
+## 06_assembly_qc - 2026-12-02 23:13:35
+
+- Host: Rednuerocs, 8 CPUs, 5.8Gi RAM visible to WSL
+- Settings: THREADS=6 MEM_GB=5 FLYE_MODE=--nano-hq
+- Console log: `logs/06_assembly_qc_20261202_231335.log`
+
+- [23:13:35] **QUAST on 4 assemblies**
+  - `[bio191-quast]` `quast.py results/qc_compare/assemblies/p1_flye_medaka.fasta results/qc_compare/assemblies/p2_flye_polypolish.fasta results/qc_compare/assemblies/p3_spades.fasta results/qc_compare/assemblies/p4_unicycler.fasta -l p1_flye_medaka\,p2_flye_polypolish\,p3_spades\,p4_unicycler -r databases/reference/ref.fna -o results/qc_compare/quast --threads 6`
+    - exit 0, 0h 00m 09s
+- [23:13:44] **BUSCO (burkholderiaceae_odb12)**
+  - `[bio191-busco]` `busco -i results/qc_compare/assemblies/p1_flye_medaka.fasta -m genome -l burkholderiaceae_odb12 -o p1_flye_medaka --out_path results/qc_compare/busco -c 6 --download_path databases/busco_downloads -f`
+    - exit 1, 0h 00m 48s
+  - `[bio191-busco]` `busco -i results/qc_compare/assemblies/p2_flye_polypolish.fasta -m genome -l burkholderiaceae_odb12 -o p2_flye_polypolish --out_path results/qc_compare/busco -c 6 --download_path databases/busco_downloads -f`
+    - exit 0, 0h 00m 29s
+  - `[bio191-busco]` `busco -i results/qc_compare/assemblies/p3_spades.fasta -m genome -l burkholderiaceae_odb12 -o p3_spades --out_path results/qc_compare/busco -c 6 --download_path databases/busco_downloads -f`
+    - exit 0, 0h 00m 29s
+  - `[bio191-busco]` `busco -i results/qc_compare/assemblies/p4_unicycler.fasta -m genome -l burkholderiaceae_odb12 -o p4_unicycler --out_path results/qc_compare/busco -c 6 --download_path databases/busco_downloads -f`
+    - exit 0, 0h 00m 23s
+- [23:15:53] **CheckM2 (database downloaded once into databases/checkm2)**
+  - `[bio191-checkm2]` `checkm2 predict -i results/qc_compare/assemblies -x fasta -o results/qc_compare/checkm2 --threads 6 --database_path databases/checkm2/CheckM2_database/uniref100.KO.1.dmnd --force`
+    - exit 0, 0h 24m 07s
+- [23:40:00] **skani ANI of each assembly vs the reference**
+  - `[bio191-quast]` `skani dist -r databases/reference/ref.fna -q results/qc_compare/assemblies/p1_flye_medaka.fasta results/qc_compare/assemblies/p2_flye_polypolish.fasta results/qc_compare/assemblies/p3_spades.fasta results/qc_compare/assemblies/p4_unicycler.fasta -t 6`
+    - exit 0, 0h 00m 00s
+- [23:40:00] **Comparison table + heatmap**
+  - `[bio191-plots]` `python scripts/compare_assemblies.py results/qc_compare report/tables/assembly_comparison.tsv figures/assembly_qc_heatmap.png`
+    - exit 0, 0h 00m 02s
+- [23:40:02] **Finished with failures: BUSCO:p1_flye_medaka**
+- **Script finished 2026-12-02 23:40:02 with exit 1**
+
+## 09_gene_searches - 2026-12-02 23:40:29
+
+- Host: Rednuerocs, 8 CPUs, 5.8Gi RAM visible to WSL
+- Settings: THREADS=6 MEM_GB=5 FLYE_MODE=--nano-hq
+- Console log: `logs/09_gene_searches_20261202_234029.log`
+
+- [23:40:29] **AMRFinderPlus database update**
+  - `[bio191-annot]` `amrfinder -u`
+    - exit 0, 0h 00m 48s
+- [23:41:17] **AMRFinderPlus (--plus)**
+  - `[bio191-annot]` `amrfinder -p results/annotation/bakta_web/VH59KT_2.faa -n results/annotation/bakta_web/VH59KT_2.fna -g results/annotation/bakta_web/VH59KT_2.gff3 --annotation_format bakta --plus --threads 6 -o results/annotation/gene_searches/amrfinder.tsv`
+
+## rerun_busco - 2026-12-02 23:41:33
+
+- Host: Rednuerocs, 8 CPUs, 5.8Gi RAM visible to WSL
+- Settings: THREADS=6 MEM_GB=5 FLYE_MODE=--nano-hq
+- Console log: `logs/rerun_busco_20261202_234133.log`
+
+- [23:41:33] **BUSCO re-run for p1_flye_medaka (burkholderiaceae_odb12)**
+  - `[bio191-busco]` `busco -i results/qc_compare/assemblies/p1_flye_medaka.fasta -m genome -l burkholderiaceae_odb12 -o p1_flye_medaka --out_path results/qc_compare/busco -c 6 --download_path databases/busco_downloads -f`
+    - exit 0, 0h 00m 23s
+- [23:41:40] **ABRicate: VFDB (virulence) and CARD (resistance, cross-check)**
+  - `[bio191-annot]` `bash -c abricate\ --db\ vfdb\ \'results/annotation/bakta_web/VH59KT_2.fna\'\ \>\ \'results/annotation/gene_searches/vfdb.tsv\'`
+    - exit 0, 0h 00m 14s
+  - `[bio191-annot]` `bash -c abricate\ --db\ card\ \'results/annotation/bakta_web/VH59KT_2.fna\'\ \>\ \'results/annotation/gene_searches/card.tsv\'`
+    - exit 0, 0h 00m 27s
+- [23:42:00] **Comparison table + heatmap**
+  - `[bio191-plots]` `python scripts/compare_assemblies.py results/qc_compare report/tables/assembly_comparison.tsv figures/assembly_qc_heatmap.png`
+    - exit 0, 0h 00m 02s
+- **Script finished 2026-12-02 23:42:02 with exit 0**
+    - exit 0, 0h 00m 18s
+- [23:42:12] **mlst (detects the scheme automatically; '-' means no scheme for this species)**
+  - `[bio191-annot]` `bash -c mlst\ \'results/annotation/bakta_web/VH59KT_2.fna\'\ \>\ \'results/annotation/gene_searches/mlst.tsv\'`
+    - exit 0, 0h 00m 03s
+- [23:42:15] **Done: results/annotation/gene_searches/**
+- **Script finished 2026-12-02 23:42:15 with exit 0**
+
+## 10_annotation_summary - 2026-12-02 23:42:15
+
+- Host: Rednuerocs, 8 CPUs, 5.8Gi RAM visible to WSL
+- Settings: THREADS=6 MEM_GB=5 FLYE_MODE=--nano-hq
+- Console log: `logs/10_annotation_summary_20261202_234215.log`
+
+- [23:42:15] **Feature summary, functional annotation table, COG counts (Bakta) + RASTk comparison**
+  - `[bio191-plots]` `python scripts/summarize_annotation.py results/annotation/bakta_web report/tables results/annotation/rastk`
+    - exit 0, 0h 00m 00s
+- [23:42:15] **Circular genome map from the Bakta GenBank file**
+  - `[bio191-plots]` `python scripts/genome_map.py results/annotation/bakta_web/VH59KT_2.gbff figures/genome_map.png`
+    - exit 0, 0h 00m 05s
+- [23:42:20] **Done: report/tables/ and figures/genome_map.png**
+- **Script finished 2026-12-02 23:42:20 with exit 0**

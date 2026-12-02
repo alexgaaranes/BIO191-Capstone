@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VH59KT_2 Bud11 Genome: BIO 191 Capstone</title>
+<title>Ralstonia solanacearum Bud11 Genome</title>
 <meta name="description" content="Hybrid de novo assembly and annotation of bacterial isolate VH59KT_2 (strain Bud11) from Oxford Nanopore and Illumina reads, compared across four assembly pipelines.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
@@ -27,7 +27,7 @@
   <main>
     <header class="paper">
       <span class="eyebrow">BIO 191 · Capstone project · Whole-genome sequence analysis and annotation</span>
-      <h1>Hybrid genome assembly and annotation of bacterial isolate VH59KT_2 (strain Bud11)</h1>
+      <h1>Hybrid genome assembly and annotation of <em>Ralstonia solanacearum</em> isolate VH59KT_2 (strain Bud11)</h1>
       <div class="byline"><span>Authors: <em>to be added</em></span><span>University of the Philippines</span><span>Status: analysis in progress (December 2026)</span></div>
       <p class="keywords">Keywords: de novo assembly · Oxford Nanopore R10.4.1 · Illumina · Flye · SPAdes · Unicycler · Polypolish · Bakta · MiGA</p>
     </header>
@@ -36,7 +36,8 @@
       <h2 id="abstract-h">Abstract</h2>
       <p>We sequenced isolate VH59KT_2 (strain Bud11) with Oxford Nanopore R10.4.1 long reads (≈55× after filtering) and Illumina 2 × 151 bp short reads (≈368× after trimming). We assembled its genome with four strategies from the course pipelines: long reads only (Flye with Medaka), long-read-first hybrid (plus Polypolish), short reads only (SPAdes) and short-read-first hybrid (Unicycler). The genome is about 5.59 Mb with 66.7% GC and has two large replicons of about 3.26 Mb and 2.33 Mb. A 118.6 kb region of the larger replicon has about half the read depth and lower GC than its surroundings. Long reads show it is integrated in most cells and absent in a minority.</p>
       <p>All four assemblies are complete (CheckM2 100%, BUSCO bacteria 100%) and clean (≤ 0.08% contamination). They differ mainly in contiguity: N50 3.14 Mb for the long-read and hybrid assemblies against 146 kb for short reads alone.</p>
-      <p class="pending">Species identification (MiGA TypeMat) and annotation (Bakta, RASTk) are still to be done; the abstract will be completed with their results.</p>
+      <p>The isolate is <em>Ralstonia solanacearum</em> (rMLST; 96.17% ANI to the type strain NCPPB 325, against ≤ 91.9% to <em>R. pseudosolanacearum</em> and <em>R. syzygii</em>). Bakta annotated 4,868 protein-coding genes, 58 tRNAs and 9 rRNAs. The genome carries the virulence repertoire typical of this plant pathogen: type III secretion with 57 effector genes, exopolysaccharide synthesis, plant cell-wall-degrading enzymes and the <em>phcA</em> regulator. Only intrinsic resistance determinants were found.</p>
+      <p class="pending">RASTk annotation and MiGA TypeMat confirmation are still to be added.</p>
     </section>
 
     <section id="introduction" aria-labelledby="intro-h">
@@ -68,7 +69,9 @@ Illumina reads ─ FastQC ─ fastp ──┬─ P3  SPAdes --isolate ───�
             <tr><td>P2 polishing</td><td>BWA 0.7.19; Polypolish 0.7.1</td><td><code>bwa mem -a</code> per mate; <code>polypolish filter</code> + <code>polish</code></td></tr>
             <tr><td>P3 assembly</td><td>SPAdes 4.3.0</td><td><code>--isolate</code>; contigs ≥ 1 kb kept</td></tr>
             <tr><td>P4 assembly</td><td>Unicycler 0.5.1</td><td>Illumina graph bridged with filtered ONT reads</td></tr>
-            <tr><td>Assembly QC</td><td>QUAST 5.3.0; BUSCO 5.8.3; CheckM2 1.1.0</td><td>BUSCO <code>--auto-lineage-prok</code></td></tr>
+            <tr><td>Assembly QC</td><td>QUAST 5.3.0; BUSCO 5.8.3; CheckM2 1.1.0</td><td>QUAST <code>-r</code> type strain NCPPB 325; BUSCO <code>burkholderiaceae_odb12</code></td></tr>
+            <tr><td>Species identification</td><td>PubMLST rMLST (web); NCBI Datasets 18.42.0; skani 0.4.0</td><td>ANI against type-material genomes (MiGA TypeMat unavailable)</td></tr>
+            <tr><td>Annotation</td><td>Bakta 1.12.2 (web, database v6.0 full)</td><td><em>Ralstonia solanacearum</em>, translation table 11, not marked complete</td></tr>
             <tr><td>Gene searches</td><td>AMRFinderPlus 3.12.8; ABRicate 1.4.0; mlst 2.35.0</td><td>VFDB and CARD databases</td></tr>
           </tbody>
         </table>
@@ -140,13 +143,65 @@ Illumina reads ─ FastQC ─ fastp ──┬─ P3  SPAdes --isolate ───�
       <figure><img src="assets/figures/assembly_qc_heatmap.png" alt="Heatmap comparing the four assemblies on contiguity, BUSCO and CheckM2 metrics"><figcaption>Figure 3. QUAST, BUSCO and CheckM2 metrics for the four pipelines. Colour runs from best (green) to worst (red) within each row; grey marks ties or neutral rows.</figcaption></figure>
       <p>All four assemblies are complete and clean: CheckM2 estimates 100% completeness and at most 0.08% contamination, and BUSCO finds all 116 bacteria_odb12 markers. They differ in contiguity. The long-read and hybrid assemblies resolve the genome into a few large contigs (N50 3.14 Mb), while SPAdes yields 77 contigs (N50 146 kb). BUSCO's automatic lineage placement (Verrucomicrobiota) gives a lower 67.5% score for every assembly alike, which reflects the placement rather than missing genes.</p>
       <p>We chose the Pipeline 2 assembly (Flye, Medaka and Polypolish) as the final genome for its base accuracy: four contigs, 5,592,705 bp, 66.65% GC.</p>
-      <p class="pending">MiGA TypeMat classification, Bakta and RASTk feature summaries, functional annotation, genome map, and resistance/virulence/MLST results.</p>
+      <p>With the type strain as reference, BUSCO (Burkholderiaceae, 705 markers) scores 99.4–99.6% complete for all assemblies. QUAST's mismatch and misassembly counts against the reference (≈ 3,000 mismatches per 100 kbp) reflect differences between strains at 96% ANI, not assembly errors.</p>
+
+      <h3>Species identification</h3>
+      <div class="table-wrap">
+        <table>
+          <caption>Table 4. Average nucleotide identity (skani) to type-material genomes of the <em>R. solanacearum</em> species complex</caption>
+          <thead><tr><th>Genome</th><th class="num">ANI</th><th class="num">Aligned fraction</th></tr></thead>
+          <tbody>
+            <tr><td><em>R. solanacearum</em> NCPPB 325 (type strain)</td><td class="num"><strong>96.17%</strong></td><td class="num">77.1%</td></tr>
+            <tr><td><em>R. solanacearum</em> K60 (type strain, second assembly)</td><td class="num">95.84%</td><td class="num">75.9%</td></tr>
+            <tr><td><em>R. syzygii</em> subsp. <em>celebesensis</em> LMG 27706</td><td class="num">91.91%</td><td class="num">66.6%</td></tr>
+            <tr><td><em>R. pseudosolanacearum</em> GMI1000</td><td class="num">91.45%</td><td class="num">63.9%</td></tr>
+            <tr><td><em>R. pseudosolanacearum</em> LMG 9673 (type strain)</td><td class="num">91.03%</td><td class="num">62.1%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>MiGA was unavailable, so we identified the species with PubMLST rMLST (<em>Ralstonia solanacearum</em>) and confirmed it with ANI. The genome exceeds the 95–96% species threshold only for the <em>R. solanacearum</em> type strain.</p>
+
+      <h3>Genome annotation</h3>
+      <div class="table-wrap">
+        <table>
+          <caption>Table 5. Features annotated by Bakta 1.12.2 (database v6.0, full)</caption>
+          <thead><tr><th>Feature</th><th class="num">contig_1 (3.14 Mb)</th><th class="num">contig_2 (2.33 Mb)</th><th class="num">contig_3 (118.6 kb)</th><th class="num">Total</th></tr></thead>
+          <tbody>
+            <tr><td>CDS</td><td class="num">2,710</td><td class="num">2,057</td><td class="num">96</td><td class="num">4,868</td></tr>
+            <tr><td>tRNA</td><td class="num">20</td><td class="num">38</td><td class="num">0</td><td class="num">58</td></tr>
+            <tr><td>rRNA</td><td class="num">6</td><td class="num">3</td><td class="num">0</td><td class="num">9</td></tr>
+            <tr><td>ncRNA / tmRNA</td><td class="num">6 / 0</td><td class="num">4 / 1</td><td class="num">0</td><td class="num">10 / 1</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Coding density is 87.9%. Of the CDS, 55.5% have a gene name, 48.4% a COG assignment, 25.4% GO terms, 22.5% KEGG orthologs and 20.4% EC numbers; 6.0% remain hypothetical. The largest COG categories are amino acid transport and metabolism (E, 260), cell envelope biogenesis (M, 206) and transcription (K, 205).</p>
+      <figure><img src="assets/figures/genome_map.png" alt="Circular maps of the two large replicons and the 118.6 kb element showing genes on both strands, rRNA, GC content and GC skew"><figcaption>Figure 4. Genome map. Rings from outside: CDS on the forward and reverse strands, rRNA/tRNA, GC content deviation and GC skew. The 118.6 kb element (right) has lower GC along its whole length.</figcaption></figure>
+
+      <h3>Virulence and resistance genes</h3>
+      <div class="table-wrap">
+        <table>
+          <caption>Table 6. Virulence systems in the Bakta annotation (keyword search; counts are approximate)</caption>
+          <thead><tr><th>System</th><th class="num">CDS</th><th>Examples</th></tr></thead>
+          <tbody>
+            <tr><td>Type III effectors (Rip / Avr)</td><td class="num">57</td><td><em>ripC1, ripD, ripG7, ripN, ripO1, ripZ, avrA</em></td></tr>
+            <tr><td>Type III secretion apparatus</td><td class="num">≈ 32</td><td><em>hrpB, hrpB1, hrpB2, hrpD5, sctC, sctJ, sctL</em></td></tr>
+            <tr><td>Exopolysaccharide (EPS)</td><td class="num">7</td><td><em>epsA, epsB, epsE, epsF, epsG, epsP</em></td></tr>
+            <tr><td>Plant cell-wall-degrading enzymes</td><td class="num">6</td><td><em>egl, pglA, pgu1</em></td></tr>
+            <tr><td>Virulence regulator</td><td class="num">1</td><td><em>phcA</em></td></tr>
+            <tr><td>Type VI secretion</td><td class="num">15</td><td><em>tssA–tssM</em></td></tr>
+            <tr><td>Type IV pili / flagella</td><td class="num">32 / 48</td><td><em>pilB–pilT; flg, fli, flh</em></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>AMRFinderPlus found one distant class D β-lactamase (<em>blaOXA</em>, 67.8% identity) and ABRicate/CARD one efflux-pump homolog (<em>ceoB</em>), both most likely intrinsic. VFDB had no hits because it covers animal pathogens, and mlst has no scheme for <em>Ralstonia</em>. The 118.6 kb element carries IS21- and IS3-family transposases, a type III effector and a glucanase, consistent with a mobile genomic island.</p>
+      <p class="pending">RASTk (BV-BRC) annotation and subsystem summary.</p>
     </section>
 
     <section id="discussion" aria-labelledby="discussion-h">
       <h2 id="discussion-h">Discussion</h2>
       <p>The long-read assemblies resolved the 2.33 Mb replicon into a closed circle, while SPAdes broke the genome at repeats, as expected for short reads. Flye 2.9.7 (in both <code>--nano-hq</code> and <code>--nano-raw</code> modes) split the larger replicon at the 118.6 kb element, whereas an earlier Flye 2.9.6 run closed it with the element integrated. The read counts in Table 3 explain why: both structures exist in the culture, and assemblers resolve this kind of heterogeneity differently.</p>
-      <p class="pending">Choice of final assembly, identity of the organism, notable genes and potential applications.</p>
+      <p>We used the Pipeline 2 assembly as the final genome because it combines long-read structure with short-read base accuracy. Its gene content places the isolate firmly among the bacterial wilt pathogens: a full type III secretion system with dozens of Rip effectors, EPS synthesis and cell-wall-degrading enzymes are the main determinants of <em>R. solanacearum</em> virulence.</p>
+      <p class="pending">Host and source context, comparison with other phylotype II strains, and potential applications.</p>
     </section>
 
     <section id="conclusion" aria-labelledby="conclusion-h">

@@ -7,12 +7,15 @@ N50 (bp)	3.139e+06	3.139e+06	1.465e+05	3.139e+06
 L50	1	1	14	1
 GC (%)	66.65	66.65	66.75	66.66
 N's per 100 kbp	0	0	0	0
-BUSCO bacteria_odb12 complete (%)	100	100	100	100
-BUSCO bacteria_odb12 missing (%)	0	0	0	0
-BUSCO verrucomicrobiota_odb12 complete (%)	67.5	67.5	67.3	67.5
-BUSCO verrucomicrobiota_odb12 duplicated (%)	1.8	1.8	1.8	1.8
-BUSCO verrucomicrobiota_odb12 fragmented (%)	1.5	1.5	1.5	1.5
-BUSCO verrucomicrobiota_odb12 missing (%)	30.9	30.9	31.2	30.9
+Misassemblies	205	205	153	206
+Mismatches per 100 kbp	3019	3020	3012	3020
+Indels per 100 kbp	111.9	111.9	110.5	111.9
+Genome fraction (%)	73.89	73.89	73.38	73.9
+BUSCO burkholderiaceae_odb12 complete (%)	99.6	99.6	99.4	99.6
+BUSCO burkholderiaceae_odb12 duplicated (%)	0	0	0	0
+BUSCO burkholderiaceae_odb12 fragmented (%)	0.3	0.3	0.3	0.3
+BUSCO burkholderiaceae_odb12 missing (%)	0.1	0.1	0.3	0.1
 CheckM2 completeness (%)	100	100	100	100
 CheckM2 contamination (%)	0.08	0.02	0.03	0.02
 Coding density	0.875	0.875	0.875	0.875
+ANI vs reference (%)	96.17	96.17	96.17	96.17

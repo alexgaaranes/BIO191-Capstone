@@ -1,0 +1,8 @@
+feature	contig_1	contig_2	contig_3	contig_4	Total
+CDS	2710	2057	96	6	4869
+tRNA	20	38	0	0	58
+ncRNA	6	4	0	0	10
+regulatory_region	8	2	0	0	10
+rRNA	6	3	0	0	9
+oriC	2	0	0	0	2
+tmRNA	0	1	0	0	1

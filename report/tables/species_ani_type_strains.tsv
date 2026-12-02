@@ -1,0 +1,6 @@
+accession	species	strain	status	ANI_percent	align_fraction_ref	align_fraction_query
+GCF_015910705.1	Ralstonia solanacearum	NCPPB 325	type strain	96.17	77.05	77.88
+GCF_002251695.1	Ralstonia solanacearum	K60	type strain (other assembly)	95.84	75.93	78.35
+GCF_054491995.1	Ralstonia syzygii subsp. celebesensis	LMG 27706	type strain of subspecies	91.91	66.57	61.94
+GCF_000009125.1	Ralstonia pseudosolanacearum	GMI1000	type material (reference strain)	91.45	63.93	66.42
+GCF_024925465.1	Ralstonia pseudosolanacearum	LMG 9673	type strain	91.03	62.10	63.18

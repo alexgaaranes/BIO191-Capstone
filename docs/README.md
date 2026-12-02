@@ -19,7 +19,11 @@ bash scripts/build_site.sh      # copy new figures and tables into docs/
 
 Then edit `index.html`: replace each yellow **Pending** block with the finished text, and commit `docs/`.
 
-## Turn on GitHub Pages (once, after pushing)
+## GitHub Pages
+
+Live at **https://alexgaaranes.github.io/BIO191-Capstone/** (enabled 2026-12-02 from branch `main`, folder `/docs`). Every push that changes `docs/` rebuilds it within a minute or two.
+
+### How it was turned on
 
 On GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main`, folder: `/docs` → Save**.
 The site appears at `https://alexgaaranes.github.io/BIO191-Capstone/` within a few minutes.

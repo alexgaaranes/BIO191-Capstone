@@ -4,6 +4,8 @@ Hybrid *de novo* genome assembly of sample `VH59KT_2_sample_2_Bud11`, using
 Oxford Nanopore long reads to build the assembly and Illumina paired-end short
 reads to polish it.
 
+> **Paper site:** https://alexgaaranes.github.io/BIO191-Capstone/ (GitHub Pages, built from `docs/`)
+>
 > **Capstone workflow:** see [`GUIDE.md`](GUIDE.md) for the full four-pipeline workflow
 > (scripts in `scripts/`, environments in `envs/`, step logs in `logs/RUN_JOURNAL.md`).
 > The results below are from the **first run** (November 2026), now kept in

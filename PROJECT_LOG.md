@@ -322,4 +322,9 @@ Newest at the bottom. Copy the template for each work session.
 
 - **Login:** this PC had no GitHub credentials, so the GitHub CLI (`gh` 2.106.0, environment `envs/gh.yml`) was installed and logged in as `alexgaaranes` through GitHub's device flow (approved by the user from their laptop). Only this repository uses it: `credential.https://github.com.helper` is set in the repo's local git config. The token is stored in plain text in `~/.config/gh/hosts.yml` on this PC; run `gh auth logout` to remove it.
 - **Push:** `git push origin main`: 25 commits, `69dd1a9..a0d12b7`, fast-forward. Verified on GitHub: 27 commits on `main`, all authored by alexgaaranes; `docs/` present; repository public.
-- **GitHub Pages:** not enabled yet (Settings → Pages → branch `main`, folder `/docs`).
+
+### 2026-12-03 00:00: GitHub Pages live
+
+- Enabled through the GitHub API (`gh api -X POST repos/alexgaaranes/BIO191-Capstone/pages`, source `main` `/docs`). The first build from commit `14b9e24` took 35 s; HTTPS is enforced.
+- **Site:** https://alexgaaranes.github.io/BIO191-Capstone/. Checked: the page, stylesheet, figures (QC heatmap, genome map, assembly graphs) and data tables all return HTTP 200.
+- Link added to `README.md` and `docs/README.md`. Later pushes that change `docs/` rebuild the site automatically.

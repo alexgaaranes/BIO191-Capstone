@@ -271,6 +271,8 @@ bash scripts/03_p2_polypolish.sh    # ~1-2 h (BWA on 13.8 M pairs is the slow pa
    further").
 5. The four SAM files (~12 GB) are deleted at the end; re-run the script to recreate them.
 
+**No Bandage step here:** polishing corrects bases but never changes the assembly graph, so Pipeline 2 has the same structure as Pipeline 1 and shares its Flye graph image (`figures/p1_flye_graph.png`). The handout also uses Bandage only for Flye and SPAdes.
+
 **Check:** the contig count and lengths should be unchanged (±1–2 bp). Polishing fixes bases; it
 can never join contigs. In Part 6, compare the indels per 100 kbp and the BUSCO/CheckM2 scores of
 Flye draft → Medaka → Polypolish.

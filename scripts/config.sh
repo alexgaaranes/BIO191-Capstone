@@ -37,9 +37,9 @@ MEDAKA_BATCH=50                    # smaller batches = less RAM (default 100)
 RUN_PYPOLCA=0                      # 1 = extra "going further" polish after Polypolish
 
 # ---- Filled in AFTER MiGA identifies the organism (see GUIDE.md, Part 6) ----
-REF_ACCESSION=""                   # e.g. GCF_000009125.1 (closest type strain)
+REF_ACCESSION="GCF_015910705.1"   # R. solanacearum type strain NCPPB 325 (ANI 96.17%); species from PubMLST rMLST + skani
 REF="$DB/reference/ref.fna"        # written by 07_get_reference.sh
-BUSCO_LINEAGE=""                   # empty = --auto-lineage-prok; e.g. burkholderiales_odb10
+BUSCO_LINEAGE="burkholderiaceae_odb12"   # Ralstonia = Burkholderiaceae; auto-lineage misplaced it (Verrucomicrobiota)
 AMR_ORGANISM=""                    # AMRFinder --organism, only if supported (amrfinder -l)
 
 # ---- Chosen after the QC comparison (GUIDE.md, Part 5) ---------------------

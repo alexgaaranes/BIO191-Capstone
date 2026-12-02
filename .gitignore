@@ -100,11 +100,15 @@
 /results/qc_compare/busco/*/*/
 /results/qc_compare/busco/*.log
 /results/qc_compare/busco/busco_downloads/
+/results/qc_compare/busco_autolineage/*/*/
+/results/qc_compare/busco_autolineage/busco_downloads/
+/results/qc_compare/busco_autolineage/*.log
 /results/qc_compare/checkm2/*
 !/results/qc_compare/checkm2/quality_report.tsv
 
 # ---- 11. Annotation (web downloads): skip only the very large JSON ----------
 /results/annotation/bakta_web/*.json
+/results/annotation/bakta_web/*.embl
 /results/annotation/gene_searches/*.tmp
 
 # ---- 12. Optional extras: final FASTA + key reports only --------------------

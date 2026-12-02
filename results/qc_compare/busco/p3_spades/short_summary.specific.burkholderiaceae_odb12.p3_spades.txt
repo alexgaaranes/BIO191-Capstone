@@ -1,0 +1,31 @@
+# BUSCO version is: 5.8.3 
+# The lineage dataset is: burkholderiaceae_odb12 (Creation date: 2026-05-22, number of genomes: 60, number of BUSCOs: 705)
+# Summarized benchmarking in BUSCO notation for file /home/rednuerocs/191/Project/results/qc_compare/assemblies/p3_spades.fasta
+# BUSCO was run in mode: prok_genome_prod
+# Gene predictor used: prodigal
+
+	***** Results: *****
+
+	C:99.4%[S:99.4%,D:0.0%],F:0.3%,M:0.3%,n:705	   
+	701	Complete BUSCOs (C)			   
+	701	Complete and single-copy BUSCOs (S)	   
+	0	Complete and duplicated BUSCOs (D)	   
+	2	Fragmented BUSCOs (F)			   
+	2	Missing BUSCOs (M)			   
+	705	Total BUSCO groups searched		   
+
+Assembly Statistics:
+	77	Number of scaffolds
+	77	Number of contigs
+	5459845	Total length
+	0.000%	Percent gaps
+	146 KB	Scaffold N50
+	146 KB	Contigs N50
+
+
+Dependencies and versions:
+	hmmsearch: 3.4
+	bbtools: None
+	prodigal: 2.6.3
+	python: sys.version_info(major=3, minor=11, micro=17, releaselevel='final', serial=0)
+	busco: 5.8.3

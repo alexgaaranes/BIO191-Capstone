@@ -474,3 +474,27 @@ Written automatically by scripts/config.sh. One section per script run.
     - exit 0, 0h 00m 05s
 - [20:11:55] **Done: report/tables/structure/structure_predictions.tsv, figures/structure_plddt.png**
 - **Script finished 2026-12-03 20:11:55 with exit 0**
+
+## ss_compare - 2026-12-04 02:54:58
+
+- Host: Rednuerocs, 8 CPUs, 5.8Gi RAM visible to WSL
+- Settings: THREADS=6 MEM_GB=5 FLYE_MODE=--nano-hq
+- Console log: `logs/ss_compare_20261204_025458.log`
+
+- [02:54:58] **Same-strain ext: download the published Bu-D11 genome (GCA_058934665.1)**
+  - `[bio191-quast]` `datasets download genome accession GCA_058934665.1 --include genome --filename databases/reference_same_strain/ref.zip`
+    - exit 0, 0h 00m 09s
+- [02:55:07] **Same-strain ext: QUAST of the four core assemblies vs the published Bu-D11 genome**
+  - `[bio191-quast]` `quast.py results/p1_flye/p1_flye_medaka.fasta results/p2_polypolish/p2_flye_polypolish.fasta results/p3_spades/p3_spades.fasta results/p4_unicycler/p4_unicycler.fasta -l p1_flye_medaka\,p2_flye_polypolish\,p3_spades\,p4_unicycler -r databases/reference_same_strain/bud11_published.fna -o results/extras/same_strain/quast --threads 6`
+    - exit 0, 0h 00m 10s
+- [02:55:18] **Same-strain ext: skani ANI of each assembly vs the published genome**
+  - `[bio191-quast]` `skani dist -r databases/reference_same_strain/bud11_published.fna -q results/p1_flye/p1_flye_medaka.fasta results/p2_polypolish/p2_flye_polypolish.fasta results/p3_spades/p3_spades.fasta results/p4_unicycler/p4_unicycler.fasta -t 6`
+    - exit 0, 0h 00m 00s
+- [02:55:18] **Same-strain ext: where each final contig sits in the published genome (minimap2 asm5)**
+  - `[bio191-quast]` `minimap2 -x asm5 -t 6 databases/reference_same_strain/bud11_published.fna results/final/VH59KT_2_final.fasta`
+    - exit 0, 0h 00m 00s
+- [02:55:18] **Same-strain ext: summary tables**
+  - `[bio191-plots]` `python scripts/extras/same_strain/ss_summarize.py results/extras/same_strain report/tables/extras/same_strain_comparison.tsv report/tables/extras/same_strain_contig_placement.tsv`
+    - exit 0, 0h 00m 00s
+- [02:55:18] **Done: report/tables/extras/same_strain_comparison.tsv, same_strain_contig_placement.tsv**
+- **Script finished 2026-12-04 02:55:18 with exit 0**

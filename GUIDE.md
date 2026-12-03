@@ -559,9 +559,26 @@ They live in `scripts/extras/` and write to `results/extras/`; the core workflow
 | `scripts/extras/p1b_flye_raw.sh` | Pipeline 1 with Flye `--nano-raw` | Done (also split) |
 | `scripts/extras/p1c_integrated_medaka.sh` | Medaka on the first run's integrated, closed chromosome | Done |
 | `scripts/extras/p2c_polypolish.sh` | Polypolish on P1c (closed-chromosome hybrid) | Not run (~2.5 h) |
+| `scripts/extras/same_strain/ss_compare.sh` | QUAST, skani and contig placement of all four assemblies against the **published genome of this same strain** (Bu-D11, GCA_058934665.1) | Done 2026-12-04 (`report/tables/extras/same_strain_*.tsv`) |
 
 To include them in the QC comparison: `INCLUDE_EXTRAS=1 bash scripts/06_assembly_qc.sh`.
 See PROJECT_LOG.md (2026-12-02 entries) for the findings.
+
+### Extension: comparison with the published genome of the same strain
+
+**Why:** QUAST's correctness numbers against the type strain (NCPPB 325, ANI 96.17%) mostly measure
+differences between two strains, so they cannot rank the pipelines on accuracy. The isolate's own
+genome is public: *R. solanacearum* Bu-D11, GCA_058934665.1, NCBI "Complete Genome" (chromosome
+3,257,901 bp + megaplasmid pMega 2,326,465 bp; Autocycler 0.4.0; same BioSample SAMN61028615).
+
+```bash
+bash scripts/extras/same_strain/ss_compare.sh     # ~5 min: download, QUAST, skani, minimap2 placement
+```
+
+**Read the result with one caveat:** the published genome was assembled from the same isolate's
+reads, with a different method (Autocycler consensus). Agreement with it means two independent
+assembly methods reached the same sequence, which is strong evidence, but it is not an
+independent truth set.
 
 ### Extension: protein structure prediction (AlphaFold)
 

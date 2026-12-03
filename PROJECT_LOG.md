@@ -349,3 +349,26 @@ Newest at the bottom. Copy the template for each work session.
 - **Next:** run the ColabFold batch notebook on `results/structure/colabfold_input/` (user, Colab), put the output in `results/structure/colabfold_output/`, then `bash scripts/extras/alphafold/af_analyze.sh` and write the putative functions by hand.
 - **Analysis test on the AFDB homolog models (preliminary, 2026-12-03 20:30):** `af_analyze.sh` ran end to end on the 24 AFDB homolog models (Foldseek vs PDB + AFDB/Swiss-Prot). 4 **supported** and 2 **tentative** matches; 18 no match; 21 targets wait for ColabFold. Notable: the element's DUF2875 protein (NHEMNC_04904) matches **type VI lipase adapter Tla3** (TM 0.60), next to the element's Vgr and Tle3 lipase effector genes, so the element likely carries a T6SS effector module; NHEMNC_03813 matches **T6SS immunity protein Tsi7** (TM 0.79); NHEMNC_01344 matches a ***Photorhabdus* lectin (PHL)** (TM 0.62). Not for the report until confirmed on our own ColabFold models. Rule refined: the best hit is the one with the highest query TM-score among hits with probability ≥0.5, because Foldseek probability saturates at 1.0 for small shared domains.
 - **ColabFold inputs uploaded (2026-12-03 20:55):** all 45 per-protein FASTA files are in Google Drive `MyDrive/bio191_colabfold/input/` (sizes checked against the local copies). Next: open the ColabFold batch notebook and run it with `input_dir = /content/drive/MyDrive/bio191_colabfold/input`, `result_dir = /content/drive/MyDrive/bio191_colabfold/output`.
+
+### 2026-12-04 03:00: Extension: comparison with the published Bu-D11 genome (replaces AlphaFold as the main extension)
+
+- **Why:** the AlphaFold route needs hours of Colab GPU time. This takes ~5 minutes locally and answers a weakness of the paper: against the type strain, QUAST correctness numbers mostly measure strain differences.
+- **Reference:** GCA_058934665.1, *R. solanacearum* Bu-D11, NCBI "Complete Genome", released 2026-07-05; chromosome CM179542.1 (3,257,901 bp) + plasmid pMega JBZYVV010000001.1 (2,326,465 bp); Autocycler 0.4.0; ONT PromethION + Illumina NextSeq; **same BioSample (SAMN61028615) and BioProject (PRJNA1480403)** as our reads. Caveat: same isolate and probably the same reads, different assembler, so this is agreement between two assembly methods, not an independent truth set.
+- **Script:** `scripts/extras/same_strain/ss_compare.sh` (QUAST -r, skani, minimap2 -x asm5 placement; summary by `ss_summarize.py`). Tables: `report/tables/extras/same_strain_comparison.tsv`, `same_strain_contig_placement.tsv`.
+- **Result, all four pipelines vs the published genome:**
+
+  | | P1 Flye+Medaka | P2 +Polypolish | P3 SPAdes | P4 Unicycler |
+  |---|---|---|---|---|
+  | Genome fraction | 100.000% | 100.000% | 97.728% | 99.943% |
+  | NGA50 | 3,139,268 | 3,139,264 | 131,611 | 3,139,270 |
+  | Misassemblies | 0 | 0 | 1 | 0 |
+  | Mismatches / 100 kb | 0.00 | 0.00 | 0.07 | 0.41 |
+  | Indels / 100 kb | 0.20 | **0.04** | 0.09 | 0.05 |
+  | ANI | 100.00 | 100.00 | 100.00 | 100.00 |
+
+  P2 is the most accurate: no mismatches and about 2 indels in 5.6 Mb (P1 has ~11 indels, so Polypolish removed about 80% of what Medaka left). P4 has the most mismatches (~23). P3 misses 2.3% of the genome (repeats it cannot resolve). This confirms the P2 choice on correctness, which the type-strain comparison could not do (there, all four showed ~3,020 mismatches/100 kb).
+- **Where our contigs sit:**
+  - contig_1 (3,139,264) + contig_3 (118,622, the element) = the published chromosome. contig_1 aligns to CM179542.1 at 9–2,107,435 and 2,226,088–3,257,891, and contig_3 fills the gap exactly (2,107,457–2,226,061). **The published chromosome is the integrated form**, which matches our junction-read result (36 reads integrated vs 8 excised) and has the same length as our first run's single closed circle (3,257,901 bp).
+  - contig_2 (2,326,466, circular) = pMega (2,326,465), rotated to a different start.
+  - **contig_4 (8,353 bp, Tn3-family transposon) is redundant:** it aligns end to end at 3 places already present in contigs 1 and 2 (chromosome 465.7 kb and 1,719 kb; pMega 1,046 kb). It is Flye's collapsed repeat contig, an extra copy, not new sequence. It explains our extra 8.3 kb (5,592,705 vs 5,584,366 bp) and the duplication ratio of 1.001.
+- **Open decision (user):** keep contig_4 in the final assembly with a note, or drop it and re-run Bakta. Bakta's 6 CDS on it (integrase, IS3 and Tn3 transposases) duplicate genes already annotated elsewhere.

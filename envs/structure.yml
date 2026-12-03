@@ -1,0 +1,11 @@
+name: bio191-structure
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.11
+  - foldseek
+  - biopython
+  - pandas
+  - matplotlib
+  - requests

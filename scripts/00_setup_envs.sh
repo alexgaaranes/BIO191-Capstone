@@ -6,7 +6,7 @@ set -uo pipefail
 cd "$(dirname "$0")/.."
 
 ENVS=("$@")
-[ ${#ENVS[@]} -eq 0 ] && ENVS=(qc assembly medaka spades unicycler quast busco checkm2 annot plots)
+[ ${#ENVS[@]} -eq 0 ] && ENVS=(qc assembly medaka spades unicycler quast busco checkm2 annot plots structure)
 
 status=0
 for e in "${ENVS[@]}"; do

@@ -58,6 +58,7 @@
 # Console logs are big and noisy; logs/RUN_JOURNAL.md keeps every command.
 *.log
 *.stderr
+*.console
 *.tmp
 *.swp
 *~
@@ -123,6 +124,14 @@
 /results/extras/structure_check/integrated_ref.fasta
 # duplicate of archive/first_run/flye/assembly.fasta (already tracked)
 /results/extras/p1c_integrated/draft_first_run_flye.fasta
+
+# ---- 12b. AlphaFold extension: keep targets, chosen models and tables -------
+# raw ColabFold output (all 5 ranks, PAE json, MSAs) and AFDB downloads stay local;
+# results/structure/models/ holds the one model per target that the table uses
+/results/structure/colabfold_output/
+/results/structure/afdb_models/
+/results/structure/tmp_foldseek/
+/results/structure/*.zip
 
 # ---- 13. Tool and OS clutter ------------------------------------------------
 work/

@@ -124,6 +124,9 @@
 /results/extras/structure_check/integrated_ref.fasta
 # duplicate of archive/first_run/flye/assembly.fasta (already tracked)
 /results/extras/p1c_integrated/draft_first_run_flye.fasta
+# same-strain comparison: keep QUAST's top-level reports, skip alignment detail
+/results/extras/same_strain/quast/*/
+!/results/extras/same_strain/quast/basic_stats/
 
 # ---- 12b. AlphaFold extension: keep targets, chosen models and tables -------
 # raw ColabFold output (all 5 ranks, PAE json, MSAs) and AFDB downloads stay local;

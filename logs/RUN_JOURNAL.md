@@ -424,3 +424,53 @@ Written automatically by scripts/config.sh. One section per script run.
     - exit 0, 0h 00m 01s
 - [00:04:58] **Report draft: report/BIO191_capstone_report_draft.docx**
 - **Script finished 2026-12-03 00:04:58 with exit 0**
+
+## af_foldseek_dbs - 2026-12-03 19:57:38
+
+- Host: Rednuerocs, 8 CPUs, 5.8Gi RAM visible to WSL
+- Settings: THREADS=6 MEM_GB=5 FLYE_MODE=--nano-hq
+- Console log: `logs/af_foldseek_dbs_20261203_195738.log`
+
+- [19:57:38] **Download Foldseek DB: PDB**
+  - `[bio191-structure]` `foldseek databases PDB databases/foldseek/pdb databases/foldseek/tmp_pdb --threads 6`
+
+## af_prepare - 2026-12-03 19:59:53
+
+- Host: Rednuerocs, 8 CPUs, 5.8Gi RAM visible to WSL
+- Settings: THREADS=6 MEM_GB=5 FLYE_MODE=--nano-hq
+- Console log: `logs/af_prepare_20261203_195953.log`
+
+- [19:59:53] **AlphaFold ext: select target proteins (tier A = mobile element, tier B = longest hypotheticals)**
+  - `[bio191-structure]` `python scripts/extras/alphafold/af_select_targets.py results/annotation/bakta_web/VH59KT_2.tsv results/annotation/bakta_web/VH59KT_2.faa results/structure 25 100 1000`
+    - exit 0, 0h 00m 01s
+- [19:59:54] **AlphaFold ext: look up AlphaFold DB models of UniRef100/UniRef90 cluster members**
+  - `[bio191-structure]` `python scripts/extras/alphafold/af_fetch_afdb.py results/structure/targets.tsv results/structure/targets.faa results/structure`
+    - exit 0, 0h 02m 30s
+- [20:00:09] **Download Foldseek DB: Alphafold/Swiss-Prot**
+  - `[bio191-structure]` `foldseek databases Alphafold/Swiss-Prot databases/foldseek/afsp databases/foldseek/tmp_afsp --threads 6`
+    - exit 0, 0h 00m 16s
+- [20:00:10] **Next: run ColabFold on results/structure/colabfold_input/ (GUIDE.md, Part 10)**
+- **Script finished 2026-12-03 20:00:10 with exit 0**
+    - exit 0, 0h 01m 31s
+- **Script finished 2026-12-03 20:01:41 with exit 0**
+
+## af_analyze - 2026-12-03 20:10:24
+
+- Host: Rednuerocs, 8 CPUs, 5.8Gi RAM visible to WSL
+- Settings: THREADS=6 MEM_GB=5 FLYE_MODE=--nano-hq
+- Console log: `logs/af_analyze_20261203_201024.log`
+
+- [20:10:24] **AlphaFold ext: collect one model per target (ColabFold first, else AFDB homolog) and score pLDDT**
+  - `[bio191-structure]` `python scripts/extras/alphafold/af_collect_models.py results/structure/targets.tsv results/structure/afdb_lookup.tsv results/structure/colabfold_output results/structure`
+    - exit 0, 0h 00m 00s
+- [20:10:24] **AlphaFold ext: Foldseek search of the models against pdb**
+  - `[bio191-structure]` `foldseek easy-search results/structure/models databases/foldseek/pdb results/structure/foldseek_pdb.tsv results/structure/tmp_foldseek --format-mode 4 --format-output query\,target\,theader\,fident\,prob\,evalue\,qtmscore\,ttmscore\,qcov\,tcov -e 0.01 --threads 6 --split-memory-limit 3G`
+    - exit 0, 0h 00m 14s
+- [20:10:38] **AlphaFold ext: Foldseek search of the models against afsp**
+  - `[bio191-structure]` `foldseek easy-search results/structure/models databases/foldseek/afsp results/structure/foldseek_afsp.tsv results/structure/tmp_foldseek --format-mode 4 --format-output query\,target\,theader\,fident\,prob\,evalue\,qtmscore\,ttmscore\,qcov\,tcov -e 0.01 --threads 6 --split-memory-limit 3G`
+    - exit 0, 0h 01m 12s
+- [20:11:50] **AlphaFold ext: evidence table and pLDDT figure**
+  - `[bio191-structure]` `python scripts/extras/alphafold/af_structure_table.py results/structure/model_confidence.tsv results/structure/foldseek_hits.tsv report/tables/structure/structure_predictions.tsv figures/structure_plddt.png`
+    - exit 0, 0h 00m 05s
+- [20:11:55] **Done: report/tables/structure/structure_predictions.tsv, figures/structure_plddt.png**
+- **Script finished 2026-12-03 20:11:55 with exit 0**

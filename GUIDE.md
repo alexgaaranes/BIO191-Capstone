@@ -563,6 +563,89 @@ They live in `scripts/extras/` and write to `results/extras/`; the core workflow
 To include them in the QC comparison: `INCLUDE_EXTRAS=1 bash scripts/06_assembly_qc.sh`.
 See PROJECT_LOG.md (2026-12-02 entries) for the findings.
 
+### Extension: protein structure prediction (AlphaFold)
+
+**Question:** what might the proteins Bakta could not name be doing? Bakta left 277 CDS as
+"hypothetical protein". Structure is conserved longer than sequence, so a predicted 3D model can
+match a known protein when BLAST-style searches fail. Results are **putative functions**, to be
+reported as hypotheses.
+
+**Why not on this PC:** AlphaFold needs an NVIDIA GPU (the RX 6600 cannot be used from WSL) and
+more RAM. Predictions run on Google Colab's free GPU with **ColabFold** (AlphaFold2 + fast MMseqs2
+MSAs). Everything before and after runs locally in the `bio191-structure` env (`envs/structure.yml`:
+Foldseek, Biopython, pandas, matplotlib).
+
+**Targets** (`scripts/extras/alphafold/af_select_targets.py`, 45 proteins, 14,206 residues):
+
+| Tier | Rule | Count |
+|---|---|---|
+| A | every protein on the 118.6 kb mobile element (contig_3) that is hypothetical, DUF-family, the type III effector, or secreted / signal-peptide | 20 |
+| B | the 25 longest hypothetical proteins elsewhere (100–1,000 aa; shorter ORFs rarely fold confidently, longer ones may not fit a free Colab GPU) | 25 |
+
+**Step 1: prepare (local, ~1 min)**
+
+```bash
+bash scripts/extras/alphafold/af_prepare.sh          # targets + AlphaFold DB look-up
+bash scripts/extras/alphafold/af_foldseek_dbs.sh     # one-off: Foldseek PDB + AFDB/Swiss-Prot databases
+```
+
+`af_prepare.sh` also checks the **AlphaFold Protein Structure Database**: when Bakta linked a
+protein to a UniProt entry (UniRef100 = identical, UniRef90 = ≥90% identical), the existing model
+is downloaded to `results/structure/afdb_models/` and its real identity to our protein is
+reported in `results/structure/afdb_lookup.tsv`. On 2026-12-03 this found 24 of the 45 targets
+(all ≥90% homologs, none identical). These are a first look only; our own predictions are the result.
+
+**Step 2: ColabFold on Google Colab (web, ~2–4 h of GPU time)**
+
+1. Copy `results/structure/colabfold_input/` (45 small `.fasta` files, one per protein) to a
+   Google Drive folder, e.g. `MyDrive/bio191_colabfold/input/`.
+2. Open the ColabFold **batch** notebook:
+   <https://colab.research.google.com/github/sokrypton/ColabFold/blob/main/batch/AlphaFold2_batch.ipynb>
+3. **Runtime → Change runtime type → T4 GPU.**
+4. Settings: `input_dir = /content/drive/MyDrive/bio191_colabfold/input`,
+   `result_dir = /content/drive/MyDrive/bio191_colabfold/output`, `msa_mode = MMseqs2 (UniRef+Environmental)`,
+   `num_models = 5`, `num_recycles = 3`, `num_relax = 0`, `use_templates = False`,
+   `do_not_overwrite_results = True` (all defaults). Results go straight to Drive, so a
+   disconnected session loses nothing: re-run and it skips finished proteins.
+5. **Runtime → Run all**, allow Drive access. A 100–500 aa protein takes ~2–6 min with 5 models.
+   If the free GPU quota runs out, continue the next day, or split the inputs into 2–3 folders.
+   (Faster but weaker: `num_models = 1`. Say which you used in Methods.)
+6. Download the `output` folder (zip is fine) and unzip it into
+   `results/structure/colabfold_output/` on this PC (Drive/OneDrive, same as the RASTk files).
+7. Record the ColabFold version printed at the top of the notebook, the date and the settings in the
+   [Web-tool log](#web-tool-log).
+
+Optional, for 2–3 key proteins: **AlphaFold Server** (AlphaFold 3, <https://alphafoldserver.com>,
+20 jobs/day, Google sign-in) by pasting the sequence from `results/structure/targets.faa`.
+
+**Step 3: analyse (local, ~10 min)**
+
+```bash
+bash scripts/extras/alphafold/af_analyze.sh
+```
+
+1. Takes the rank-1 model of each protein (ColabFold, or the AFDB homolog if no ColabFold model yet:
+   marked `*` in the figure) into `results/structure/models/`.
+2. Mean **pLDDT** per model (AlphaFold's per-residue confidence: ≥90 very high, 70–90 confident,
+   50–70 low, <50 very low / likely disordered) and pTM.
+3. **Foldseek** structural search of every model against the PDB (solved structures) and
+   AFDB/Swiss-Prot (models of reviewed proteins with curated functions).
+4. Evidence per protein: **supported** (pLDDT ≥70, hit probability ≥0.9, TM-score ≥0.5),
+   **tentative** (pLDDT ≥50, probability ≥0.5, TM ≥0.3: a shared domain) or **no match**.
+   The best hit is the one covering most of our protein (highest query TM-score among hits with
+   probability ≥0.5), because Foldseek probability reaches 1.0 even for one small shared domain.
+5. Writes `report/tables/structure/structure_predictions.tsv` and `figures/structure_plddt.png`.
+
+**Step 4: interpret (by hand).** For each supported or tentative hit, read the hit's description
+(PDB entry or UniProt page), fill the `putative_function` column, and check that it fits the
+neighbouring genes (e.g. a heavy-metal-resistance neighbourhood on the element). Optional: view a
+model in Mol* (<https://molstar.org/viewer>, open `results/structure/models/<locus>.pdb`, colour by
+B-factor = pLDDT) for a report figure.
+
+**Report wording:** "Structures were predicted with ColabFold v… (AlphaFold2, MMseqs2 MSAs, 5
+models, 3 recycles) and compared with the PDB and AlphaFold DB/Swiss-Prot using Foldseek v…;
+functions inferred from structural similarity are putative."
+
 ## Troubleshooting
 
 | Symptom | Fix |
@@ -609,4 +692,6 @@ Fill in as you go; it is the only record of the web steps.
 | 2026-12-02 | PubMLST species ID (rMLST), MiGA substitute | `results/final/VH59KT_2_final.fasta` | default | | | Result: *Ralstonia solanacearum* (confirmed by ANI 96.17% to type strain NCPPB 325, `report/tables/species_ani_type_strains.tsv`) |
 | 2026-12-02 (15:13–15:23 UTC) | Bakta web | `results/final/VH59KT_2_final.fasta` | genus=Ralstonia, species=solanacearum, complete=no, translation table 11 | job c9c7a50d-e228-4049-a398-7b787bdde06b | Bakta 1.12.2, DB v6.0 (full) | `results/annotation/bakta_web/` |
 | | BV-BRC RASTk | `results/final/VH59KT_2_final.fasta` | recipe=default, code 11, taxon= | | | `results/annotation/rastk/` |
+| 2026-12-03 | AlphaFold DB API (extension) | 24 UniProt accessions from Bakta UniRef90 links | automatic (`af_prepare.sh`) | | AFDB current release | `results/structure/afdb_lookup.tsv` |
+| | ColabFold batch notebook (extension) | `results/structure/colabfold_input/` (45 proteins) | MMseqs2 (UniRef+Environmental), 5 models, 3 recycles, no relax, no templates, T4 GPU | | ColabFold v… | `results/structure/colabfold_output/` |
 | | eggNOG-mapper (optional) | Bakta `.faa` | | | | `results/annotation/eggnog/` |

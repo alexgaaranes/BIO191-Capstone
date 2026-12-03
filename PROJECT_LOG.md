@@ -124,6 +124,9 @@ GUIDE.md's *Web-tool log*.
 | [ ] | 11 | Final tool versions | `bash scripts/record_versions.sh` | 2 min | | |
 | [ ] | 11 | Commit results | `git add -A && git commit -m "…"` (then push) | 1 min | | |
 | [~] | 11 | Write report PDF | Structure in GUIDE.md Part 11 | days | 2026-12-03 | Draft done: report/BIO191_capstone_report_draft.docx; gaps marked |
+| [x] | Ext | AlphaFold: targets + AFDB look-up (optional) | `bash scripts/extras/alphafold/af_prepare.sh` | 1 min | 2026-12-03 | 45 targets (20 element, 25 genome-wide); 24 AFDB homolog models |
+| [ ] | Ext 🌐 | AlphaFold: ColabFold on Google Colab (optional) | GUIDE.md Optional extras → `results/structure/colabfold_output/` | 2–4 h GPU | | ColabFold version, settings |
+| [~] | Ext | AlphaFold: Foldseek + table + figure (optional) | `bash scripts/extras/alphafold/af_analyze.sh` | 10 min | 2026-12-03 | Tested on 24 AFDB homolog models: 4 supported, 2 tentative; rerun after ColabFold |
 
 ---
 
@@ -335,3 +338,13 @@ Newest at the bottom. Copy the template for each work session.
 - **Polish:** the Flye graph is now labelled as shared by Pipelines 1 and 2 (polishing changes bases, not structure; note added to GUIDE.md Part 3). Web-tool versions are recorded in `report/tables/web_tool_versions.tsv` (Bakta 1.12.2 / DB v6.0 full; PubMLST rMLST; MiGA unavailable; RASTk pending). The Pages site now shows the flowchart (replacing the text diagram) and the COG chart.
 - **Report draft:** `report/report.md` (source) → `report/BIO191_capstone_report_draft.docx` via `scripts/build_report.sh` (pandoc, environment `envs/report.yml`). Capstone structure: Abstract, Introduction, Methods (with flowchart and software table), Results (7 tables, 7 figures), Discussion, Conclusion, Data availability, 31 references. About 4,350 words. Gaps are marked **[TO FILL]** (authors, isolate source and host, wet-lab methods, local context, accession numbers) and **[PENDING]** (RASTk, MiGA).
 - **Next:** authors fill the gaps; RASTk results; MiGA retry; export to PDF.
+
+### 2026-12-03 20:00: Extension set up: protein structure prediction (AlphaFold)
+
+- **Goal (optional extension):** suggest functions for proteins Bakta left unnamed, using predicted 3D structures. Runs separately from the core workflow; scripts in `scripts/extras/alphafold/`, results in `results/structure/`, how-to in GUIDE.md (Optional extras > Extension: protein structure prediction).
+- **Compute decision:** AlphaFold cannot run on this PC (no CUDA GPU in WSL, 8 GB RAM), so predictions run on Google Colab with **ColabFold** (AlphaFold2, MMseqs2 MSAs). Target selection, AFDB look-up, Foldseek search and summaries run locally in the new environment `bio191-structure` (`envs/structure.yml`; Foldseek 11.b853a93).
+- **Targets (`af_prepare.sh`):** 45 proteins, 14,206 residues. Tier A: 20 proteins on the 118.6 kb mobile element (12 hypothetical, 5 DUF-family, the type III effector, 2 secreted / signal-peptide). Tier B: the 25 longest hypothetical proteins elsewhere (289–813 aa).
+- **AlphaFold DB look-up:** 24 of 45 targets have a UniRef90 cluster member in UniProt with an AFDB model (none identical; real identity 90.7–99.7%, coverage 84.7–100%; AFDB mean pLDDT 35–95). Saved as a first look; our own ColabFold models will be the result.
+- **Foldseek databases:** PDB and AFDB/Swiss-Prot downloaded to `databases/foldseek/` (`af_foldseek_dbs.sh`; not in git).
+- **Next:** run the ColabFold batch notebook on `results/structure/colabfold_input/` (user, Colab), put the output in `results/structure/colabfold_output/`, then `bash scripts/extras/alphafold/af_analyze.sh` and write the putative functions by hand.
+- **Analysis test on the AFDB homolog models (preliminary, 2026-12-03 20:30):** `af_analyze.sh` ran end to end on the 24 AFDB homolog models (Foldseek vs PDB + AFDB/Swiss-Prot). 4 **supported** and 2 **tentative** matches; 18 no match; 21 targets wait for ColabFold. Notable: the element's DUF2875 protein (NHEMNC_04904) matches **type VI lipase adapter Tla3** (TM 0.60), next to the element's Vgr and Tle3 lipase effector genes, so the element likely carries a T6SS effector module; NHEMNC_03813 matches **T6SS immunity protein Tsi7** (TM 0.79); NHEMNC_01344 matches a ***Photorhabdus* lectin (PHL)** (TM 0.62). Not for the report until confirmed on our own ColabFold models. Rule refined: the best hit is the one with the highest query TM-score among hits with probability ≥0.5, because Foldseek probability saturates at 1.0 for small shared domains.

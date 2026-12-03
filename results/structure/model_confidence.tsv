@@ -1,0 +1,46 @@
+locus	tier	length_aa	bakta_product	model_source	mean_plddt	pct_residues_plddt_ge70	ptm	confidence_note
+NHEMNC_04848	A	50	hypothetical protein	not yet predicted				run ColabFold
+NHEMNC_04849	A	64	hypothetical protein	not yet predicted				run ColabFold
+NHEMNC_04850	A	48	hypothetical protein	not yet predicted				run ColabFold
+NHEMNC_04851	A	58	DUF2924 domain-containing protein	not yet predicted				run ColabFold
+NHEMNC_04854	A	167	Secreted protein	AFDB homolog	88.0	81		confident; AF-A0AAE3V727-F1 (97.6% identity, 100.0% coverage)
+NHEMNC_04856	A	45	hypothetical protein	AFDB homolog	61.0	22		low; AF-A0AAE3NE53-F1 (95.6% identity, 100.0% coverage)
+NHEMNC_04860	A	182	hypothetical protein	AFDB homolog	57.4	26		low; AF-A0AAE3NCA2-F1 (96.7% identity, 100.0% coverage)
+NHEMNC_04861	A	366	Type III effector protein	AFDB homolog	52.8	15		low; AF-A0AAE3NGA1-F1 (99.4% identity, 84.7% coverage)
+NHEMNC_04864	A	106	hypothetical protein	not yet predicted				run ColabFold
+NHEMNC_04865	A	124	DUF1488 domain-containing protein	AFDB homolog	76.0	69		confident; AF-A0AAE3V7N3-F1 (97.6% identity, 100.0% coverage)
+NHEMNC_04874	A	476	hypothetical protein	not yet predicted				run ColabFold
+NHEMNC_04877	A	82	hypothetical protein	not yet predicted				run ColabFold
+NHEMNC_04878	A	234	hypothetical protein	AFDB homolog	46.8	18		very low; AF-A0AB33VIV1-F1 (96.6% identity, 100.0% coverage)
+NHEMNC_04904	A	568	DUF2875 domain-containing protein	AFDB homolog	86.9	90		confident; AF-F6G8G3-F1 (90.7% identity, 100.0% coverage)
+NHEMNC_04908	A	105	Hypothetical signal peptide protein	AFDB homolog	57.7	8		low; AF-A0AAE4AIV8-F1 (96.2% identity, 100.0% coverage)
+NHEMNC_04915	A	87	hypothetical protein	AFDB homolog	58.5	17		low; AF-A0AAE3T7T8-F1 (97.7% identity, 100.0% coverage)
+NHEMNC_04923	A	154	hypothetical protein	AFDB homolog	53.7	4		low; AF-F6G8E1-F1 (94.0% identity, 98.1% coverage)
+NHEMNC_04924	A	137	DUF2946 domain-containing protein	AFDB homolog	52.3	10		low; AF-A0AAE3NMR9-F1 (98.5% identity, 97.8% coverage)
+NHEMNC_04930	A	111	hypothetical protein	AFDB homolog	73.0	60		confident; AF-A0AAE3T7T4-F1 (99.1% identity, 100.0% coverage)
+NHEMNC_04931	A	147	DUF3005 domain-containing protein	AFDB homolog	62.8	24		low; AF-F6G8D3-F1 (92.5% identity, 100.0% coverage)
+NHEMNC_03568	B	813	hypothetical protein	AFDB homolog	89.0	92		confident; AF-D8P253-F1 (97.2% identity, 100.0% coverage)
+NHEMNC_00945	B	692	hypothetical protein	not yet predicted				run ColabFold
+NHEMNC_04834	B	539	hypothetical protein	not yet predicted				run ColabFold
+NHEMNC_00009	B	502	hypothetical protein	not yet predicted				run ColabFold
+NHEMNC_04794	B	485	hypothetical protein	not yet predicted				run ColabFold
+NHEMNC_03201	B	484	hypothetical protein	not yet predicted				run ColabFold
+NHEMNC_03986	B	476	hypothetical protein	not yet predicted				run ColabFold
+NHEMNC_01698	B	459	hypothetical protein	not yet predicted				run ColabFold
+NHEMNC_01344	B	458	hypothetical protein	AFDB homolog	91.2	92		very high; AF-A0A454TPH0-F1 (91.5% identity, 87.3% coverage)
+NHEMNC_02274	B	458	hypothetical protein	AFDB homolog	59.7	36		low; AF-F6G429-F1 (93.2% identity, 92.6% coverage)
+NHEMNC_00663	B	445	hypothetical protein	not yet predicted				run ColabFold
+NHEMNC_00582	B	444	hypothetical protein	not yet predicted				run ColabFold
+NHEMNC_03748	B	423	hypothetical protein	AFDB homolog	35.1	0		very low; AF-A0AAE3NE67-F1 (92.4% identity, 100.0% coverage)
+NHEMNC_04547	B	404	hypothetical protein	AFDB homolog	79.1	78		confident; AF-A0AB33VBH7-F1 (98.0% identity, 100.0% coverage)
+NHEMNC_04810	B	390	hypothetical protein	not yet predicted				run ColabFold
+NHEMNC_00448	B	379	hypothetical protein	not yet predicted				run ColabFold
+NHEMNC_03807	B	374	hypothetical protein	AFDB homolog	83.5	82		confident; AF-A0A7U7PR78-F1 (96.8% identity, 99.7% coverage)
+NHEMNC_04176	B	370	hypothetical protein	AFDB homolog	86.4	89		confident; AF-A0AAE3T4N1-F1 (96.6% identity, 96.8% coverage)
+NHEMNC_03323	B	365	hypothetical protein	not yet predicted				run ColabFold
+NHEMNC_03816	B	361	hypothetical protein	AFDB homolog	83.0	79		confident; AF-A0A7U7JF59-F1 (95.8% identity, 100.0% coverage)
+NHEMNC_03609	B	356	hypothetical protein	AFDB homolog	50.6	17		low; AF-D8P626-F1 (94.9% identity, 100.0% coverage)
+NHEMNC_03813	B	328	hypothetical protein	AFDB homolog	94.7	98		very high; AF-A0AAE3NEK8-F1 (97.0% identity, 100.0% coverage)
+NHEMNC_00952	B	303	hypothetical protein	AFDB homolog	35.1	0		very low; AF-A0AAE3NGI0-F1 (99.7% identity, 100.0% coverage)
+NHEMNC_01460	B	298	hypothetical protein	not yet predicted				run ColabFold
+NHEMNC_01463	B	289	hypothetical protein	not yet predicted				run ColabFold

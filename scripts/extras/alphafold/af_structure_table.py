@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Join model confidence with Foldseek hits into the report table and figure (AlphaFold extension).
 
-Evidence level for a putative function (from the best hit across PDB and AFDB/Swiss-Prot,
-ranked by Foldseek probability, then query TM-score):
-  supported     model mean pLDDT >= 70, hit probability >= 0.9 and query TM-score >= 0.5
-  tentative     model mean pLDDT >= 50 and (probability >= 0.5 or query TM-score >= 0.5)
+Best hit per protein (across PDB and AFDB/Swiss-Prot): among hits with Foldseek probability
+>= 0.5, the one covering most of OUR protein (highest query TM-score). Foldseek probability alone
+saturates at 1.0 even for a small shared domain, so the query TM-score decides.
+Evidence level for a putative function:
+  supported     model mean pLDDT >= 70, probability >= 0.9 and query TM-score >= 0.5 (same fold)
+  tentative     model mean pLDDT >= 50, probability >= 0.5 and query TM-score >= 0.3 (partial/domain)
   no match      anything weaker: the fold is new to these databases, or the model is unreliable
 A structural match suggests a function; it does not prove one. The putative function itself is
 written by hand from the hit description (column `putative_function`, left blank here).
@@ -26,7 +28,8 @@ except (FileNotFoundError, pd.errors.EmptyDataError):
     hits = pd.DataFrame(columns=["query", "target", "theader", "fident", "prob", "evalue", "qtmscore",
                                  "ttmscore", "qcov", "tcov", "database"])
 hits["query"] = hits["query"].astype(str).str.replace(r"\.pdb$", "", regex=True)
-best = (hits.sort_values(["query", "prob", "qtmscore"], ascending=[True, False, False])
+good = hits[hits["prob"] >= 0.5] if len(hits) else hits
+best = (good.sort_values(["query", "qtmscore", "prob"], ascending=[True, False, False])
             .groupby("query").head(1).set_index("query"))
 
 rows = []
@@ -37,7 +40,7 @@ for _, c in conf.iterrows():
         level = "no match" if not pd.isna(plddt) else "not predicted"
     elif plddt >= 70 and h["prob"] >= 0.9 and h["qtmscore"] >= 0.5:
         level = "supported"
-    elif plddt >= 50 and (h["prob"] >= 0.5 or h["qtmscore"] >= 0.5):
+    elif plddt >= 50 and h["qtmscore"] >= 0.3:
         level = "tentative"
     else:
         level = "no match"
@@ -73,7 +76,7 @@ for t, (col, mk, lab) in style.items():
     ys = [i for i, _ in s]; xs = [r["mean_plddt"] for _, r in s]
     ax.hlines(ys, 0, xs, color=col, lw=2)
     ax.scatter(xs, ys, color=col, marker=mk, s=40, zorder=3, label=lab, edgecolor="white", linewidth=1)
-for x, lab in [(50, "low"), (70, "confident"), (90, "very high")]:
+for x, lab in [(50, "≥50 low"), (70, "≥70 confident"), (90, "≥90 very high")]:
     ax.axvline(x, color="#c2c2c2", lw=0.8, ls="--", zorder=0)
     ax.text(x + 0.5, len(d) - 0.3, lab, fontsize=7.5, color="#5b6b68", va="bottom")
 src_mark = {"ColabFold": "", "AFDB homolog": " *"}
@@ -81,7 +84,7 @@ ax.set_yticks(list(y))
 ax.set_yticklabels([f"{r['locus']}{src_mark.get(r['model_source'], '')}" for _, r in d.iterrows()], fontsize=7.5)
 ax.set_xlim(0, 100); ax.set_ylim(-0.7, len(d) + 0.6)
 ax.set_xlabel("Mean pLDDT (model confidence, 0-100)")
-note = " (* = AlphaFold DB model of a ≥90% identical homolog)" if (d["model_source"] == "AFDB homolog").any() else ""
+note = "\n* AlphaFold DB model of a ≥90% identical homolog (no ColabFold model yet)" if (d["model_source"] == "AFDB homolog").any() else ""
 ax.set_title("Predicted structure confidence per target protein" + note, fontsize=9.5, loc="left")
 ax.spines[["top", "right"]].set_visible(False)
 ax.spines[["left", "bottom"]].set_color("#c2c2c2")

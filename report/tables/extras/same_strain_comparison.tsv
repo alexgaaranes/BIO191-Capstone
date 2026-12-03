@@ -1,0 +1,13 @@
+metric	p1_flye_medaka	p2_flye_polypolish	p3_spades	p4_unicycler
+# contigs	4	4	77	7
+Total length	5592713	5592705	5459845	5583969
+Reference length	5584366	5584366	5584366	5584366
+NGA50	3139268	3139264	131611	3139270
+Genome fraction (%)	100.000	100.000	97.728	99.943
+Duplication ratio	1.001	1.001	1.000	1.000
+# misassemblies	0	0	1	0
+# local misassemblies	0	0	0	0
+# mismatches per 100 kbp	0.00	0.00	0.07	0.41
+# indels per 100 kbp	0.20	0.04	0.09	0.05
+Largest alignment	3139268	3139264	391503	3139270
+ANI vs published (%)	100.00	100.00	100.00	100.00

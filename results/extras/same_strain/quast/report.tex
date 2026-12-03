@@ -1,0 +1,66 @@
+\documentclass[12pt,a4paper]{article}
+\begin{document}
+\begin{table}[ht]
+\begin{center}
+\caption{All statistics are based on contigs of size $\geq$ 500 bp, unless otherwise noted (e.g., "\# contigs ($\geq$ 0 bp)" and "Total length ($\geq$ 0 bp)" include all contigs).}
+\begin{tabular}{|l*{4}{|r}|}
+\hline
+Assembly & p1\_flye\_medaka & p2\_flye\_polypolish & p3\_spades & p4\_unicycler \\ \hline
+\# contigs ($\geq$ 0 bp) & 4 & 4 & 77 & 8 \\ \hline
+\# contigs ($\geq$ 1000 bp) & 4 & 4 & 77 & 5 \\ \hline
+\# contigs ($\geq$ 5000 bp) & 4 & 4 & 65 & 3 \\ \hline
+\# contigs ($\geq$ 10000 bp) & 3 & 3 & 61 & 3 \\ \hline
+\# contigs ($\geq$ 25000 bp) & 3 & 3 & 54 & 3 \\ \hline
+\# contigs ($\geq$ 50000 bp) & 3 & 3 & 37 & 3 \\ \hline
+Total length ($\geq$ 0 bp) & {\bf 5592713} & 5592705 & 5459845 & 5584291 \\ \hline
+Total length ($\geq$ 1000 bp) & {\bf 5592713} & 5592705 & 5459845 & 5582407 \\ \hline
+Total length ($\geq$ 5000 bp) & {\bf 5592713} & 5592705 & 5429512 & 5577665 \\ \hline
+Total length ($\geq$ 10000 bp) & {\bf 5584360} & 5584352 & 5397813 & 5577665 \\ \hline
+Total length ($\geq$ 25000 bp) & {\bf 5584360} & 5584352 & 5298860 & 5577665 \\ \hline
+Total length ($\geq$ 50000 bp) & {\bf 5584360} & 5584352 & 4628892 & 5577665 \\ \hline
+\# contigs & 4 & 4 & 77 & 7 \\ \hline
+Largest contig & 3139268 & 3139264 & 391503 & {\bf 3139270} \\ \hline
+Total length & {\bf 5592713} & 5592705 & 5459845 & 5583969 \\ \hline
+Reference length & 5584366 & 5584366 & 5584366 & 5584366 \\ \hline
+GC (\%) & 66.65 & 66.65 & 66.75 & 66.66 \\ \hline
+Reference GC (\%) & 66.66 & 66.66 & 66.66 & 66.66 \\ \hline
+N50 & 3139268 & 3139264 & 146492 & {\bf 3139270} \\ \hline
+NG50 & 3139268 & 3139264 & 131611 & {\bf 3139270} \\ \hline
+N90 & {\bf 2326470} & 2326466 & 40719 & 2326464 \\ \hline
+NG90 & {\bf 2326470} & 2326466 & 39385 & 2326464 \\ \hline
+auN & 2732414.0 & 2732410.1 & 143703.3 & {\bf 2736403.9} \\ \hline
+auNG & {\bf 2736498.1} & 2736490.3 & 140499.0 & 2736209.4 \\ \hline
+L50 & {\bf 1} & {\bf 1} & 14 & {\bf 1} \\ \hline
+LG50 & {\bf 1} & {\bf 1} & 15 & {\bf 1} \\ \hline
+L90 & {\bf 2} & {\bf 2} & 44 & {\bf 2} \\ \hline
+LG90 & {\bf 2} & {\bf 2} & 47 & {\bf 2} \\ \hline
+\# misassemblies & {\bf 0} & {\bf 0} & 1 & {\bf 0} \\ \hline
+\# misassembled contigs & {\bf 0} & {\bf 0} & 1 & {\bf 0} \\ \hline
+Misassembled contigs length & {\bf 0} & {\bf 0} & 191280 & {\bf 0} \\ \hline
+\# local misassemblies & 0 & 0 & 0 & 0 \\ \hline
+\# scaffold gap ext. mis. & 0 & 0 & 0 & 0 \\ \hline
+\# scaffold gap loc. mis. & 0 & 0 & 0 & 0 \\ \hline
+\# unaligned mis. contigs & 0 & 0 & 0 & 0 \\ \hline
+\# unaligned contigs & {\bf 0 + 0 part} & {\bf 0 + 0 part} & 1 + 0 part & {\bf 0 + 0 part} \\ \hline
+Unaligned length & {\bf 0} & {\bf 0} & 2148 & {\bf 0} \\ \hline
+Genome fraction (\%) & {\bf 100.000} & {\bf 100.000} & 97.728 & 99.943 \\ \hline
+Duplication ratio & 1.001 & 1.001 & {\bf 1.000} & {\bf 1.000} \\ \hline
+\# N's per 100 kbp & 0.00 & 0.00 & 0.00 & 0.00 \\ \hline
+\# mismatches per 100 kbp & {\bf 0.00} & {\bf 0.00} & 0.07 & 0.41 \\ \hline
+\# indels per 100 kbp & 0.20 & {\bf 0.04} & 0.09 & 0.05 \\ \hline
+Largest alignment & 3139268 & 3139264 & 391503 & {\bf 3139270} \\ \hline
+Total aligned length & {\bf 5592713} & 5592705 & 5457566 & 5583969 \\ \hline
+NA50 & 3139268 & 3139264 & 131611 & {\bf 3139270} \\ \hline
+NGA50 & 3139268 & 3139264 & 131611 & {\bf 3139270} \\ \hline
+NA90 & {\bf 2326470} & 2326466 & 40719 & 2326464 \\ \hline
+NGA90 & {\bf 2326470} & 2326466 & 39385 & 2326464 \\ \hline
+auNA & 2732414.0 & 2732410.1 & 142405.4 & {\bf 2736403.9} \\ \hline
+auNGA & {\bf 2736498.1} & 2736490.3 & 139230.0 & 2736209.4 \\ \hline
+LA50 & {\bf 1} & {\bf 1} & 15 & {\bf 1} \\ \hline
+LGA50 & {\bf 1} & {\bf 1} & 15 & {\bf 1} \\ \hline
+LA90 & {\bf 2} & {\bf 2} & 44 & {\bf 2} \\ \hline
+LGA90 & {\bf 2} & {\bf 2} & 47 & {\bf 2} \\ \hline
+\end{tabular}
+\end{center}
+\end{table}
+\end{document}

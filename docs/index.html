@@ -109,7 +109,7 @@
       <div class="bars" aria-label="Pipeline 1 contigs drawn to scale">
         <div class="bar-row"><span>P1/P2 contigs, drawn to scale</span>
           <div class="bar"><span style="flex:3139268;background:var(--chrom)"></span><span style="flex:118622;background:var(--elem)"></span><span style="flex:8353;background:var(--muted)"></span><span style="flex:2326467;background:var(--rep2)"></span></div></div>
-        <div class="legend"><span><i style="background:var(--chrom)"></i>3.14 Mb replicon</span><span><i style="background:var(--elem)"></i>118.6 kb element</span><span><i style="background:var(--muted)"></i>8.4 kb repeat</span><span><i style="background:var(--rep2)"></i>2.33 Mb replicon (circular)</span></div>
+        <div class="legend"><span><i style="background:var(--chrom)"></i>3.14 Mb replicon</span><span><i style="background:var(--elem)"></i>118.6 kb element</span><span><i style="background:var(--muted)"></i>8.4 kb transposon (extra copy)</span><span><i style="background:var(--rep2)"></i>2.33 Mb replicon (circular)</span></div>
       </div>
 
       <div class="fig-row">
@@ -138,6 +138,7 @@
       <figure><img src="assets/figures/assembly_qc_heatmap.png" alt="Heatmap comparing the four assemblies on contiguity, BUSCO and CheckM2 metrics"><figcaption>Figure 3. QUAST, BUSCO and CheckM2 metrics for the four pipelines. Colour runs from best (green) to worst (red) within each row; grey marks ties or neutral rows.</figcaption></figure>
       <p>All four assemblies are complete and clean: CheckM2 estimates 100% completeness and at most 0.08% contamination, and BUSCO finds all 116 bacteria_odb12 markers. They differ in contiguity. The long-read and hybrid assemblies resolve the genome into a few large contigs (N50 3.14 Mb), while SPAdes yields 77 contigs (N50 146 kb). BUSCO's automatic lineage placement (Verrucomicrobiota) gives a lower 67.5% score for every assembly alike, which reflects the placement rather than missing genes.</p>
       <p>We chose the Pipeline 2 assembly (Flye, Medaka and Polypolish) as the final genome for its base accuracy: four contigs, 5,592,705 bp, 66.65% GC.</p>
+      <p>The smallest contig (8,353 bp) is a Tn3-family transposon that occurs three times in the genome. Flye reported it once more as its own contig, so it duplicates sequence already inside the two large contigs; comparison with the published genome of this strain confirms the three copies. We kept it so the annotation matches the assembler's output, and it accounts for the extra 8.3 kb in our total length.</p>
       <p>With the type strain as reference, BUSCO (Burkholderiaceae, 705 markers) scores 99.4–99.6% complete for all assemblies. QUAST's mismatch and misassembly counts against the reference (≈ 3,000 mismatches per 100 kbp) reflect differences between strains at 96% ANI, not assembly errors.</p>
 
       <h3>Species identification</h3>

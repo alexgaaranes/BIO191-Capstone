@@ -123,7 +123,7 @@ Against the type-strain reference, all assemblies showed about 3,000 mismatches 
 
 ![](../figures/p4_unicycler_graph.png){width=60%}
 
-We chose the Pipeline 2 assembly as the final genome for its base accuracy (long-read assembly with both long- and short-read polishing). Its contigs, numbered largest first, are: contig_1, 3,139,264 bp (66.78% GC; carries the two predicted origins of replication); contig_2, 2,326,466 bp (66.58% GC, circular); contig_3, the 118,622 bp element (64.97% GC); and contig_4, an 8,353 bp repeat fragment (62.16% GC).
+We chose the Pipeline 2 assembly as the final genome for its base accuracy (long-read assembly with both long- and short-read polishing). Its contigs, numbered largest first, are: contig_1, 3,139,264 bp (66.78% GC; carries the two predicted origins of replication); contig_2, 2,326,466 bp (66.58% GC, circular); contig_3, the 118,622 bp element (64.97% GC); and contig_4, an 8,353 bp repeat fragment (62.16% GC). Contig_4 is not new sequence. It is a Tn3-family transposon (integrase, IS3 and Tn3 transposase genes) that occurs three times in the genome, and Flye reported it as a separate contig in addition to the copies already inside contig_1 and contig_2. Aligned against the published genome of this strain (GCA_058934665.1), it matches end to end at those three loci (chromosome near 466 kb and 1,719 kb; megaplasmid near 1,046 kb). We kept it in the deposited assembly so that the annotation matches the assembler's output, but it accounts for the extra 8.3 kb in our total length (5,592,705 bp vs 5,584,366 bp published) and its 6 genes duplicate genes annotated elsewhere; feature counts in Table 6 include it.
 
 ## 3.3 A 118.6 kb element present in most cells
 

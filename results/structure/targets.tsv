@@ -1,0 +1,46 @@
+locus	tier	contig	start	stop	strand	length_aa	gene	product	uniref100	uniref90	reason
+NHEMNC_04848	A	contig_3	2750	2902	-	50		hypothetical protein			mobile element, unknown or vague function
+NHEMNC_04849	A	contig_3	3002	3196	-	64		hypothetical protein			mobile element, unknown or vague function
+NHEMNC_04850	A	contig_3	3178	3324	-	48		hypothetical protein			mobile element, unknown or vague function
+NHEMNC_04851	A	contig_3	3321	3497	-	58		DUF2924 domain-containing protein			mobile element, unknown or vague function
+NHEMNC_04854	A	contig_3	5997	6500	+	167		Secreted protein		A0AAE3V727	mobile element, unknown or vague function
+NHEMNC_04856	A	contig_3	9088	9225	-	45		hypothetical protein		A0AAE3NE53	mobile element, unknown or vague function
+NHEMNC_04860	A	contig_3	13546	14094	-	182		hypothetical protein		A0AAE3NCA2	mobile element, unknown or vague function
+NHEMNC_04861	A	contig_3	15242	16342	-	366		Type III effector protein		A0AAE3NGA1	mobile element, unknown or vague function
+NHEMNC_04864	A	contig_3	18645	18965	+	106		hypothetical protein			mobile element, unknown or vague function
+NHEMNC_04865	A	contig_3	18984	19358	+	124		DUF1488 domain-containing protein		A0AAE3V7N3	mobile element, unknown or vague function
+NHEMNC_04874	A	contig_3	26960	28390	-	476		hypothetical protein			mobile element, unknown or vague function
+NHEMNC_04877	A	contig_3	30425	30673	-	82		hypothetical protein			mobile element, unknown or vague function
+NHEMNC_04878	A	contig_3	30784	31488	+	234		hypothetical protein		A0AB33VIV1	mobile element, unknown or vague function
+NHEMNC_04904	A	contig_3	73129	74835	+	568		DUF2875 domain-containing protein		F6G8G3	mobile element, unknown or vague function
+NHEMNC_04908	A	contig_3	79046	79363	-	105		Hypothetical signal peptide protein		A0AAE4AIV8	mobile element, unknown or vague function
+NHEMNC_04915	A	contig_3	89372	89635	+	87		hypothetical protein		A0AAE3T7T8	mobile element, unknown or vague function
+NHEMNC_04923	A	contig_3	99124	99588	-	154		hypothetical protein		F6G8E1	mobile element, unknown or vague function
+NHEMNC_04924	A	contig_3	99700	100113	-	137		DUF2946 domain-containing protein		A0AAE3NMR9	mobile element, unknown or vague function
+NHEMNC_04930	A	contig_3	106251	106586	+	111		hypothetical protein		A0AAE3T7T4	mobile element, unknown or vague function
+NHEMNC_04931	A	contig_3	106837	107280	+	147		DUF3005 domain-containing protein		F6G8D3	mobile element, unknown or vague function
+NHEMNC_03568	B	contig_2	883602	886043	-	813		hypothetical protein		D8P253	longest hypothetical proteins (100-1000 aa)
+NHEMNC_00945	B	contig_1	1205845	1207923	-	692		hypothetical protein			longest hypothetical proteins (100-1000 aa)
+NHEMNC_04834	B	contig_2	2312364	2313983	+	539		hypothetical protein			longest hypothetical proteins (100-1000 aa)
+NHEMNC_00009	B	contig_1	10520	12028	-	502		hypothetical protein			longest hypothetical proteins (100-1000 aa)
+NHEMNC_04794	B	contig_2	2267139	2268596	+	485		hypothetical protein			longest hypothetical proteins (100-1000 aa)
+NHEMNC_03201	B	contig_2	486285	487739	-	484		hypothetical protein			longest hypothetical proteins (100-1000 aa)
+NHEMNC_03986	B	contig_2	1400319	1401749	-	476		hypothetical protein			longest hypothetical proteins (100-1000 aa)
+NHEMNC_01698	B	contig_1	2032122	2033501	-	459		hypothetical protein			longest hypothetical proteins (100-1000 aa)
+NHEMNC_01344	B	contig_1	1627343	1628719	+	458		hypothetical protein		A0A454TPH0	longest hypothetical proteins (100-1000 aa)
+NHEMNC_02274	B	contig_1	2631596	2632972	-	458		hypothetical protein		F6G429	longest hypothetical proteins (100-1000 aa)
+NHEMNC_00663	B	contig_1	879365	880702	-	445		hypothetical protein			longest hypothetical proteins (100-1000 aa)
+NHEMNC_00582	B	contig_1	789426	790760	-	444		hypothetical protein			longest hypothetical proteins (100-1000 aa)
+NHEMNC_03748	B	contig_2	1114514	1115785	+	423		hypothetical protein		A0AAE3NE67	longest hypothetical proteins (100-1000 aa)
+NHEMNC_04547	B	contig_2	2022218	2023432	+	404		hypothetical protein		A0AB33VBH7	longest hypothetical proteins (100-1000 aa)
+NHEMNC_04810	B	contig_2	2287708	2288880	+	390		hypothetical protein			longest hypothetical proteins (100-1000 aa)
+NHEMNC_00448	B	contig_1	610424	611563	+	379		hypothetical protein			longest hypothetical proteins (100-1000 aa)
+NHEMNC_03807	B	contig_2	1199848	1200972	-	374		hypothetical protein		A0A7U7PR78	longest hypothetical proteins (100-1000 aa)
+NHEMNC_04176	B	contig_2	1609427	1610539	+	370		hypothetical protein		A0AAE3T4N1	longest hypothetical proteins (100-1000 aa)
+NHEMNC_03323	B	contig_2	609961	611058	+	365		hypothetical protein			longest hypothetical proteins (100-1000 aa)
+NHEMNC_03816	B	contig_2	1208160	1209245	-	361		hypothetical protein		A0A7U7JF59	longest hypothetical proteins (100-1000 aa)
+NHEMNC_03609	B	contig_2	942403	943473	-	356		hypothetical protein		D8P626	longest hypothetical proteins (100-1000 aa)
+NHEMNC_03813	B	contig_2	1205573	1206559	-	328		hypothetical protein		A0AAE3NEK8	longest hypothetical proteins (100-1000 aa)
+NHEMNC_00952	B	contig_1	1216742	1217653	+	303		hypothetical protein		A0AAE3NGI0	longest hypothetical proteins (100-1000 aa)
+NHEMNC_01460	B	contig_1	1747481	1748377	+	298		hypothetical protein			longest hypothetical proteins (100-1000 aa)
+NHEMNC_01463	B	contig_1	1749744	1750613	-	289		hypothetical protein			longest hypothetical proteins (100-1000 aa)

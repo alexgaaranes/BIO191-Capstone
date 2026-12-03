@@ -599,6 +599,7 @@ reported in `results/structure/afdb_lookup.tsv`. On 2026-12-03 this found 24 of 
 
 1. Copy `results/structure/colabfold_input/` (45 small `.fasta` files, one per protein) to a
    Google Drive folder, e.g. `MyDrive/bio191_colabfold/input/`.
+   (Done 2026-12-03: all 45 files are in `MyDrive/bio191_colabfold/input/` of the UP account.)
 2. Open the ColabFold **batch** notebook:
    <https://colab.research.google.com/github/sokrypton/ColabFold/blob/main/batch/AlphaFold2_batch.ipynb>
 3. **Runtime → Change runtime type → T4 GPU.**

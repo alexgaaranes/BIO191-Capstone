@@ -372,3 +372,4 @@ Newest at the bottom. Copy the template for each work session.
   - contig_2 (2,326,466, circular) = pMega (2,326,465), rotated to a different start.
   - **contig_4 (8,353 bp, Tn3-family transposon) is redundant:** it aligns end to end at 3 places already present in contigs 1 and 2 (chromosome 465.7 kb and 1,719 kb; pMega 1,046 kb). It is Flye's collapsed repeat contig, an extra copy, not new sequence. It explains our extra 8.3 kb (5,592,705 vs 5,584,366 bp) and the duplication ratio of 1.001.
 - **Open decision (user):** keep contig_4 in the final assembly with a note, or drop it and re-run Bakta. Bakta's 6 CDS on it (integrase, IS3 and Tn3 transposases) duplicate genes already annotated elsewhere.
+- **Decision (user, 2026-12-04):** keep contig_4 and explain it. Note added to `report/report.md` (final assembly paragraph) and the Pages site (`docs/index.html`); the final FASTA and Bakta annotation are unchanged.

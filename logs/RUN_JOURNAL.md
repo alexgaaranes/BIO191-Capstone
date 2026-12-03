@@ -498,3 +498,15 @@ Written automatically by scripts/config.sh. One section per script run.
     - exit 0, 0h 00m 00s
 - [02:55:18] **Done: report/tables/extras/same_strain_comparison.tsv, same_strain_contig_placement.tsv**
 - **Script finished 2026-12-04 02:55:18 with exit 0**
+
+## build_report - 2026-12-04 03:36:53
+
+- Host: Rednuerocs, 8 CPUs, 5.8Gi RAM visible to WSL
+- Settings: THREADS=6 MEM_GB=5 FLYE_MODE=--nano-hq
+- Console log: `logs/build_report_20261204_033653.log`
+
+- [03:36:54] **pandoc: report.md -> Word (figures embedded, table of contents)**
+  - `[bio191-report]` `pandoc report/report.md --from markdown --to docx --toc --toc-depth=2 --resource-path=report -o report/BIO191_capstone_report_draft.docx`
+    - exit 0, 0h 00m 00s
+- [03:36:54] **Report draft: report/BIO191_capstone_report_draft.docx**
+- **Script finished 2026-12-04 03:36:54 with exit 0**
